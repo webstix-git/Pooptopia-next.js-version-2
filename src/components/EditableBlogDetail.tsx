@@ -200,23 +200,55 @@ export function EditableBlogDetail({
   const [previewUrl, setPreviewUrl] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  // Keeps the last successful save so stale router.refresh() props cannot wipe it.
+  const pendingSaveRef = useRef<SavedOverride | null>(null);
 
   const { heroImage, bodyBlocks } = splitHeroImage(liveBlocks);
   const displayImage = liveImage || heroImage?.src || "";
   const displayCaption = liveCaption || heroImage?.caption || "";
 
   useEffect(() => {
-    setLiveTitle(title);
-    setLiveDescription(description);
-    setLiveImage(image);
-    setLiveCaption(caption);
-    setLiveContent(contentText);
-    setLiveBlocks(blocks);
-    setDraftTitle(title);
-    setDraftDescription(description);
-    setDraftImage(image);
-    setDraftCaption(caption);
-    setDraftContent(contentText);
+    const saved = pendingSaveRef.current;
+    const nextTitle = saved?.title ?? title;
+    const nextDescription = saved?.description ?? description;
+    const nextImage = saved?.image ?? image;
+    const nextCaption = saved?.caption ?? caption;
+    const nextContent = saved?.content ?? contentText;
+
+    setLiveTitle(nextTitle);
+    setLiveDescription(nextDescription);
+    setLiveImage(nextImage);
+    setLiveCaption(nextCaption);
+    setLiveContent(nextContent);
+    setDraftTitle(nextTitle);
+    setDraftDescription(nextDescription);
+    setDraftImage(nextImage);
+    setDraftCaption(nextCaption);
+    setDraftContent(nextContent);
+
+    if (saved?.content !== undefined || saved?.image !== undefined || saved?.caption !== undefined) {
+      setLiveBlocks(
+        contentTextToBlocks(nextContent, {
+          src: nextImage || image,
+          alt: nextTitle,
+          caption: nextCaption,
+        }),
+      );
+    } else {
+      setLiveBlocks(blocks);
+    }
+
+    // Drop the pending save once the server props match what we saved.
+    if (
+      saved &&
+      (saved.title === undefined || saved.title === title) &&
+      (saved.description === undefined || saved.description === description) &&
+      (saved.image === undefined || saved.image === image) &&
+      (saved.caption === undefined || saved.caption === caption) &&
+      (saved.content === undefined || saved.content === contentText)
+    ) {
+      pendingSaveRef.current = null;
+    }
   }, [title, description, image, caption, contentText, blocks]);
 
   useEffect(() => {
@@ -265,11 +297,17 @@ export function EditableBlogDetail({
   }
 
   function applySavedOverride(override: SavedOverride) {
-    const nextTitle = override.title ?? liveTitle;
-    const nextDescription = override.description ?? liveDescription;
-    const nextImage = override.image ?? liveImage;
-    const nextCaption = override.caption ?? liveCaption;
-    const nextContent = override.content ?? liveContent;
+    const merged: SavedOverride = {
+      ...pendingSaveRef.current,
+      ...override,
+    };
+    pendingSaveRef.current = merged;
+
+    const nextTitle = merged.title ?? liveTitle;
+    const nextDescription = merged.description ?? liveDescription;
+    const nextImage = merged.image ?? liveImage;
+    const nextCaption = merged.caption ?? liveCaption;
+    const nextContent = merged.content ?? liveContent;
 
     setLiveTitle(nextTitle);
     setLiveDescription(nextDescription);
@@ -281,16 +319,13 @@ export function EditableBlogDetail({
     setDraftImage(nextImage);
     setDraftCaption(nextCaption);
     setDraftContent(nextContent);
-
-    if (override.content !== undefined || override.image !== undefined || override.caption !== undefined) {
-      setLiveBlocks(
-        contentTextToBlocks(nextContent, {
-          src: nextImage || displayImage,
-          alt: nextTitle,
-          caption: nextCaption,
-        }),
-      );
-    }
+    setLiveBlocks(
+      contentTextToBlocks(nextContent, {
+        src: nextImage || displayImage,
+        alt: nextTitle,
+        caption: nextCaption,
+      }),
+    );
   }
 
   function openEdit(field: EditableField) {
