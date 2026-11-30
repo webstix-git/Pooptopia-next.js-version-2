@@ -5,10 +5,10 @@
   "admin-edit-test-post": {
     "date": "2024-02-16",
     "dateLabel": "February 16, 2024",
-    "image": "/images/blog/uploads/upload-1796029928749-494fa658.webp",
-    "caption": "Olive and Louie posing for the admin edit test.",
-    "content": "This is a temporary test blog post used to verify admin edit tools. You can change the heading, description, date, image, caption, and body content from the admin view.\n\n## What you can edit\n\n- Heading\n- Description\n- Day and date\n- Image and caption\n- Article content\nAfter editing, use Preview on the admin bar to confirm the live-site look, then Exit preview to keep editing.",
-    "title": "Admin Edit Test",
-    "description": "A simple test post for checking admin edit tools: heading, description, date, image, caption, and content..."
+    "image": "/api/blog/media?p=blog%2Fuploads%2Fupload-1796033773369-7da41e39.jpg",
+    "caption": "Olive and Louie posing the admin edit test.",
+    "content": "This is a temporary test blog post used to verify admin edit tools. You can change the heading, description, date, image, caption, and body content from the admin view.\n\n## What you can editing\n\n- Heading\n- Description\n- Day and date\n- Image and caption\n- Article content\nAfter editing, use Preview on the admin bar to confirm the live-site look, then Exit preview to keep editing.",
+    "title": "Admin Edit Test post",
+    "description": "A simple test post for checking admin edit tools: heading, description, date, image, caption and testing"
   }
 }
