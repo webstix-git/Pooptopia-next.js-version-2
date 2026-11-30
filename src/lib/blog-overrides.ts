@@ -1,5 +1,4 @@
-import { revalidatePath, revalidateTag } from "next/cache";
-import { connection } from "next/server";
+import { cacheLife, cacheTag, revalidatePath, revalidateTag } from "next/cache";
 import { blogPosts, type BlogPost } from "@/lib/blog";
 import { blogSlug, getLocalBlogHref, liveSlugForLocalHref } from "@/lib/blog-href";
 import { readOverrideMap, writeOverrideMap } from "@/lib/blog-storage";
@@ -138,8 +137,9 @@ export function findExistingBlogPost(key: string) {
 }
 
 export async function readBlogOverrides(): Promise<OverrideMap> {
-  // Request-time read so admin saves show up immediately (no stale "use cache").
-  await connection();
+  "use cache";
+  cacheTag(BLOG_OVERRIDES_TAG);
+  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
   return (await readOverrideMap()) as OverrideMap;
 }
 

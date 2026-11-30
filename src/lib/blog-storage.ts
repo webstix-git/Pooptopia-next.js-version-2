@@ -4,6 +4,13 @@ import { get, put } from "@vercel/blob";
 
 const OVERRIDES_PATHNAME = "blog/overrides.json";
 const OVERRIDES_DISK_PATH = path.join(process.cwd(), "data", "blog-overrides.json");
+const MEMORY_TTL_MS = 20_000;
+
+type OverrideRecord = Record<string, unknown>;
+type BlobAccessMode = "public" | "private";
+
+let memoryCache: { data: OverrideRecord; expiresAt: number } | null = null;
+let overridesAccess: BlobAccessMode = "private";
 
 export function hasBlobStorage() {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
@@ -21,17 +28,21 @@ export function readOnlyStorageMessage() {
   );
 }
 
-async function readOverridesFromDisk(): Promise<Record<string, unknown>> {
+function setMemoryCache(data: OverrideRecord) {
+  memoryCache = { data, expiresAt: Date.now() + MEMORY_TTL_MS };
+}
+
+async function readOverridesFromDisk(): Promise<OverrideRecord> {
   try {
     const raw = await fs.readFile(OVERRIDES_DISK_PATH, "utf8");
-    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const parsed = JSON.parse(raw) as OverrideRecord;
     return parsed && typeof parsed === "object" ? parsed : {};
   } catch {
     return {};
   }
 }
 
-async function writeOverridesToDisk(data: Record<string, unknown>) {
+async function writeOverridesToDisk(data: OverrideRecord) {
   await fs.mkdir(path.dirname(OVERRIDES_DISK_PATH), { recursive: true });
   await fs.writeFile(OVERRIDES_DISK_PATH, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
@@ -53,26 +64,30 @@ async function streamToString(stream: ReadableStream<Uint8Array>) {
   return new TextDecoder().decode(merged);
 }
 
-async function readOverridesFromBlob(): Promise<Record<string, unknown>> {
-  // Prefer private (Vercel default docs); fall back to public for older stores.
-  for (const access of ["private", "public"] as const) {
+async function readOverridesFromBlob(): Promise<OverrideRecord> {
+  const modes: BlobAccessMode[] = [overridesAccess, overridesAccess === "private" ? "public" : "private"];
+  for (const access of modes) {
     try {
-      const result = await get(OVERRIDES_PATHNAME, { access, useCache: false });
+      const result = await get(OVERRIDES_PATHNAME, { access, useCache: true });
       if (!result || result.statusCode !== 200 || !result.stream) continue;
       const raw = await streamToString(result.stream);
-      const parsed = JSON.parse(raw) as Record<string, unknown>;
-      if (parsed && typeof parsed === "object") return parsed;
+      const parsed = JSON.parse(raw) as OverrideRecord;
+      if (parsed && typeof parsed === "object") {
+        overridesAccess = access;
+        return parsed;
+      }
     } catch {
-      // try next access mode / fall through
+      // try next access mode
     }
   }
   return {};
 }
 
-async function writeOverridesToBlob(data: Record<string, unknown>) {
+async function writeOverridesToBlob(data: OverrideRecord) {
   const body = `${JSON.stringify(data, null, 2)}\n`;
+  const modes: BlobAccessMode[] = [overridesAccess, overridesAccess === "private" ? "public" : "private"];
   let lastError: unknown;
-  for (const access of ["private", "public"] as const) {
+  for (const access of modes) {
     try {
       await put(OVERRIDES_PATHNAME, body, {
         access,
@@ -80,6 +95,7 @@ async function writeOverridesToBlob(data: Record<string, unknown>) {
         addRandomSuffix: false,
         allowOverwrite: true,
       });
+      overridesAccess = access;
       return;
     } catch (error) {
       lastError = error;
@@ -88,24 +104,35 @@ async function writeOverridesToBlob(data: Record<string, unknown>) {
   throw lastError instanceof Error ? lastError : new Error("Could not write overrides to Blob.");
 }
 
-export async function readOverrideMap(): Promise<Record<string, unknown>> {
+export async function readOverrideMap(): Promise<OverrideRecord> {
+  if (memoryCache && memoryCache.expiresAt > Date.now()) {
+    return memoryCache.data;
+  }
+
   try {
     if (hasBlobStorage()) {
       const fromBlob = await readOverridesFromBlob();
-      if (Object.keys(fromBlob).length > 0) return fromBlob;
-      // Disk seed is local/dev only — never write to Blob during a page read.
-      return readOverridesFromDisk();
+      if (Object.keys(fromBlob).length > 0) {
+        setMemoryCache(fromBlob);
+        return fromBlob;
+      }
+      const fromDisk = await readOverridesFromDisk();
+      setMemoryCache(fromDisk);
+      return fromDisk;
     }
-    return readOverridesFromDisk();
+    const fromDisk = await readOverridesFromDisk();
+    setMemoryCache(fromDisk);
+    return fromDisk;
   } catch (error) {
     console.error("[blog-storage] readOverrideMap failed:", error);
-    return {};
+    return memoryCache?.data ?? {};
   }
 }
 
-export async function writeOverrideMap(data: Record<string, unknown>) {
+export async function writeOverrideMap(data: OverrideRecord) {
   if (hasBlobStorage()) {
     await writeOverridesToBlob(data);
+    setMemoryCache(data);
     try {
       await writeOverridesToDisk(data);
     } catch {
@@ -116,6 +143,7 @@ export async function writeOverrideMap(data: Record<string, unknown>) {
 
   try {
     await writeOverridesToDisk(data);
+    setMemoryCache(data);
   } catch (error) {
     if (isReadOnlyFsError(error)) {
       throw new Error(readOnlyStorageMessage());
