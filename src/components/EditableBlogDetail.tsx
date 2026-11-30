@@ -18,7 +18,16 @@ import { BlogArticle } from "@/components/BlogArticle";
 import { BlogPostLayout } from "@/components/BlogPostLayout";
 import { IconEdit } from "@/components/Icons";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
+import { contentTextToBlocks } from "@/lib/blog-content";
 import type { ArticleBlock } from "@/lib/neosporin-article";
+
+type SavedOverride = {
+  title?: string;
+  description?: string;
+  image?: string;
+  caption?: string;
+  content?: string;
+};
 
 type EditableField = "title" | "description" | "image" | "caption" | "content";
 
@@ -176,6 +185,12 @@ export function EditableBlogDetail({
   const imagePopoverRef = useRef<HTMLDivElement>(null);
   const captionPopoverRef = useRef<HTMLDivElement>(null);
   const [editing, setEditing] = useState<EditableField | null>(null);
+  const [liveTitle, setLiveTitle] = useState(title);
+  const [liveDescription, setLiveDescription] = useState(description);
+  const [liveImage, setLiveImage] = useState(image);
+  const [liveCaption, setLiveCaption] = useState(caption);
+  const [liveContent, setLiveContent] = useState(contentText);
+  const [liveBlocks, setLiveBlocks] = useState(blocks);
   const [draftTitle, setDraftTitle] = useState(title);
   const [draftDescription, setDraftDescription] = useState(description);
   const [draftImage, setDraftImage] = useState(image);
@@ -186,17 +201,23 @@ export function EditableBlogDetail({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
-  const { heroImage, bodyBlocks } = splitHeroImage(blocks);
-  const displayImage = image || heroImage?.src || "";
-  const displayCaption = caption || heroImage?.caption || "";
+  const { heroImage, bodyBlocks } = splitHeroImage(liveBlocks);
+  const displayImage = liveImage || heroImage?.src || "";
+  const displayCaption = liveCaption || heroImage?.caption || "";
 
   useEffect(() => {
+    setLiveTitle(title);
+    setLiveDescription(description);
+    setLiveImage(image);
+    setLiveCaption(caption);
+    setLiveContent(contentText);
+    setLiveBlocks(blocks);
     setDraftTitle(title);
     setDraftDescription(description);
     setDraftImage(image);
     setDraftCaption(caption);
     setDraftContent(contentText);
-  }, [title, description, image, caption, contentText]);
+  }, [title, description, image, caption, contentText, blocks]);
 
   useEffect(() => {
     if (preview || !isAdmin) setEditing(null);
@@ -230,17 +251,46 @@ export function EditableBlogDetail({
   }, [editing]);
 
   function resetDrafts() {
-    setDraftTitle(title);
-    setDraftDescription(description);
-    setDraftImage(image || heroImage?.src || "");
-    setDraftCaption(caption || heroImage?.caption || "");
-    setDraftContent(contentText);
+    setDraftTitle(liveTitle);
+    setDraftDescription(liveDescription);
+    setDraftImage(liveImage || heroImage?.src || "");
+    setDraftCaption(liveCaption || heroImage?.caption || "");
+    setDraftContent(liveContent);
     setPendingFile(null);
     setPreviewUrl((current) => {
       if (current) URL.revokeObjectURL(current);
       return "";
     });
     setError("");
+  }
+
+  function applySavedOverride(override: SavedOverride) {
+    const nextTitle = override.title ?? liveTitle;
+    const nextDescription = override.description ?? liveDescription;
+    const nextImage = override.image ?? liveImage;
+    const nextCaption = override.caption ?? liveCaption;
+    const nextContent = override.content ?? liveContent;
+
+    setLiveTitle(nextTitle);
+    setLiveDescription(nextDescription);
+    setLiveImage(nextImage);
+    setLiveCaption(nextCaption);
+    setLiveContent(nextContent);
+    setDraftTitle(nextTitle);
+    setDraftDescription(nextDescription);
+    setDraftImage(nextImage);
+    setDraftCaption(nextCaption);
+    setDraftContent(nextContent);
+
+    if (override.content !== undefined || override.image !== undefined || override.caption !== undefined) {
+      setLiveBlocks(
+        contentTextToBlocks(nextContent, {
+          src: nextImage || displayImage,
+          alt: nextTitle,
+          caption: nextCaption,
+        }),
+      );
+    }
   }
 
   function openEdit(field: EditableField) {
@@ -297,10 +347,15 @@ export function EditableBlogDetail({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = (await response.json().catch(() => null)) as { error?: string } | null;
+      const data = (await response.json().catch(() => null)) as
+        | { error?: string; override?: SavedOverride }
+        | null;
       if (!response.ok) {
         setError(data?.error || "Could not save changes.");
         return;
+      }
+      if (data?.override) {
+        applySavedOverride(data.override);
       }
       setEditing(null);
       setPendingFile(null);
@@ -346,7 +401,7 @@ export function EditableBlogDetail({
                 </span>
               ) : (
                 <>
-                  <span className="admin-hero-text">{title}</span>
+                  <span className="admin-hero-text">{liveTitle}</span>
                   <FieldEditButton
                     label="heading"
                     className="admin-field-edit-on-hero"
@@ -356,7 +411,7 @@ export function EditableBlogDetail({
               )}
             </span>
           ) : (
-            title
+            liveTitle
           )
         }
         description={
@@ -384,7 +439,7 @@ export function EditableBlogDetail({
                 </span>
               ) : (
                 <>
-                  <span className="admin-hero-text">{description || "No description yet."}</span>
+                  <span className="admin-hero-text">{liveDescription || "No description yet."}</span>
                   <FieldEditButton
                     label="description"
                     className="admin-field-edit-on-hero"
@@ -394,7 +449,7 @@ export function EditableBlogDetail({
               )}
             </span>
           ) : (
-            description
+            liveDescription
           )
         }
       />
@@ -410,7 +465,7 @@ export function EditableBlogDetail({
               <figure className={`admin-hero-figure${showTools ? " is-admin" : ""}`}>
                 <img
                   src={previewUrl || heroImage?.src || displayImage}
-                  alt={heroImage?.alt || title}
+                  alt={heroImage?.alt || liveTitle}
                 />
                 {showTools ? (
                   <div className="admin-image-edit-anchor" ref={imagePopoverRef}>

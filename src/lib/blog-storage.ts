@@ -68,7 +68,8 @@ async function readOverridesFromBlob(): Promise<OverrideRecord> {
   const modes: BlobAccessMode[] = [overridesAccess, overridesAccess === "private" ? "public" : "private"];
   for (const access of modes) {
     try {
-      const result = await get(OVERRIDES_PATHNAME, { access, useCache: true });
+      // useCache:false so reads after admin saves are not stale CDN copies
+      const result = await get(OVERRIDES_PATHNAME, { access, useCache: false });
       if (!result || result.statusCode !== 200 || !result.stream) continue;
       const raw = await streamToString(result.stream);
       const parsed = JSON.parse(raw) as OverrideRecord;

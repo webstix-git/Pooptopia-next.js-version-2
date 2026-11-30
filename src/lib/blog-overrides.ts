@@ -1,11 +1,14 @@
-import { cacheLife, cacheTag, revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { blogPosts, type BlogPost } from "@/lib/blog";
+import { blocksToContentText, contentTextToBlocks } from "@/lib/blog-content";
 import { blogSlug, getLocalBlogHref, liveSlugForLocalHref } from "@/lib/blog-href";
 import { readOverrideMap, resolveBlogMediaUrl, writeOverrideMap } from "@/lib/blog-storage";
 import { liveBlogDescriptions } from "@/lib/live-blog-descriptions";
 import { liveBlogImages } from "@/lib/live-blog-images";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 import type { ArticleBlock, ArticleRun } from "@/lib/neosporin-article";
+
+export { blocksToContentText, contentTextToBlocks } from "@/lib/blog-content";
 
 const BLOG_OVERRIDES_TAG = "blog-overrides";
 
@@ -25,89 +28,6 @@ type OverrideMap = Record<string, BlogOverride>;
 
 function runsToText(runs: ArticleRun[]) {
   return runs.map((run) => run.text).join("");
-}
-
-export function blocksToContentText(blocks: ArticleBlock[]) {
-  const lines: string[] = [];
-  for (const block of blocks) {
-    if (block.type === "image") continue;
-    if (block.type === "h2") {
-      lines.push(`## ${runsToText(block.inlines)}`);
-      lines.push("");
-      continue;
-    }
-    if (block.type === "h3") {
-      lines.push(`### ${runsToText(block.inlines)}`);
-      lines.push("");
-      continue;
-    }
-    if (block.type === "li") {
-      const indent = "  ".repeat(block.depth ?? 0);
-      const bullet = block.ordered ? "1." : "-";
-      lines.push(`${indent}${bullet} ${runsToText(block.inlines)}`);
-      continue;
-    }
-    lines.push(runsToText(block.inlines));
-    lines.push("");
-  }
-  return lines.join("\n").trim();
-}
-
-export function contentTextToBlocks(content: string, image?: { src: string; alt: string; caption?: string }) {
-  const blocks: ArticleBlock[] = [];
-  if (image?.src) {
-    blocks.push({
-      type: "image",
-      src: image.src,
-      alt: image.alt || "",
-      caption: image.caption || image.alt || "",
-    });
-  }
-
-  const lines = content.replace(/\r\n/g, "\n").split("\n");
-  let paragraph: string[] = [];
-
-  function flushParagraph() {
-    const text = paragraph.join(" ").trim();
-    paragraph = [];
-    if (!text) return;
-    blocks.push({ type: "p", inlines: [{ text }] });
-  }
-
-  for (const rawLine of lines) {
-    const line = rawLine.trimEnd();
-    const trimmed = line.trim();
-    if (!trimmed) {
-      flushParagraph();
-      continue;
-    }
-    if (trimmed.startsWith("## ")) {
-      flushParagraph();
-      blocks.push({ type: "h2", inlines: [{ text: trimmed.slice(3).trim(), bold: true }] });
-      continue;
-    }
-    if (trimmed.startsWith("### ")) {
-      flushParagraph();
-      blocks.push({ type: "h3", inlines: [{ text: trimmed.slice(4).trim() }] });
-      continue;
-    }
-    const listMatch = /^( *)([-*]|\d+\.)\s+(.*)$/.exec(line);
-    if (listMatch) {
-      flushParagraph();
-      const depth = Math.floor(listMatch[1].length / 2);
-      const ordered = /^\d+\./.test(listMatch[2]);
-      blocks.push({
-        type: "li",
-        depth,
-        ordered,
-        inlines: [{ text: listMatch[3] }],
-      });
-      continue;
-    }
-    paragraph.push(trimmed);
-  }
-  flushParagraph();
-  return blocks;
 }
 
 export function formatDateLabel(date: string) {
@@ -137,9 +57,7 @@ export function findExistingBlogPost(key: string) {
 }
 
 export async function readBlogOverrides(): Promise<OverrideMap> {
-  "use cache";
-  cacheTag(BLOG_OVERRIDES_TAG);
-  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+  // Uncached so admin saves show up on the next request / router.refresh().
   return (await readOverrideMap()) as OverrideMap;
 }
 
