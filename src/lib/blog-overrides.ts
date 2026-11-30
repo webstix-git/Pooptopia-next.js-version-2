@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from "next/cache";
+import { connection } from "next/server";
 import { blogPosts, type BlogPost } from "@/lib/blog";
 import { blocksToContentText, contentTextToBlocks } from "@/lib/blog-content";
 import { blogSlug, getLocalBlogHref, liveSlugForLocalHref } from "@/lib/blog-href";
@@ -57,7 +58,8 @@ export function findExistingBlogPost(key: string) {
 }
 
 export async function readBlogOverrides(): Promise<OverrideMap> {
-  // Uncached so admin saves show up on the next request / router.refresh().
+  // Request-time: Blob get(useCache:false) uses Date.now() and cannot prerender.
+  await connection();
   return (await readOverrideMap()) as OverrideMap;
 }
 
