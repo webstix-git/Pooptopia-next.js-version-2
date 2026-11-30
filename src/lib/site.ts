@@ -26,6 +26,7 @@ export const NOW_HIRING_URL =
 export type NavItem = {
   href?: string;
   label: string;
+  openInNewTab?: boolean;
   children?: NavItem[];
 };
 
@@ -54,6 +55,7 @@ export const headerNav: NavItem[] = [
     label: "Resources",
     children: [
       { href: CLIENT_LOGIN, label: "Client Log-In" },
+      { href: "/login", label: "Admin Log-In", openInNewTab: true },
       { href: DOG_PARK_URL, label: "Pooptopia Dog Park" },
       { href: NOW_HIRING_URL, label: "Now Hiring" },
     ],
@@ -87,6 +89,7 @@ export const siteNav: NavItem[] = [
     label: "Resources",
     children: [
       { href: CLIENT_LOGIN, label: "Client Log-In" },
+      { href: "/login", label: "Admin Log-In", openInNewTab: true },
       { href: DOG_PARK_URL, label: "Pooptopia Dog Park" },
       { href: NOW_HIRING_URL, label: "Now Hiring" },
     ],

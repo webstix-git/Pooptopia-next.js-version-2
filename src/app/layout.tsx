@@ -34,7 +34,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${hanken.variable} ${titan.variable} ${dmSans.variable} ${outfit.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${hanken.variable} ${titan.variable} ${dmSans.variable} ${outfit.variable}`}
+    >
       <body>
         <Header />
         {children}

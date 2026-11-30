@@ -41,9 +41,15 @@ function NavAnchor({
     );
   }
 
-  if (item.href.startsWith("http")) {
+  if (item.href.startsWith("http") || item.openInNewTab) {
     return (
-      <a href={item.href} target="_blank" rel="noreferrer" onClick={onNavigate}>
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noreferrer"
+        onClick={onNavigate}
+        aria-current={itemIsCurrent(item, pathname, exact) ? "page" : undefined}
+      >
         {item.label}
       </a>
     );

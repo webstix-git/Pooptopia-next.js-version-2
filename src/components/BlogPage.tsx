@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { AdminBlogBarSlot } from "@/components/AdminBlogBarSlot";
 import { BlogCards } from "@/components/BlogCards";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
-import { blogPosts } from "@/lib/blog";
 import { blogSlug } from "@/lib/blog-href";
+import { getBlogPostsWithOverrides } from "@/lib/blog-overrides";
 import { liveBlogCategories } from "@/lib/live-blog-categories";
 import { blogPostMatches } from "@/lib/search";
 
@@ -19,7 +20,7 @@ function getPostCategories(href: string) {
   return liveBlogCategories[slug] ?? [];
 }
 
-export function BlogPage({
+export async function BlogPage({
   selectedCategory = "All Posts",
   currentPage = 1,
   query = "",
@@ -28,11 +29,13 @@ export function BlogPage({
   currentPage?: number;
   query?: string;
 }) {
+  const blogPosts = await getBlogPostsWithOverrides();
   const activeCategory = categories.includes(selectedCategory) ? selectedCategory : "All Posts";
   const searchQuery = query.trim();
-  const categoryPosts = activeCategory === "All Posts"
-    ? blogPosts
-    : blogPosts.filter((post) => getPostCategories(post.href).includes(activeCategory));
+  const categoryPosts =
+    activeCategory === "All Posts"
+      ? blogPosts
+      : blogPosts.filter((post) => getPostCategories(post.href).includes(activeCategory));
   const posts = searchQuery
     ? blogPosts.filter((post) => blogPostMatches(post, searchQuery))
     : categoryPosts;
@@ -51,6 +54,7 @@ export function BlogPage({
 
   return (
     <main className="reference-page reference-blog-page">
+      <AdminBlogBarSlot />
       <ReferencePageHero
         title="Woof to Waste Blog"
         lead="Tips for Happier Dogs and Cleaner Yards"
@@ -61,14 +65,16 @@ export function BlogPage({
           <div className="blog-toolbar">
             <nav className="reference-blog-categories" aria-label="Blog categories">
               {categories.map((category) => {
-                const href = category === "All Posts"
-                  ? "/about/blog"
-                  : `/about/blog?blogcategory=${encodeURIComponent(category)}`;
+                const href =
+                  category === "All Posts"
+                    ? "/about/blog"
+                    : `/about/blog?blogcategory=${encodeURIComponent(category)}`;
                 return (
                   <Link
                     key={category}
                     className={category === activeCategory ? "is-active" : ""}
                     href={href}
+                    scroll={false}
                     aria-current={category === activeCategory ? "page" : undefined}
                   >
                     {category}
@@ -105,6 +111,7 @@ export function BlogPage({
                   key={pageNumber}
                   className={pageNumber === page ? "is-active" : ""}
                   href={getPageHref(pageNumber)}
+                  scroll={false}
                   aria-current={pageNumber === page ? "page" : undefined}
                 >
                   {pageNumber}

@@ -33335,6 +33335,54 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       ],
       "type": "p"
     }
-  ]
+  ],
+  "admin-edit-test-post": [
+    {
+      type: "image",
+      src: "/images/blog/olive-and-louie.jpg",
+      alt: "Olive and Louie posing for the admin edit test post",
+      caption: "Olive and Louie posing for the admin edit test post",
+    },
+    {
+      type: "p",
+      inlines: [
+        {
+          text: "This is a temporary test blog post used to verify admin edit tools. You can change the heading, description, date, image, caption, and body content from the admin view.",
+        },
+      ],
+    },
+    {
+      type: "h2",
+      inlines: [{ text: "What you can edit", bold: true }],
+    },
+    {
+      type: "li",
+      inlines: [{ text: "Heading" }],
+    },
+    {
+      type: "li",
+      inlines: [{ text: "Description" }],
+    },
+    {
+      type: "li",
+      inlines: [{ text: "Day and date" }],
+    },
+    {
+      type: "li",
+      inlines: [{ text: "Image and caption" }],
+    },
+    {
+      type: "li",
+      inlines: [{ text: "Article content" }],
+    },
+    {
+      type: "p",
+      inlines: [
+        {
+          text: "After editing, use Preview on the admin bar to confirm the live-site look, then Exit preview to keep editing.",
+        },
+      ],
+    },
+  ],
 };
 

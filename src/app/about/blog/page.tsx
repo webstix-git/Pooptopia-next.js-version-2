@@ -29,9 +29,27 @@ async function BlogListing({ searchParams }: { searchParams: BlogSearchParams })
   );
 }
 
+function BlogListingFallback() {
+  return (
+    <main className="reference-page reference-blog-page">
+      <section className="reference-page-hero">
+        <div className="wrap reference-page-hero-inner">
+          <h1>Woof to Waste Blog</h1>
+          <h2 className="reference-page-lead">Tips for Happier Dogs and Cleaner Yards</h2>
+        </div>
+      </section>
+      <section className="reference-blog-content">
+        <div className="wrap">
+          <p className="blog-search-status">Loading posts…</p>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function Page({ searchParams }: { searchParams: BlogSearchParams }) {
   return (
-    <Suspense fallback={<BlogPage />}>
+    <Suspense fallback={<BlogListingFallback />}>
       <BlogListing searchParams={searchParams} />
     </Suspense>
   );

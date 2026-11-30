@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { blogPosts } from "@/lib/blog";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
@@ -26,7 +27,7 @@ const localSlugOverrides: Record<string, string> = {
   "winter-weight-management-adjusting-your-dogs-diet-and-exercise":
     "winter-weight-management-adjusting-your-dog’s-diet-and-exercise",
   "year-in-review-celebrating-your-dogs-wins-in-2024":
-    "year-in-review-celebrating-your-dog’s-wins-in-2024",
+    "year-in-review-celebrating-your-dogs-wins-in-2024",
   "the-science-behind-dog-poop-what-your-dogs-poop-can-tell-you":
     "the-science-behind-dog-poop-what-your-dog’s-poop-can-tell-you",
 };
@@ -67,7 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : { title: "Blog - Pooptopia" };
 }
 
-export default async function Page({ params }: PageProps) {
+async function BlogSlugPage({ params }: PageProps) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
   const post = getPost(decodedSlug);
@@ -104,5 +105,13 @@ export default async function Page({ params }: PageProps) {
       description={description}
       blocks={blocks}
     />
+  );
+}
+
+export default function Page(props: PageProps) {
+  return (
+    <Suspense fallback={<main className="reference-page reference-blog-detail-page" />}>
+      <BlogSlugPage {...props} />
+    </Suspense>
   );
 }

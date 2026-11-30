@@ -490,4 +490,11 @@ export const blogPosts: BlogPost[] = [
     dateLabel: "May 18, 2024",
     image: "/images/blog/lawn-condition.jpg",
   },
+  {
+    title: "Admin Edit Test Post",
+    href: "/about/blog/admin-edit-test-post",
+    date: "2024-05-01",
+    dateLabel: "May 1, 2024",
+    image: "/images/blog/olive-and-louie.jpg",
+  },
 ];

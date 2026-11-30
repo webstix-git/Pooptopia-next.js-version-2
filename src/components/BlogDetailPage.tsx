@@ -1,6 +1,14 @@
-import { BlogArticle } from "@/components/BlogArticle";
-import { BlogPostLayout } from "@/components/BlogPostLayout";
-import { ReferencePageHero } from "@/components/ReferencePageHero";
+import { AdminBlogBarSlot } from "@/components/AdminBlogBarSlot";
+import { EditableBlogDetail } from "@/components/EditableBlogDetail";
+import { liveSlugForLocalHref } from "@/lib/blog-href";
+import {
+  applyDetailOverride,
+  findExistingBlogPost,
+  getBaseDescription,
+  overrideKeyFromHref,
+  readBlogOverrides,
+} from "@/lib/blog-overrides";
+import { liveBlogDescriptions } from "@/lib/live-blog-descriptions";
 import type { ArticleBlock } from "@/lib/neosporin-article";
 
 type BlogDetailPageProps = {
@@ -12,20 +20,59 @@ type BlogDetailPageProps = {
   blocks: ArticleBlock[];
 };
 
-export function BlogDetailPage({ title, currentHref, date, dateLabel, description, blocks }: BlogDetailPageProps) {
+function detailBaseDescription({
+  currentHref,
+  description,
+}: Pick<BlogDetailPageProps, "currentHref" | "description">) {
+  const postKey = overrideKeyFromHref(currentHref);
+  const post = findExistingBlogPost(postKey);
+  const liveSlug = liveSlugForLocalHref(currentHref);
   return (
-    <main className="reference-page reference-blog-detail-page">
-      <ReferencePageHero eyebrow="Woof to Waste Blog" title={title} description={description} />
-      <section className="reference-blog-detail-content">
-        <div className="wrap">
-          <BlogPostLayout currentHref={currentHref}>
-            <div className="reference-blog-detail-date">
-              <time dateTime={date}>{dateLabel}</time>
-            </div>
-            <BlogArticle blocks={blocks} />
-          </BlogPostLayout>
-        </div>
-      </section>
-    </main>
+    description ||
+    (post ? getBaseDescription(post) : "") ||
+    liveBlogDescriptions[liveSlug] ||
+    ""
+  );
+}
+
+export async function BlogDetailPage(props: BlogDetailPageProps) {
+  const postKey = overrideKeyFromHref(props.currentHref);
+  const post = findExistingBlogPost(postKey);
+  const overrides = await readBlogOverrides();
+  const override = overrides[postKey];
+  const baseDescription = detailBaseDescription(props);
+
+  const firstImage = props.blocks.find((block) => block.type === "image");
+  const merged = applyDetailOverride(
+    {
+      title: props.title,
+      description: baseDescription,
+      date: props.date,
+      dateLabel: props.dateLabel,
+      blocks: props.blocks,
+      image: firstImage && firstImage.type === "image" ? firstImage.src : post?.image,
+    },
+    override,
+  );
+
+  return (
+    <>
+      <AdminBlogBarSlot />
+      <EditableBlogDetail
+        postKey={postKey}
+        isAdmin={false}
+        detectAdmin
+        title={merged.title}
+        description={merged.description}
+        date={merged.date}
+        dateLabel={merged.dateLabel}
+        image={merged.image}
+        caption={merged.caption}
+        contentText={merged.contentText}
+        currentHref={props.currentHref}
+        blocks={merged.blocks}
+        hideAdminBar
+      />
+    </>
   );
 }
