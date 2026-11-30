@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 const EVENT_NAME = "pooptopia-admin-session";
 
 let loggedIn = false;
+let sessionReady = false;
+let refreshPromise: Promise<boolean> | null = null;
 
 function emit() {
   window.dispatchEvent(new Event(EVENT_NAME));
@@ -15,39 +17,46 @@ function subscribe(onStoreChange: () => void) {
   return () => window.removeEventListener(EVENT_NAME, onStoreChange);
 }
 
-function getSnapshot() {
+function getLoggedInSnapshot() {
   return loggedIn;
+}
+
+function getReadySnapshot() {
+  return sessionReady;
 }
 
 export function setAdminLoggedIn(value: boolean) {
   loggedIn = value;
+  sessionReady = true;
   emit();
 }
 
 export async function refreshAdminSession() {
-  try {
-    const response = await fetch("/api/admin/session");
-    const data = (await response.json()) as { loggedIn?: boolean };
-    loggedIn = Boolean(data.loggedIn);
-  } catch {
-    loggedIn = false;
-  }
-  emit();
-  return loggedIn;
+  if (refreshPromise) return refreshPromise;
+
+  refreshPromise = (async () => {
+    try {
+      const response = await fetch("/api/admin/session");
+      const data = (await response.json()) as { loggedIn?: boolean };
+      loggedIn = Boolean(data.loggedIn);
+    } catch {
+      loggedIn = false;
+    }
+    sessionReady = true;
+    refreshPromise = null;
+    emit();
+    return loggedIn;
+  })();
+
+  return refreshPromise;
 }
 
 export function useAdminSession() {
-  const isAdmin = useSyncExternalStore(subscribe, getSnapshot, () => false);
-  const [ready, setReady] = useState(false);
+  const isAdmin = useSyncExternalStore(subscribe, getLoggedInSnapshot, () => false);
+  const ready = useSyncExternalStore(subscribe, getReadySnapshot, () => false);
 
   useEffect(() => {
-    let cancelled = false;
-    void refreshAdminSession().finally(() => {
-      if (!cancelled) setReady(true);
-    });
-    return () => {
-      cancelled = true;
-    };
+    void refreshAdminSession();
   }, []);
 
   return {
