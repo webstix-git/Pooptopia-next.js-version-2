@@ -152,20 +152,56 @@ export async function writeOverrideMap(data: OverrideRecord) {
   }
 }
 
+/** Site-relative URL that always works in <img>, including private Blob files. */
+export function blogMediaUrl(pathname: string) {
+  return `/api/blog/media?p=${encodeURIComponent(pathname)}`;
+}
+
+/**
+ * Normalize saved image paths so private Vercel Blob URLs still render.
+ * Accepts proxy URLs, Blob CDN URLs, and local /images/blog/uploads paths.
+ */
+export function resolveBlogMediaUrl(src: string) {
+  const value = src.trim();
+  if (!value) return value;
+  if (value.startsWith("/api/blog/media?")) return value;
+
+  if (value.startsWith("/images/blog/uploads/")) {
+    const filename = value.slice("/images/blog/uploads/".length);
+    return blogMediaUrl(`blog/uploads/${filename}`);
+  }
+
+  try {
+    if (value.includes("blob.vercel-storage.com")) {
+      const url = new URL(value);
+      const pathname = url.pathname.replace(/^\/+/, "");
+      if (pathname.startsWith("blog/uploads/")) {
+        return blogMediaUrl(pathname);
+      }
+    }
+  } catch {
+    // keep original
+  }
+
+  return value;
+}
+
 export async function storeUploadedImage(filename: string, body: Buffer, contentType: string) {
   const pathname = `blog/uploads/${filename}`;
 
   if (hasBlobStorage()) {
     let lastError: unknown;
-    for (const access of ["public", "private"] as const) {
+    // Prefer private (matches Vercel Blob docs); public also fine if the store allows it.
+    for (const access of ["private", "public"] as const) {
       try {
-        const result = await put(pathname, body, {
+        await put(pathname, body, {
           access,
           contentType,
           addRandomSuffix: false,
           allowOverwrite: true,
         });
-        return result.url;
+        // Always return the proxy URL so <img> works for private blobs.
+        return blogMediaUrl(pathname);
       } catch (error) {
         lastError = error;
       }
@@ -177,7 +213,7 @@ export async function storeUploadedImage(filename: string, body: Buffer, content
   try {
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, filename), body);
-    return `/images/blog/uploads/${filename}`;
+    return blogMediaUrl(pathname);
   } catch (error) {
     if (isReadOnlyFsError(error)) {
       throw new Error(readOnlyStorageMessage());

@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag, revalidatePath, revalidateTag } from "next/cache";
 import { blogPosts, type BlogPost } from "@/lib/blog";
 import { blogSlug, getLocalBlogHref, liveSlugForLocalHref } from "@/lib/blog-href";
-import { readOverrideMap, writeOverrideMap } from "@/lib/blog-storage";
+import { readOverrideMap, resolveBlogMediaUrl, writeOverrideMap } from "@/lib/blog-storage";
 import { liveBlogDescriptions } from "@/lib/live-blog-descriptions";
 import { liveBlogImages } from "@/lib/live-blog-images";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
@@ -210,12 +210,13 @@ export function getBaseBlocks(post: BlogPost): ArticleBlock[] {
 }
 
 export function applyPostOverride(post: BlogPost, override?: BlogOverride): BlogPost & { description: string } {
+  const image = override?.image ?? getBaseImage(post);
   return {
     ...post,
     title: override?.title ?? post.title,
     date: override?.date ?? post.date,
     dateLabel: override?.dateLabel ?? post.dateLabel,
-    image: override?.image ?? getBaseImage(post),
+    image: resolveBlogMediaUrl(image),
     description: override?.description ?? getBaseDescription(post),
   };
 }
@@ -252,7 +253,7 @@ export function applyDetailOverride(
   const firstImage = normalizedBlocks.find((block) => block.type === "image") as
     | Extract<ArticleBlock, { type: "image" }>
     | undefined;
-  const image = override?.image ?? base.image ?? firstImage?.src ?? "";
+  const image = resolveBlogMediaUrl(override?.image ?? base.image ?? firstImage?.src ?? "");
   const caption = override?.caption ?? firstImage?.caption ?? "";
 
   const blocks = override?.content
@@ -265,7 +266,7 @@ export function applyDetailOverride(
         if (block.type !== "image") return block;
         return {
           ...block,
-          src: override?.image ?? block.src,
+          src: resolveBlogMediaUrl(override?.image ?? block.src),
           caption: override?.caption ?? block.caption,
         };
       });
