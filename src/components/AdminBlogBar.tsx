@@ -5,10 +5,11 @@ import { useState } from "react";
 import { useAdminPreview } from "@/components/admin-preview";
 import { setAdminLoggedIn } from "@/components/admin-session";
 
-export function AdminBlogBar() {
+export function AdminBlogBar({ showPreview = false }: { showPreview?: boolean }) {
   const router = useRouter();
   const { preview, setPreview } = useAdminPreview();
   const [pending, setPending] = useState(false);
+  const previewEnabled = showPreview && preview;
 
   async function logout() {
     setPending(true);
@@ -22,7 +23,7 @@ export function AdminBlogBar() {
     }
   }
 
-  if (preview) {
+  if (previewEnabled) {
     return (
       <div className="admin-blog-bar is-preview" role="status">
         <div className="admin-blog-bar-inner">
@@ -49,9 +50,11 @@ export function AdminBlogBar() {
           Admin mode is on. Open any existing post and use <strong>Edit</strong> next to each field.
         </p>
         <div className="admin-blog-bar-actions">
-          <button type="button" className="is-preview" onClick={() => setPreview(true)}>
-            Preview
-          </button>
+          {showPreview ? (
+            <button type="button" className="is-preview" onClick={() => setPreview(true)}>
+              Preview
+            </button>
+          ) : null}
           <button type="button" onClick={logout} disabled={pending}>
             {pending ? "Signing out…" : "Sign out"}
           </button>

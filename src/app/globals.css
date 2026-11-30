@@ -123,7 +123,8 @@ input {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 50;
+  /* Above admin bar so nav dropdowns are not covered while scrolling */
+  z-index: 90;
   background: #ffffff;
   box-shadow: none;
   transition: background 0.3s ease, box-shadow 0.3s ease;
@@ -9429,7 +9430,7 @@ h3.faq-page-trigger {
 .admin-blog-bar {
   position: sticky;
   top: var(--header-bar-height, 86px);
-  z-index: 80;
+  z-index: 40;
   width: 100%;
   margin: 0;
   padding: 0;

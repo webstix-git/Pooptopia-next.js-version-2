@@ -651,9 +651,9 @@ export function EditableBlogDetail({
                     <code>### Subheading</code>. Lists: <code>- item</code>.
                   </p>
                 </InlineEditBox>
-              ) : null}
-
-              <BlogArticle blocks={bodyBlocks} />
+              ) : (
+                <BlogArticle blocks={bodyBlocks} />
+              )}
             </div>
           </BlogPostLayout>
         </div>

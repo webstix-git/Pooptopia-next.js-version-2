@@ -57,7 +57,7 @@ export async function BlogDetailPage(props: BlogDetailPageProps) {
 
   return (
     <>
-      <AdminBlogBarSlot />
+      <AdminBlogBarSlot showPreview />
       <EditableBlogDetail
         postKey={postKey}
         isAdmin={false}
