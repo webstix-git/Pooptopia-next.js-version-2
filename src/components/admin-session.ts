@@ -3,10 +3,12 @@
 import { useEffect, useSyncExternalStore } from "react";
 
 const EVENT_NAME = "pooptopia-admin-session";
+const STORAGE_KEY = "pooptopia-admin-logged-in";
 
 let loggedIn = false;
 let sessionReady = false;
 let refreshPromise: Promise<boolean> | null = null;
+let storageHydrated = false;
 
 function emit() {
   window.dispatchEvent(new Event(EVENT_NAME));
@@ -25,9 +27,38 @@ function getReadySnapshot() {
   return sessionReady;
 }
 
+function readStoredLogin() {
+  try {
+    return window.sessionStorage.getItem(STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeStoredLogin(value: boolean) {
+  try {
+    if (value) window.sessionStorage.setItem(STORAGE_KEY, "1");
+    else window.sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // ignore storage failures
+  }
+}
+
+function hydrateFromStorage() {
+  if (storageHydrated || typeof window === "undefined") return;
+  storageHydrated = true;
+  if (sessionReady) return;
+  if (readStoredLogin()) {
+    loggedIn = true;
+    sessionReady = true;
+  }
+}
+
 export function setAdminLoggedIn(value: boolean) {
   loggedIn = value;
   sessionReady = true;
+  storageHydrated = true;
+  writeStoredLogin(value);
   emit();
 }
 
@@ -43,6 +74,8 @@ export async function refreshAdminSession() {
       loggedIn = false;
     }
     sessionReady = true;
+    storageHydrated = true;
+    writeStoredLogin(loggedIn);
     refreshPromise = null;
     emit();
     return loggedIn;
@@ -56,6 +89,8 @@ export function useAdminSession() {
   const ready = useSyncExternalStore(subscribe, getReadySnapshot, () => false);
 
   useEffect(() => {
+    hydrateFromStorage();
+    if (sessionReady) emit();
     void refreshAdminSession();
   }, []);
 

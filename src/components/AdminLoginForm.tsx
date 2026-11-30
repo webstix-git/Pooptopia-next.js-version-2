@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
-import { setAdminLoggedIn } from "@/components/admin-session";
+import { useEffect, useState, type FormEvent } from "react";
+import { refreshAdminSession, setAdminLoggedIn } from "@/components/admin-session";
 
 export function AdminLoginForm() {
   const router = useRouter();
@@ -10,6 +10,18 @@ export function AdminLoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void refreshAdminSession().then((loggedIn) => {
+      if (!cancelled && loggedIn) {
+        router.replace("/about/blog");
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [router]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,7 +42,6 @@ export function AdminLoginForm() {
       }
       setAdminLoggedIn(true);
       router.replace(data?.redirectTo || "/about/blog");
-      router.refresh();
     } catch {
       setError("Could not reach the server. Try again.");
     } finally {
@@ -46,6 +57,7 @@ export function AdminLoginForm() {
           name="username"
           type="text"
           autoComplete="username"
+          placeholder="Enter your username"
           value={username}
           onChange={(event) => setUsername(event.target.value)}
           required
@@ -57,6 +69,7 @@ export function AdminLoginForm() {
           name="password"
           type="password"
           autoComplete="current-password"
+          placeholder="Enter your password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           required

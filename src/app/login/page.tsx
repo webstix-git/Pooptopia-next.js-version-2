@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { Suspense } from "react";
 import { AdminLoginForm } from "@/components/AdminLoginForm";
-import { isAdminLoggedIn } from "@/lib/admin-auth";
 
 export const metadata: Metadata = {
   title: "Admin Login - Pooptopia",
@@ -10,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-function AdminLoginPanel() {
+export default function LoginPage() {
   return (
     <main className="admin-login-page">
       <section className="admin-login-panel">
@@ -34,20 +31,5 @@ function AdminLoginPanel() {
         <AdminLoginForm />
       </section>
     </main>
-  );
-}
-
-async function AdminGate() {
-  if (await isAdminLoggedIn()) {
-    redirect("/about/blog");
-  }
-  return <AdminLoginPanel />;
-}
-
-export default function LoginPage() {
-  return (
-    <Suspense fallback={<AdminLoginPanel />}>
-      <AdminGate />
-    </Suspense>
   );
 }
