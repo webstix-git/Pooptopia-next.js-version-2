@@ -62,7 +62,7 @@ async function streamToString(stream: ReadableStream<Uint8Array>) {
 async function readOverridesFromBlob(): Promise<Record<string, unknown>> {
   try {
     const result = await get(OVERRIDES_PATHNAME, { access: "public", useCache: false });
-    if (result.statusCode !== 200 || !result.stream) return {};
+    if (!result || result.statusCode !== 200 || !result.stream) return {};
     const raw = await streamToString(result.stream);
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     return parsed && typeof parsed === "object" ? parsed : {};
