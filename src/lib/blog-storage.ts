@@ -113,13 +113,10 @@ export async function readOverrideMap(): Promise<OverrideRecord> {
   try {
     if (hasBlobStorage()) {
       const fromBlob = await readOverridesFromBlob();
-      if (Object.keys(fromBlob).length > 0) {
-        setMemoryCache(fromBlob);
-        return fromBlob;
-      }
-      const fromDisk = await readOverridesFromDisk();
-      setMemoryCache(fromDisk);
-      return fromDisk;
+      // When Blob is configured, it is the source of truth — even if empty.
+      // Falling back to disk here caused live to show stale committed JSON.
+      setMemoryCache(fromBlob);
+      return fromBlob;
     }
     const fromDisk = await readOverridesFromDisk();
     setMemoryCache(fromDisk);

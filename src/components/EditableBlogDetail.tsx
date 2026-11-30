@@ -207,6 +207,16 @@ export function EditableBlogDetail({
   const displayImage = liveImage || heroImage?.src || "";
   const displayCaption = liveCaption || heroImage?.caption || "";
 
+  function sameText(a: string | undefined, b: string | undefined) {
+    return (a ?? "").trim() === (b ?? "").trim();
+  }
+
+  function sameMedia(a: string | undefined, b: string | undefined) {
+    const left = decodeURIComponent((a ?? "").trim());
+    const right = decodeURIComponent((b ?? "").trim());
+    return left === right;
+  }
+
   useEffect(() => {
     const saved = pendingSaveRef.current;
     const nextTitle = saved?.title ?? title;
@@ -226,7 +236,9 @@ export function EditableBlogDetail({
     setDraftCaption(nextCaption);
     setDraftContent(nextContent);
 
-    if (saved?.content !== undefined || saved?.image !== undefined || saved?.caption !== undefined) {
+    // Always rebuild from the live content text when we have a pending save,
+    // otherwise trust the server blocks.
+    if (saved) {
       setLiveBlocks(
         contentTextToBlocks(nextContent, {
           src: nextImage || image,
@@ -241,11 +253,11 @@ export function EditableBlogDetail({
     // Drop the pending save once the server props match what we saved.
     if (
       saved &&
-      (saved.title === undefined || saved.title === title) &&
-      (saved.description === undefined || saved.description === description) &&
-      (saved.image === undefined || saved.image === image) &&
-      (saved.caption === undefined || saved.caption === caption) &&
-      (saved.content === undefined || saved.content === contentText)
+      (saved.title === undefined || sameText(saved.title, title)) &&
+      (saved.description === undefined || sameText(saved.description, description)) &&
+      (saved.image === undefined || sameMedia(saved.image, image)) &&
+      (saved.caption === undefined || sameText(saved.caption, caption)) &&
+      (saved.content === undefined || sameText(saved.content, contentText))
     ) {
       pendingSaveRef.current = null;
     }
@@ -371,11 +383,27 @@ export function EditableBlogDetail({
       }
 
       const body: Record<string, string> = { key: postKey };
-      if (field === "title") body.title = draftTitle;
-      if (field === "description") body.description = draftDescription;
-      if (field === "image") body.image = imagePath;
-      if (field === "caption") body.caption = draftCaption;
-      if (field === "content") body.content = draftContent;
+      const optimistic: SavedOverride = {};
+      if (field === "title") {
+        body.title = draftTitle;
+        optimistic.title = draftTitle;
+      }
+      if (field === "description") {
+        body.description = draftDescription;
+        optimistic.description = draftDescription;
+      }
+      if (field === "image") {
+        body.image = imagePath;
+        optimistic.image = imagePath;
+      }
+      if (field === "caption") {
+        body.caption = draftCaption;
+        optimistic.caption = draftCaption;
+      }
+      if (field === "content") {
+        body.content = draftContent;
+        optimistic.content = draftContent;
+      }
 
       const response = await fetch("/api/admin/blog", {
         method: "PATCH",
@@ -389,15 +417,15 @@ export function EditableBlogDetail({
         setError(data?.error || "Could not save changes.");
         return;
       }
-      if (data?.override) {
-        applySavedOverride(data.override);
-      }
+      // Prefer server override, fall back to what we just sent so the UI never blanks.
+      applySavedOverride({ ...optimistic, ...data?.override });
       setEditing(null);
       setPendingFile(null);
       setPreviewUrl((current) => {
         if (current) URL.revokeObjectURL(current);
         return "";
       });
+      // Soft refresh in the background; pendingSaveRef prevents stale props from wiping UI.
       router.refresh();
     } catch {
       setError("Could not reach the server. Try again.");
@@ -625,7 +653,7 @@ export function EditableBlogDetail({
                 </InlineEditBox>
               ) : null}
 
-              <BlogArticle blocks={heroImage ? bodyBlocks : blocks} />
+              <BlogArticle blocks={bodyBlocks} />
             </div>
           </BlogPostLayout>
         </div>

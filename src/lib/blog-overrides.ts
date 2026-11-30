@@ -98,7 +98,10 @@ export async function writeBlogOverride(key: string, patch: BlogOverride) {
   overrides[key] = next;
   await writeOverrideMap(overrides);
   revalidateBlogViews(key);
-  return next;
+  return {
+    ...next,
+    image: next.image ? resolveBlogMediaUrl(next.image) : next.image,
+  };
 }
 
 export function getBaseDescription(post: BlogPost) {
