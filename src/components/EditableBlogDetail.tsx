@@ -20,7 +20,7 @@ import { IconEdit } from "@/components/Icons";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
 import type { ArticleBlock } from "@/lib/neosporin-article";
 
-type EditableField = "title" | "description" | "date" | "image" | "caption" | "content";
+type EditableField = "title" | "description" | "image" | "caption" | "content";
 
 type EditableBlogDetailProps = {
   postKey: string;
@@ -178,7 +178,6 @@ export function EditableBlogDetail({
   const [editing, setEditing] = useState<EditableField | null>(null);
   const [draftTitle, setDraftTitle] = useState(title);
   const [draftDescription, setDraftDescription] = useState(description);
-  const [draftDate, setDraftDate] = useState(date);
   const [draftImage, setDraftImage] = useState(image);
   const [draftCaption, setDraftCaption] = useState(caption);
   const [draftContent, setDraftContent] = useState(contentText);
@@ -190,6 +189,14 @@ export function EditableBlogDetail({
   const { heroImage, bodyBlocks } = splitHeroImage(blocks);
   const displayImage = image || heroImage?.src || "";
   const displayCaption = caption || heroImage?.caption || "";
+
+  useEffect(() => {
+    setDraftTitle(title);
+    setDraftDescription(description);
+    setDraftImage(image);
+    setDraftCaption(caption);
+    setDraftContent(contentText);
+  }, [title, description, image, caption, contentText]);
 
   useEffect(() => {
     if (preview || !isAdmin) setEditing(null);
@@ -225,7 +232,6 @@ export function EditableBlogDetail({
   function resetDrafts() {
     setDraftTitle(title);
     setDraftDescription(description);
-    setDraftDate(date);
     setDraftImage(image || heroImage?.src || "");
     setDraftCaption(caption || heroImage?.caption || "");
     setDraftContent(contentText);
@@ -282,7 +288,6 @@ export function EditableBlogDetail({
       const body: Record<string, string> = { key: postKey };
       if (field === "title") body.title = draftTitle;
       if (field === "description") body.description = draftDescription;
-      if (field === "date") body.date = draftDate;
       if (field === "image") body.image = imagePath;
       if (field === "caption") body.caption = draftCaption;
       if (field === "content") body.content = draftContent;
@@ -397,31 +402,9 @@ export function EditableBlogDetail({
       <section className="reference-blog-detail-content">
         <div className="wrap">
           <BlogPostLayout currentHref={currentHref}>
-            <div className="reference-blog-detail-date admin-editable-field">
+            <div className="reference-blog-detail-date">
               <time dateTime={date}>{dateLabel}</time>
-              {showTools ? (
-                <FieldEditButton label="day and date" onClick={() => openEdit("date")} />
-              ) : null}
             </div>
-
-            {showTools && editing === "date" ? (
-              <InlineEditBox
-                title="day and date"
-                pending={pending}
-                error={error}
-                onCancel={() => setEditing(null)}
-                onSave={() => save("date")}
-              >
-                <label>
-                  <span>Date</span>
-                  <input
-                    type="date"
-                    value={draftDate}
-                    onChange={(event) => setDraftDate(event.target.value)}
-                  />
-                </label>
-              </InlineEditBox>
-            ) : null}
 
             {heroImage || displayImage ? (
               <figure className={`admin-hero-figure${showTools ? " is-admin" : ""}`}>

@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { cacheTag, revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { connection } from "next/server";
 import { blogPosts, type BlogPost } from "@/lib/blog";
 import { blogSlug, getLocalBlogHref, liveSlugForLocalHref } from "@/lib/blog-href";
 import { liveBlogDescriptions } from "@/lib/live-blog-descriptions";
@@ -160,9 +161,23 @@ async function readBlogOverridesFromDisk(): Promise<OverrideMap> {
 }
 
 export async function readBlogOverrides(): Promise<OverrideMap> {
-  "use cache";
-  cacheTag(BLOG_OVERRIDES_TAG);
+  // Request-time read so admin saves show up immediately (no stale "use cache").
+  await connection();
   return readBlogOverridesFromDisk();
+}
+
+function revalidateBlogViews(key: string) {
+  try {
+    revalidateTag(BLOG_OVERRIDES_TAG, { expire: 0 });
+  } catch {
+    // Route handlers can lack the static-generation store; disk is source of truth.
+  }
+  try {
+    revalidatePath("/about/blog");
+    revalidatePath(`/about/blog/${encodeURIComponent(key)}`);
+  } catch {
+    // Same as above — save must still succeed.
+  }
 }
 
 export async function writeBlogOverride(key: string, patch: BlogOverride) {
@@ -186,9 +201,19 @@ export async function writeBlogOverride(key: string, patch: BlogOverride) {
     if (next[field] === "") delete next[field];
   }
   overrides[key] = next;
-  await fs.mkdir(path.dirname(OVERRIDES_PATH), { recursive: true });
-  await fs.writeFile(OVERRIDES_PATH, `${JSON.stringify(overrides, null, 2)}\n`, "utf8");
-  revalidateTag(BLOG_OVERRIDES_TAG, { expire: 0 });
+  try {
+    await fs.mkdir(path.dirname(OVERRIDES_PATH), { recursive: true });
+    await fs.writeFile(OVERRIDES_PATH, `${JSON.stringify(overrides, null, 2)}\n`, "utf8");
+  } catch (error) {
+    const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+    if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
+      throw new Error(
+        "Server filesystem is read-only. Blog edits cannot be saved on this host. Use a writable Node host or attach persistent storage for data/blog-overrides.json.",
+      );
+    }
+    throw error instanceof Error ? error : new Error("Could not write blog overrides.");
+  }
+  revalidateBlogViews(key);
   return next;
 }
 

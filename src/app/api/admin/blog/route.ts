@@ -61,6 +61,13 @@ export async function PATCH(request: Request) {
     return Response.json({ error: "No changes provided." }, { status: 400 });
   }
 
-  const saved = await writeBlogOverride(overrideKeyFromHref(getLocalBlogHref(post)), patch);
-  return Response.json({ ok: true, override: saved });
+  try {
+    const saved = await writeBlogOverride(overrideKeyFromHref(getLocalBlogHref(post)), patch);
+    return Response.json({ ok: true, override: saved });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Could not save changes.";
+    console.error("[admin/blog] save failed:", error);
+    return Response.json({ error: message }, { status: 500 });
+  }
 }

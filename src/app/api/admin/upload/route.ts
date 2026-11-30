@@ -39,9 +39,24 @@ export async function POST(request: Request) {
   const ext = EXT_BY_TYPE[file.type] || ".jpg";
   const filename = `upload-${Date.now()}-${randomBytes(4).toString("hex")}${ext}`;
   const dir = path.join(process.cwd(), "public", "images", "blog", "uploads");
-  await fs.mkdir(dir, { recursive: true });
-  const buffer = Buffer.from(await file.arrayBuffer());
-  await fs.writeFile(path.join(dir, filename), buffer);
+  try {
+    await fs.mkdir(dir, { recursive: true });
+    const buffer = Buffer.from(await file.arrayBuffer());
+    await fs.writeFile(path.join(dir, filename), buffer);
+  } catch (error) {
+    const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+    console.error("[admin/upload] failed:", error);
+    if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
+      return Response.json(
+        {
+          error:
+            "Server filesystem is read-only. Image uploads need a writable public/images/blog/uploads directory.",
+        },
+        { status: 500 },
+      );
+    }
+    return Response.json({ error: "Could not upload image." }, { status: 500 });
+  }
 
   return Response.json({ ok: true, path: `/images/blog/uploads/${filename}` });
 }
