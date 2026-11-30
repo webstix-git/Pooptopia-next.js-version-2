@@ -67,7 +67,6 @@ export const liveBlogDescriptions: Record<string, string> = {
   "why-you-should-rake-up-those-fall-leaves-for-your-yard-and-dog": "Ah, fall! The season of pumpkin spice lattes, cozy sweaters, and... leaf-covered yards. For many, those vibrant, crunchy fall leaves blanket the lawn with an inviting carpet of color, but they also bring a few hidden sur...",
   "winter-weight-management-adjusting-your-dog’s-diet-and-exercise": "As temperatures drop and snow blankets the ground, your dog’s activity levels may plummet right along with them. The combination of reduced exercise and the temptation to indulge in extra treats during the holidays can l...",
   "winter-yard-tips-keeping-your-dog-safe-and-comfortable": "Winter can transform your yard into a magical wonderland, but it also presents challenges for pet owners. Between icy sidewalks, hidden hazards under the snow, and the bitter cold, ensuring your dog’s safety and comfort ...",
-  "year-in-review-celebrating-your-dog’s-wins-in-2024": "As we bid farewell to 2024 and welcome a brand-new year, it’s the perfect time to reflect on all the joyful moments, milestones, and successes your dog has achieved over the past 12 months. From learning new tricks to ma...",
-  "admin-edit-test-post": "A simple test post for checking admin edit tools: heading, description, date, image, caption, and content."
+  "year-in-review-celebrating-your-dog’s-wins-in-2024": "As we bid farewell to 2024 and welcome a brand-new year, it’s the perfect time to reflect on all the joyful moments, milestones, and successes your dog has achieved over the past 12 months. From learning new tricks to ma..."
 };
 

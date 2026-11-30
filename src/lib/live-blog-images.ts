@@ -67,6 +67,5 @@ export const liveBlogImages: Record<string, string> = {
   "creating-a-safe-and-dog-poop-free-yard-tips-for-dog-owners": "/images/blog/safe-yard.jpg",
   "what-to-look-for-when-choosing-a-doggie-daycare": "/images/blog/doggie-daycare.jpg",
   "how-dogs-are-considered-property-in-terms-of-the-law": "/images/blog/dogs-as-property.jpg",
-  "how-will-picking-up-dog-poop-keep-my-lawn-in-good-condition": "/images/blog/lawn-condition.jpg",
-  "admin-edit-test-post": "/images/blog/olive-and-louie.jpg"
+  "how-will-picking-up-dog-poop-keep-my-lawn-in-good-condition": "/images/blog/lawn-condition.jpg"
 };

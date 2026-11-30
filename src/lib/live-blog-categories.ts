@@ -219,9 +219,6 @@ export const liveBlogCategories: Record<string, string[]> = {
   ],
   "how-will-picking-up-dog-poop-keep-my-lawn-in-good-condition": [
     "Lawn Health & Dog Poop"
-  ],
-  "admin-edit-test-post": [
-    "Our Why"
   ]
 };
 

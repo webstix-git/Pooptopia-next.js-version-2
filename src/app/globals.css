@@ -9486,8 +9486,8 @@ h3.faq-page-trigger {
 
 .admin-blog-bar-inner {
   box-sizing: border-box;
-  width: 1280px;
-  max-width: 100%;
+  width: min(1280px, calc(100% - 40px));
+  max-width: 1280px;
   margin: 0 auto;
   padding: 14px 0;
   min-height: 48px;
@@ -9496,6 +9496,22 @@ h3.faq-page-trigger {
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
+}
+
+@media (max-width: 640px) {
+  .admin-blog-bar-inner {
+    width: min(1280px, calc(100% - 32px));
+    padding: 12px 0;
+    gap: 10px 12px;
+  }
+
+  .admin-blog-bar p {
+    flex: 1 1 100%;
+  }
+
+  .admin-blog-bar-actions {
+    width: 100%;
+  }
 }
 
 .admin-blog-bar p {
