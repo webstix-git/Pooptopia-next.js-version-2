@@ -1,9 +1,8 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { connection } from "next/server";
 import { blogPosts, type BlogPost } from "@/lib/blog";
 import { blogSlug, getLocalBlogHref, liveSlugForLocalHref } from "@/lib/blog-href";
+import { readOverrideMap, writeOverrideMap } from "@/lib/blog-storage";
 import { liveBlogDescriptions } from "@/lib/live-blog-descriptions";
 import { liveBlogImages } from "@/lib/live-blog-images";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
@@ -24,8 +23,6 @@ export type BlogOverride = {
 };
 
 type OverrideMap = Record<string, BlogOverride>;
-
-const OVERRIDES_PATH = path.join(process.cwd(), "data", "blog-overrides.json");
 
 function runsToText(runs: ArticleRun[]) {
   return runs.map((run) => run.text).join("");
@@ -140,37 +137,17 @@ export function findExistingBlogPost(key: string) {
   });
 }
 
-async function ensureOverridesFile() {
-  try {
-    await fs.access(OVERRIDES_PATH);
-  } catch {
-    await fs.mkdir(path.dirname(OVERRIDES_PATH), { recursive: true });
-    await fs.writeFile(OVERRIDES_PATH, "{}\n", "utf8");
-  }
-}
-
-async function readBlogOverridesFromDisk(): Promise<OverrideMap> {
-  await ensureOverridesFile();
-  try {
-    const raw = await fs.readFile(OVERRIDES_PATH, "utf8");
-    const parsed = JSON.parse(raw) as OverrideMap;
-    return parsed && typeof parsed === "object" ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
 export async function readBlogOverrides(): Promise<OverrideMap> {
   // Request-time read so admin saves show up immediately (no stale "use cache").
   await connection();
-  return readBlogOverridesFromDisk();
+  return (await readOverrideMap()) as OverrideMap;
 }
 
 function revalidateBlogViews(key: string) {
   try {
     revalidateTag(BLOG_OVERRIDES_TAG, { expire: 0 });
   } catch {
-    // Route handlers can lack the static-generation store; disk is source of truth.
+    // Route handlers can lack the static-generation store; storage is source of truth.
   }
   try {
     revalidatePath("/about/blog");
@@ -186,7 +163,7 @@ export async function writeBlogOverride(key: string, patch: BlogOverride) {
     throw new Error("Only existing blog posts can be edited.");
   }
 
-  const overrides = await readBlogOverridesFromDisk();
+  const overrides = (await readOverrideMap()) as OverrideMap;
   const next: BlogOverride = { ...overrides[key], ...patch };
   if (next.date && !patch.dateLabel) {
     next.dateLabel = formatDateLabel(next.date);
@@ -201,18 +178,7 @@ export async function writeBlogOverride(key: string, patch: BlogOverride) {
     if (next[field] === "") delete next[field];
   }
   overrides[key] = next;
-  try {
-    await fs.mkdir(path.dirname(OVERRIDES_PATH), { recursive: true });
-    await fs.writeFile(OVERRIDES_PATH, `${JSON.stringify(overrides, null, 2)}\n`, "utf8");
-  } catch (error) {
-    const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
-    if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
-      throw new Error(
-        "Server filesystem is read-only. Blog edits cannot be saved on this host. Use a writable Node host or attach persistent storage for data/blog-overrides.json.",
-      );
-    }
-    throw error instanceof Error ? error : new Error("Could not write blog overrides.");
-  }
+  await writeOverrideMap(overrides);
   revalidateBlogViews(key);
   return next;
 }
