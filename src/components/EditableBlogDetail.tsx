@@ -442,12 +442,20 @@ export function EditableBlogDetail({
         title={
           showTools ? (
             <span
-              className={`admin-editable-field admin-hero-heading${
+              className={`admin-editable-field admin-hero-heading admin-hero-field-box${
                 editing === "title" ? " is-editing" : ""
               }`}
             >
               {editing === "title" ? (
-                <span className="admin-white-tab-wrap">
+                <>
+                  <span className="admin-hero-field-corner">
+                    <InlineEditActions
+                      pending={pending}
+                      error={error}
+                      onCancel={() => setEditing(null)}
+                      onSave={() => save("title")}
+                    />
+                  </span>
                   <AutoGrowTextarea
                     className="admin-white-tab admin-white-tab-title"
                     value={draftTitle}
@@ -455,21 +463,15 @@ export function EditableBlogDetail({
                     aria-label="Edit heading"
                     autoFocus
                   />
-                  <InlineEditActions
-                    pending={pending}
-                    error={error}
-                    onCancel={() => setEditing(null)}
-                    onSave={() => save("title")}
-                  />
-                </span>
+                </>
               ) : (
                 <>
-                  <span className="admin-hero-text">{liveTitle}</span>
                   <FieldEditButton
                     label="heading"
-                    className="admin-field-edit-on-hero"
+                    className="admin-field-edit-on-hero admin-hero-field-corner"
                     onClick={() => openEdit("title")}
                   />
+                  <span className="admin-hero-text">{liveTitle}</span>
                 </>
               )}
             </span>
@@ -480,12 +482,20 @@ export function EditableBlogDetail({
         description={
           showTools ? (
             <span
-              className={`admin-editable-field admin-hero-description${
+              className={`admin-editable-field admin-hero-description admin-hero-field-box${
                 editing === "description" ? " is-editing" : ""
               }`}
             >
               {editing === "description" ? (
-                <span className="admin-white-tab-wrap">
+                <>
+                  <span className="admin-hero-field-corner">
+                    <InlineEditActions
+                      pending={pending}
+                      error={error}
+                      onCancel={() => setEditing(null)}
+                      onSave={() => save("description")}
+                    />
+                  </span>
                   <AutoGrowTextarea
                     className="admin-white-tab admin-white-tab-description"
                     value={draftDescription}
@@ -493,21 +503,15 @@ export function EditableBlogDetail({
                     aria-label="Edit description"
                     autoFocus
                   />
-                  <InlineEditActions
-                    pending={pending}
-                    error={error}
-                    onCancel={() => setEditing(null)}
-                    onSave={() => save("description")}
-                  />
-                </span>
+                </>
               ) : (
                 <>
-                  <span className="admin-hero-text">{liveDescription || "No description yet."}</span>
                   <FieldEditButton
                     label="description"
-                    className="admin-field-edit-on-hero"
+                    className="admin-field-edit-on-hero admin-hero-field-corner"
                     onClick={() => openEdit("description")}
                   />
+                  <span className="admin-hero-text">{liveDescription || "No description yet."}</span>
                 </>
               )}
             </span>

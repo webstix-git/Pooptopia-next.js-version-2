@@ -6390,6 +6390,12 @@ body.nav-lock {
   }
 }
 
+.reference-blog-content .blog-card-item,
+.blog-band .blog-card-item {
+  position: relative;
+  height: 100%;
+}
+
 .reference-blog-content .blog-card,
 .blog-band .blog-card {
   display: block;
@@ -6399,6 +6405,33 @@ body.nav-lock {
   background: #fff;
   color: #4e3948;
   box-shadow: 0 8px 24px rgba(78, 57, 72, 0.1);
+}
+
+.blog-card-edit {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1.5px solid #d56ea7;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #d56ea7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(45, 31, 42, 0.12);
+}
+
+.blog-card-edit:hover,
+.blog-card-edit:focus-visible {
+  background: #fff5fb;
 }
 
 .reference-blog-content .blog-card img,
@@ -9427,9 +9460,18 @@ h3.faq-page-trigger {
   color: #4e3948;
 }
 
+.admin-blog-bar-spacer {
+  display: block;
+  width: 100%;
+  height: var(--admin-blog-bar-height, 76px);
+  pointer-events: none;
+}
+
 .admin-blog-bar {
-  position: sticky;
+  position: fixed;
   top: var(--header-bar-height, 86px);
+  left: 0;
+  right: 0;
   z-index: 40;
   width: 100%;
   margin: 0;
@@ -9524,10 +9566,57 @@ h3.faq-page-trigger {
   text-align: center;
 }
 
+.admin-hero-field-box {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 56px 18px 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.admin-hero-field-box.is-editing {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-hero-field-corner {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  margin: 0;
+}
+
+.admin-hero-field-box > .admin-field-edit.admin-hero-field-corner {
+  align-self: auto;
+  margin: 0;
+}
+
+.admin-hero-field-corner .admin-inline-edit-actions {
+  margin: 0;
+  justify-content: flex-end;
+}
+
+.admin-hero-field-corner .admin-inline-edit-error {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+
 .reference-page-hero h1:has(.admin-hero-heading),
 .reference-page-hero-description:has(.admin-hero-description) {
   width: 100%;
-  max-width: 100%;
+  max-width: min(52em, 100%);
+}
+
+.reference-page-hero h1:has(.admin-hero-heading) {
+  max-width: min(40em, 100%);
 }
 
 .admin-hero-heading .admin-field-edit,
@@ -9541,6 +9630,10 @@ h3.faq-page-trigger {
   display: block;
   width: 100%;
   white-space: normal;
+}
+
+.admin-hero-field-box .admin-white-tab {
+  box-shadow: none;
 }
 
 .reference-blog-detail-date.admin-editable-field {

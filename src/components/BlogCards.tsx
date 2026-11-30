@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogCardEditButton } from "@/components/BlogCardEditButton";
 import type { BlogPost } from "@/lib/blog";
 import { getLocalBlogHref, liveSlugForLocalHref } from "@/lib/blog-href";
 import { liveBlogCategories } from "@/lib/live-blog-categories";
@@ -26,23 +27,27 @@ function getBlogCategories(post: BlogPost) {
 export function BlogCards({ posts }: { posts: BlogCardPost[] }) {
   return (
     <ul className="blog-grid">
-      {posts.map((post) => (
-        <li key={post.href}>
-          <Link className="blog-card" href={getLocalBlogHref(post)} prefetch>
-            <img src={getBlogImage(post)} alt="" />
-            <div className="blog-card-body">
-              <div className="blog-card-meta">
-                <time dateTime={post.date}>{post.dateLabel}</time>
-                {getBlogCategories(post).length ? (
-                  <span>{getBlogCategories(post).join(", ")}</span>
-                ) : null}
+      {posts.map((post) => {
+        const href = getLocalBlogHref(post);
+        return (
+          <li key={post.href} className="blog-card-item">
+            <Link className="blog-card" href={href} prefetch>
+              <img src={getBlogImage(post)} alt="" />
+              <div className="blog-card-body">
+                <div className="blog-card-meta">
+                  <time dateTime={post.date}>{post.dateLabel}</time>
+                  {getBlogCategories(post).length ? (
+                    <span>{getBlogCategories(post).join(", ")}</span>
+                  ) : null}
+                </div>
+                <h3>{post.title}</h3>
+                <p className="blog-card-description">{getBlogDescription(post)}</p>
               </div>
-              <h3>{post.title}</h3>
-              <p className="blog-card-description">{getBlogDescription(post)}</p>
-            </div>
-          </Link>
-        </li>
-      ))}
+            </Link>
+            <BlogCardEditButton href={href} />
+          </li>
+        );
+      })}
     </ul>
   );
 }
