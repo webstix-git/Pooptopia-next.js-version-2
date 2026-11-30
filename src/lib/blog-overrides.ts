@@ -283,7 +283,12 @@ export function applyDetailOverride(
 }
 
 export async function getBlogPostsWithOverrides() {
-  const overrides = await readBlogOverrides();
+  let overrides: OverrideMap = {};
+  try {
+    overrides = await readBlogOverrides();
+  } catch (error) {
+    console.error("[blog-overrides] read failed:", error);
+  }
   return blogPosts.map((post) => {
     const key = overrideKeyFromHref(getLocalBlogHref(post));
     return applyPostOverride(post, overrides[key]);

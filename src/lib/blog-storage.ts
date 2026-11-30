@@ -23,12 +23,6 @@ export function readOnlyStorageMessage() {
 
 async function readOverridesFromDisk(): Promise<Record<string, unknown>> {
   try {
-    await fs.access(OVERRIDES_DISK_PATH);
-  } catch {
-    await fs.mkdir(path.dirname(OVERRIDES_DISK_PATH), { recursive: true });
-    await fs.writeFile(OVERRIDES_DISK_PATH, "{}\n", "utf8");
-  }
-  try {
     const raw = await fs.readFile(OVERRIDES_DISK_PATH, "utf8");
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     return parsed && typeof parsed === "object" ? parsed : {};
@@ -60,39 +54,53 @@ async function streamToString(stream: ReadableStream<Uint8Array>) {
 }
 
 async function readOverridesFromBlob(): Promise<Record<string, unknown>> {
-  try {
-    const result = await get(OVERRIDES_PATHNAME, { access: "public", useCache: false });
-    if (!result || result.statusCode !== 200 || !result.stream) return {};
-    const raw = await streamToString(result.stream);
-    const parsed = JSON.parse(raw) as Record<string, unknown>;
-    return parsed && typeof parsed === "object" ? parsed : {};
-  } catch {
-    return {};
+  // Prefer private (Vercel default docs); fall back to public for older stores.
+  for (const access of ["private", "public"] as const) {
+    try {
+      const result = await get(OVERRIDES_PATHNAME, { access, useCache: false });
+      if (!result || result.statusCode !== 200 || !result.stream) continue;
+      const raw = await streamToString(result.stream);
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      if (parsed && typeof parsed === "object") return parsed;
+    } catch {
+      // try next access mode / fall through
+    }
   }
+  return {};
 }
 
 async function writeOverridesToBlob(data: Record<string, unknown>) {
-  await put(OVERRIDES_PATHNAME, `${JSON.stringify(data, null, 2)}\n`, {
-    access: "public",
-    contentType: "application/json",
-    addRandomSuffix: false,
-    allowOverwrite: true,
-  });
+  const body = `${JSON.stringify(data, null, 2)}\n`;
+  let lastError: unknown;
+  for (const access of ["private", "public"] as const) {
+    try {
+      await put(OVERRIDES_PATHNAME, body, {
+        access,
+        contentType: "application/json",
+        addRandomSuffix: false,
+        allowOverwrite: true,
+      });
+      return;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("Could not write overrides to Blob.");
 }
 
 export async function readOverrideMap(): Promise<Record<string, unknown>> {
-  if (hasBlobStorage()) {
-    const fromBlob = await readOverridesFromBlob();
-    // Prefer blob when configured; fall back to disk seed on first use.
-    if (Object.keys(fromBlob).length > 0) return fromBlob;
-    const fromDisk = await readOverridesFromDisk().catch(() => ({}));
-    if (Object.keys(fromDisk).length > 0) {
-      await writeOverridesToBlob(fromDisk);
-      return fromDisk;
+  try {
+    if (hasBlobStorage()) {
+      const fromBlob = await readOverridesFromBlob();
+      if (Object.keys(fromBlob).length > 0) return fromBlob;
+      // Disk seed is local/dev only — never write to Blob during a page read.
+      return readOverridesFromDisk();
     }
+    return readOverridesFromDisk();
+  } catch (error) {
+    console.error("[blog-storage] readOverrideMap failed:", error);
     return {};
   }
-  return readOverridesFromDisk();
 }
 
 export async function writeOverrideMap(data: Record<string, unknown>) {
@@ -120,13 +128,21 @@ export async function storeUploadedImage(filename: string, body: Buffer, content
   const pathname = `blog/uploads/${filename}`;
 
   if (hasBlobStorage()) {
-    const result = await put(pathname, body, {
-      access: "public",
-      contentType,
-      addRandomSuffix: false,
-      allowOverwrite: true,
-    });
-    return result.url;
+    let lastError: unknown;
+    for (const access of ["public", "private"] as const) {
+      try {
+        const result = await put(pathname, body, {
+          access,
+          contentType,
+          addRandomSuffix: false,
+          allowOverwrite: true,
+        });
+        return result.url;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError instanceof Error ? lastError : new Error("Could not upload image to Blob.");
   }
 
   const dir = path.join(process.cwd(), "public", "images", "blog", "uploads");
