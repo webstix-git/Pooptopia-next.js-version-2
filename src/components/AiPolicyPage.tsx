@@ -3,12 +3,12 @@ import { InfoPage } from "@/components/InfoPage";
 export function AiPolicyPage() {
   return (
     <InfoPage
-      title="AI Policy"
+      title="AI policy"
       lede="How Pooptopia handles visits, follow-up, and the photographs on this website."
     >
       <article className="policy-sheet">
         <header className="policy-sheet-head">
-          <h2>Pooptopia AI Policy</h2>
+          <h2>Pooptopia AI policy</h2>
           <p className="policy-rev">Last updated October 9, 2026</p>
         </header>
         <p>

@@ -27,9 +27,9 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Pooptopia - Premium Dog Waste Removal & Yard Sanitation · Kenosha, WI",
+  title: "Dog Poop Pickup & Dog Waste Removal in Kenosha, WI | Pooptopia",
   description:
-    "Family-run dog waste removal and yard sanitation in Kenosha, Wisconsin. A two-person team details your yard, sanitizes as they go, and confirms your gate is secured.",
+    "Family-operated dog poop pickup and dog waste removal in Kenosha, WI. Two-person teams, in-person estimates, and a recap and photo after every visit.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

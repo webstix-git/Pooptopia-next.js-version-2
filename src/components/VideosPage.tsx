@@ -6,7 +6,7 @@ export function VideosPage() {
   return (
     <main className="reference-page reference-videos-page">
       <ReferencePageHero
-        title="Pooptopia Videos"
+        title="Pooptopia videos"
         lead="Inside Pooptopia"
         description="We had a chance to sit down the other day and create this video about why we decided to start a dog poop pickup service."
       />

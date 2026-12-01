@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { faqs, type FaqItem } from "@/lib/site";
 
 export function FaqAnswer({ item }: { item: FaqItem }) {
@@ -30,14 +33,44 @@ export function FaqAnswer({ item }: { item: FaqItem }) {
 }
 
 export function FaqList({ items = faqs }: { items?: FaqItem[] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
   return (
     <div className="faq-page-list">
-      {items.map((item) => (
-        <div key={item.q} className="faq-page-item is-open">
-          <h3 className="faq-page-trigger">{item.q}</h3>
-          <FaqAnswer item={item} />
-        </div>
-      ))}
+      {items.map((item, index) => {
+        const isOpen = openIndex === index;
+        const panelId = `faq-panel-${index}`;
+        const triggerId = `faq-trigger-${index}`;
+
+        return (
+          <div key={item.q} className={isOpen ? "faq-page-item is-open" : "faq-page-item"}>
+            <h3 className="faq-page-heading">
+              <button
+                id={triggerId}
+                type="button"
+                className="faq-page-trigger"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpenIndex(isOpen ? null : index)}
+              >
+                <span>{item.q}</span>
+                <svg className="faq-page-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </h3>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              className="faq-page-panel"
+              hidden={!isOpen}
+            >
+              <FaqAnswer item={item} />
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

@@ -27,39 +27,39 @@ const packages: {
     imageAlt: "Before and after a Pooptopia Premium Package visit",
     points: [
       [
-        "Weekly Scheduled Visits.",
+        "Weekly scheduled visits.",
         "A regular weekly cleanup you do not have to keep adding to your calendar. Each visit covers the full search, removal, and spot sanitization routine so the yard stays ready for your dogs year-round.",
       ],
       [
-        "Cross-Grid Search.",
+        "Cross-grid search.",
         "A trained two-person crew searches the yard in perpendicular directions. That cross-grid walk helps catch waste that a single path can miss.",
       ],
       [
-        "Bagged Waste and Haul Away.",
+        "Waste bagged and hauled away.",
         "We do not just scoop and leave it for you. Waste is bagged and hauled away so you never have to handle disposal.",
       ],
       [
-        "Spot Sanitization.",
+        "Spot sanitization.",
         "When residue is left behind, we sanitize the affected area. That step helps reduce bacteria and odor so the outdoor space is safer and cleaner for pets and family.",
       ],
       [
-        "Toy Pickup.",
+        "Toy pickup.",
         "Dogs love their toys, and a clear play area matters. We gather toys left in the yard and return them to one spot, usually the patio or deck.",
       ],
       [
-        "In-Person Estimate.",
-        "We meet you first and walk the yard before service begins. That visit lets us assess your yard's needs and recommend the right plan with Kim and David.",
+        "In-person estimate.",
+        "We meet you first and walk the yard before service begins. You meet Kim and David, who assess your yard’s needs and recommend the right plan.",
       ],
       [
-        "Includes Up to Two Dogs.",
+        "Includes up to two dogs.",
         "This package includes services for two dogs, with the option to add more dogs.",
       ],
       [
-        "Equipment Sanitization.",
-        "Your dog's health is the priority. Tools and equipment are sanitized after each job so nothing is carried from one yard to another.",
+        "Equipment sanitization.",
+        "If residue gets on equipment, we sanitize it on the spot. All equipment is sanitized after every job, so nothing carries into the next yard.",
       ],
       [
-        "Security Photo After Every Visit.",
+        "Security photo after every visit.",
         "After every visit we send a security photo for peace of mind: your latched gate, or the completed yard if there is no gate. You know when we were there and that the job was finished.",
       ],
     ],
@@ -68,44 +68,44 @@ const packages: {
     label: "Best value",
     title: "Pooptopia Prestige Package",
     frequency: "Twice-weekly dog waste removal",
-    description: "Twice-weekly dog waste removal for busy households. Each visit includes a thorough search, waste removal, and spot sanitization on the affected area, so buildup stays under control.",
+    description: "Twice-weekly dog waste removal for busy households. Each visit includes a thorough search, waste removal, and sanitizing and deodorizing every spot where waste is picked up, so buildup stays under control.",
     image: "/images/plans/prestige.jpg",
-    imageAlt: "Pooptopia technician cleaning a garden bed with sanitation equipment",
+    imageAlt: "Pooptopia team member picking up dog waste in a garden bed.",
     points: [
       [
-        "Twice-Weekly Scheduled Visits.",
+        "Twice-weekly scheduled visits.",
         "Two visits each week mean less buildup and less odor. The yard stays fresh and ready to use between cleanups.",
       ],
       [
-        "Cross-Grid Search.",
+        "Cross-grid search.",
         "A trained two-person crew searches the yard in perpendicular directions. That cross-grid walk helps catch waste that a single path can miss.",
       ],
       [
-        "Bagged Waste and Haul Away.",
+        "Waste bagged and hauled away.",
         "We do not just scoop and leave it for you. Waste is bagged and hauled away so you never have to handle disposal.",
       ],
       [
-        "Spot Sanitization.",
-        "When residue is left behind, we sanitize the affected area. That step helps reduce bacteria and odor so the outdoor space is safer and cleaner for pets and family.",
+        "Every pickup spot sanitized and deodorized.",
+        "With Prestige, every spot where waste is picked up is sprayed to sanitize and deodorize it, not only the spots where residue is left behind. That step helps reduce bacteria and odor so the outdoor space is safer and cleaner for pets and family.",
       ],
       [
-        "Toy Pickup.",
+        "Toy pickup.",
         "Dogs love their toys, and a clear play area matters. We gather toys left in the yard and return them to one spot, usually the patio or deck.",
       ],
       [
-        "In-Person Estimate.",
-        "We meet you first and walk the yard before service begins. That visit lets us assess your yard's needs and recommend the right plan with Kim and David.",
+        "In-person estimate.",
+        "We meet you first and walk the yard before service begins. You meet Kim and David, who assess your yard’s needs and recommend the right plan.",
       ],
       [
-        "Equipment Sanitization.",
-        "Your dog's health is the priority. Tools and equipment are sanitized after each job so nothing is carried from one yard to another.",
+        "Equipment sanitization.",
+        "Your dog’s health is the priority. If residue gets on equipment during a job, we sanitize it on the spot. Tools and equipment are also sanitized after each job so nothing is carried from one yard to another.",
       ],
       [
-        "Security Photo After Every Visit.",
+        "Security photo after every visit.",
         "After every visit we send a security photo for peace of mind: your latched gate, or the completed yard if there is no gate. You know when we were there and that the job was finished.",
       ],
       [
-        "Includes a Pack of One or More Dogs.",
+        "Includes a pack of one or more dogs.",
         "One dog or several, Prestige covers the dogs in your household.",
       ],
     ],
@@ -113,41 +113,41 @@ const packages: {
   {
     label: "One time",
     title: "Pooptopia Precision Clean",
-    frequency: "One-time / spring cleaning service",
-    description: "When you need help getting caught up or a spring cleaning pick up. This service is mostly for spring pick up after the thaw, but is available any time of the year. A one-time, thorough dog waste removal to get you caught up and prepare your lawn for the first mow of the season.",
+    frequency: "One-time or spring cleanup",
+    description: "Need to get caught up? Precision Clean is mostly booked for spring pickup after the thaw, but it’s available any time of year. One thorough visit gets you caught up and gets the lawn ready for the first mow of the season.",
     image: "/images/plans/precision-clean.jpg",
-    imageAlt: "A yard restored by the Pooptopia Precision Clean service",
+    imageAlt: "Before and after a Pooptopia Precision Clean spring cleanup.",
     points: [
       [
-        "One-Time / Spring Cleaning Pickup.",
-        "Built for spring pick up after the thaw, and available any time you need to get caught up. One thorough visit clears the backlog so the lawn is ready for the first mow of the season.",
+        "One-time or spring cleanup.",
+        "Need to get caught up? Precision Clean is mostly booked for spring pickup after the thaw, but it’s available any time of year. One thorough visit clears the backlog so the lawn is ready for the first mow of the season.",
       ],
       [
-        "Cross-Grid Search.",
+        "Cross-grid search.",
         "A trained two-person crew searches the yard in perpendicular directions. That cross-grid walk helps catch waste that a single path can miss.",
       ],
       [
-        "Bagged Waste and Haul Away.",
+        "Waste bagged and hauled away.",
         "We do not just scoop and leave it for you. Waste is bagged and hauled away so you never have to handle disposal.",
       ],
       [
-        "Spot Sanitization.",
+        "Spot sanitization.",
         "When residue is left behind, we sanitize the affected area. That step helps reduce bacteria and odor so the outdoor space is safer and cleaner for pets and family.",
       ],
       [
-        "Toy Pickup.",
+        "Toy pickup.",
         "Dogs love their toys, and a clear play area matters. We gather toys left in the yard and return them to one spot, usually the patio or deck.",
       ],
       [
-        "In-Person Estimate.",
-        "We meet you first and walk the yard before service begins. That visit lets us assess your yard's needs and recommend the right plan with Kim and David.",
+        "In-person estimate.",
+        "We meet you first and walk the yard before service begins. You meet Kim and David, who assess your yard’s needs and recommend the right plan.",
       ],
       [
-        "Equipment Sanitization.",
-        "Your dog's health is the priority. Tools and equipment are sanitized after each job so nothing is carried from one yard to another.",
+        "Equipment sanitization.",
+        "If residue gets on equipment, we sanitize it on the spot. All equipment is sanitized after every job, so nothing carries into the next yard.",
       ],
       [
-        "Security Photo After Every Visit.",
+        "Security photo after every visit.",
         "After every visit we send a security photo for peace of mind: your latched gate, or the completed yard if there is no gate. You know when we were there and that the job was finished.",
       ],
     ],
@@ -158,10 +158,10 @@ const packages: {
     title: "Paw Protection by Pooptopia",
     frequency: "Added level of protection",
     description: [
-      "Most dog owners don't think twice about what their dog picks up in the yard, but the truth is, what's out there doesn't stay out there. Parasites, bacteria, and harmful pathogens can live in soil and grass long after waste has been removed. Every time your dog walks through a contaminated area and licks their paws, they're at risk, and so is everyone in your home.",
-      "That's where Paw Protection by Pooptopia comes in.",
+      "Most dog owners don’t think twice about what their dog picks up in the yard, but the truth is, what’s out there doesn’t stay out there. Parasites, bacteria, and harmful pathogens can live in soil and grass long after waste has been removed. Every time your dog walks through a contaminated area and licks their paws, they’re at risk, and so is everyone in your home.",
+      "That’s where Paw Protection by Pooptopia comes in.",
       <>
-        <strong>Our entire yard sanitization and deodorization</strong> service treats every
+        <strong>Our entire-yard sanitization and deodorization</strong> service treats every
         inch of the area your dog uses, not just the spots where waste was found.
       </>,
     ],
@@ -173,7 +173,7 @@ const packages: {
     ],
     closing: "Because what touches their paws ends up everywhere else.",
     image: "/images/plans/paw-protection.jpg",
-    imageAlt: "Sanitizing treatment for a dog yard",
+    imageAlt: "Cute dog resting her head on the floor.",
     points: [
       [
         "ChlorTastic with Wysiwash.",
@@ -181,7 +181,7 @@ const packages: {
         { href: CHLORTASTIC_SDS_URL, label: "View the ChlorTastic SDS" },
       ],
       [
-        "Back When Dry.",
+        "Back when dry.",
         "Once the yard is dry, typically within 30 minutes, your dogs are safe to return and enjoy the space they love.",
       ],
       [
@@ -219,17 +219,21 @@ const comparison = [
     frequency: "Twice a week",
     mode: "plus" as const,
     summary: "Everything in the Premium package, plus:",
-    includes: ["Twice-weekly visits", "Covers a pack of one or more dogs"],
+    includes: [
+      "Twice-weekly visits",
+      "Every pickup spot sanitized and deodorized",
+      "Covers a pack of one or more dogs",
+    ],
   },
   {
     id: "precision-clean",
     label: "One time",
     name: "Precision Clean",
-    frequency: "One-time / spring, available any time of the year",
+    frequency: "One-time or spring cleanup, available any time of year",
     mode: "plus" as const,
-    summary: "Everything in a Premium visit, as a:",
+    summary: "One Premium-quality visit, when you need it:",
     includes: [
-      "One-time / spring cleanup (mostly after the thaw)",
+      "One-time or spring cleanup",
       "Available any time of the year when you need to get caught up",
     ],
   },
@@ -237,10 +241,10 @@ const comparison = [
     id: "paw-protection",
     label: "Add-on",
     name: "Paw Protection",
-    frequency: "Entire yard sanitization",
+    frequency: "Entire-yard sanitization",
     mode: "addon" as const,
     summary: "Add-on (not a scooping package):",
-    includes: ["Entire yard sanitization & deodorization", "Pairs with Precision Clean"],
+    includes: ["Entire-yard sanitization & deodorization", "Pairs with Precision Clean"],
   },
 ] as const;
 
@@ -249,7 +253,7 @@ export function ServicesPage() {
     <main className="services-page">
       <section className="services-page-hero">
         <div className="wrap services-page-hero-inner">
-          <h1>Dog Poop Removal Services &amp; Packages</h1>
+          <h1>Dog poop removal services &amp; packages</h1>
           <h2 className="services-page-lead">Pick the plan. We handle the rest.</h2>
           <p>Every Pooptopia package starts with a free in-person estimate. Same two-person crew, same sanitized equipment, same photo proof after every visit.</p>
         </div>
@@ -343,7 +347,7 @@ export function ServicesPage() {
       <section className="services-page-cta">
         <div className="wrap">
           <h2>Not sure which plan fits your yard?</h2>
-          <p>That&apos;s exactly what the free in-person estimate is for. Kim and David will walk your yard with you and recommend the right schedule, with no pressure.</p>
+          <p>That’s exactly what the free in-person estimate is for. Kim and David will walk your yard with you and recommend the right schedule, with no pressure.</p>
           <a className="services-package-cta" href={REQUEST_URL}>
             Request Estimate
             <svg className="hero-btn-arrow" viewBox="0 0 24 24" aria-hidden="true">

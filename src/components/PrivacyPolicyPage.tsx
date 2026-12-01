@@ -3,18 +3,18 @@ import { InfoPage } from "@/components/InfoPage";
 export function PrivacyPolicyPage() {
   return (
     <InfoPage
-      title="Our Terms of Service"
+      title="Our terms of service"
     >
       <article className="policy-sheet">
         <header className="policy-sheet-head">
-          <h2>Pooptopia Terms of Service</h2>
+          <h2>Pooptopia terms of service</h2>
           <p className="policy-rev">Rev on: 01/01/2026</p>
         </header>
-        <h3>Our Policy</h3>
+        <h3>Our policy</h3>
         <p>
           Please read the following Terms of Service carefully before agreeing to receive dog waste
-          removal services from Pooptopia (“us,” “we,” or “our”). By engaging our services, you are
-          agreeing to be bound by these Terms of Service (“Terms”).
+          removal services from Pooptopia ("us," "we," or "our"). By engaging our services, you are
+          agreeing to be bound by these Terms of Service ("Terms").
         </p>
         <ol className="policy-sections">
           <li>
@@ -109,7 +109,7 @@ export function PrivacyPolicyPage() {
 
       <article className="policy-sheet">
         <header className="policy-sheet-head">
-          <h2>Pooptopia Terms of Service</h2>
+          <h2>Pooptopia terms of service</h2>
           <p className="policy-rev">Rev on: 01/01/2026</p>
         </header>
         <ol className="policy-sections" start={7}>

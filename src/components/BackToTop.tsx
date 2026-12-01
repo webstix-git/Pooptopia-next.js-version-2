@@ -1,13 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IconArrowUp } from "@/components/Icons";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 400);
+    lastY.current = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const scrollingUp = y < lastY.current;
+      setVisible(y > 400 && scrollingUp);
+      lastY.current = y;
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -25,7 +34,7 @@ export function BackToTop() {
         window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
     >
-      <IconArrowUp size={20} />
+      <IconArrowUp size={18} />
     </button>
   );
 }

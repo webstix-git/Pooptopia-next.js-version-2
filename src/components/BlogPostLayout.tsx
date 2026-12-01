@@ -41,7 +41,7 @@ export function BlogPostLayout({ children, currentHref }: { children: ReactNode;
         </div>
 
         <div className="blog-aside-card blog-recent-card">
-          <h2>Recent Posts</h2>
+          <h2>Recent posts</h2>
           <ul className="blog-related">
             {recent.map((post) => (
               <li key={post.href}>

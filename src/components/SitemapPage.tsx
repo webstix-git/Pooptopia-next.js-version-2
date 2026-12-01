@@ -19,8 +19,8 @@ const groups: SitemapGroup[] = [
   {
     title: "About",
     links: [
-      { href: "/about/our-why", label: "Our Why" },
-      { href: "/about/videos", label: "Pooptopia Videos" },
+      { href: "/about", label: "Our why" },
+      { href: "/about/videos", label: "Pooptopia videos" },
       { href: "/about/blog", label: "Woof to Waste Blog" },
       { href: "/reviews", label: "Reviews" },
     ],
@@ -28,17 +28,17 @@ const groups: SitemapGroup[] = [
   {
     title: "Services",
     links: [
-      { href: "/services", label: "Pooptopia Services" },
-      { href: "/services/new-request", label: "New Estimate Request" },
+      { href: "/services", label: "Pooptopia services" },
+      { href: "/services/new-request", label: "New estimate request" },
     ],
   },
   { title: "Gallery", href: "/gallery" },
   {
     title: "Resources",
     links: [
-      { href: CLIENT_LOGIN, label: "Client Log-In", external: true },
-      { href: DOG_PARK_URL, label: "Pooptopia Dog Park", external: true },
-      { href: NOW_HIRING_URL, label: "Now Hiring", external: true },
+      { href: CLIENT_LOGIN, label: "Client log-in", external: true },
+      { href: DOG_PARK_URL, label: "Pooptopia dog park", external: true },
+      { href: NOW_HIRING_URL, label: "Now hiring", external: true },
       { href: "/faq", label: "FAQs" },
     ],
   },

@@ -12,7 +12,6 @@ const pages = [
   "/contact",
   "/gallery",
   "/about",
-  "/about/our-why",
   "/about/videos",
   "/about/blog",
   "/about/blog/can-you-put-neosporin-on-a-dog",

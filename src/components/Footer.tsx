@@ -5,7 +5,7 @@ import { ADDRESS_MAPS_URL, socials } from "@/lib/site";
 
 const quickLinks = [
   { href: "/", label: "Home" },
-  { href: "/about/our-why", label: "About Us" },
+  { href: "/about", label: "About us" },
   { href: "/reviews", label: "Reviews" },
   { href: "/services", label: "Services" },
   { href: "/gallery", label: "Gallery" },
@@ -45,7 +45,7 @@ export function Footer() {
             <span className="footer-blurb">
               Family-operated dog waste removal and comprehensive yard care in southeastern Wisconsin
               and northern Illinois. Thorough cleanup, targeted spot sanitization, waste haul-away, and
-              clear communication, one less chore for you.
+              clear communication. One less chore for you.
             </span>
             <div className="footer-reach">
               <div className="footer-socials">
@@ -69,7 +69,7 @@ export function Footer() {
                 </a>
                 <span className="footer-contact-item">
                   <IconCalendarPlain size={18} />
-                  <span>Mon-Fri, 9:00 am - 5:00 pm</span>
+                  <span>Mon–Fri, 9:00 a.m.–5:00 p.m.</span>
                 </span>
               </div>
             </div>
@@ -104,12 +104,12 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bar">
-          <span>Copyright © 2026 Pooptopia - All Rights Reserved.</span>
+          <span>© 2026 Get Healthy for You LLC, doing business as Pooptopia. All rights reserved.</span>
           <div className="footer-links">
             <Link href="/sitemap">Sitemap</Link>
-            <Link href="/service-index">Service Index</Link>
-            <Link href="/our-terms-of-service">Our Terms of Service</Link>
-            <Link href="/ai-policy">AI Policy</Link>
+            <Link href="/service-index">Service index</Link>
+            <Link href="/our-terms-of-service">Our terms of service</Link>
+            <Link href="/ai-policy">AI policy</Link>
             <a
               className="footer-credit"
               href="https://www.webstix.com/"

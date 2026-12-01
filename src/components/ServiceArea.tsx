@@ -35,7 +35,7 @@ export function ServiceArea({ showFullLink = false }: { showFullLink?: boolean }
       <section id="area" className="area is-home" data-screen-label="Service Area">
         <div className="wrap area-layout">
           <div className="area-copy">
-            <p className="area-kicker">Dog waste removal service area.</p>
+            <p className="area-kicker">Dog waste removal service area</p>
             <h2 className="titan">
               Local service. Real people. One less chore.
             </h2>
@@ -71,7 +71,7 @@ export function ServiceArea({ showFullLink = false }: { showFullLink?: boolean }
     <section id="area" className="area" data-screen-label="Service Area">
       <div className="wrap area-layout band-pad">
         <div className="area-copy">
-          <span className="eyebrow">Service Area</span>
+          <span className="eyebrow">Service area</span>
           <h2 className="titan">
             Local
             <br />
@@ -86,7 +86,7 @@ export function ServiceArea({ showFullLink = false }: { showFullLink?: boolean }
             County in Wisconsin, plus Lake County in Illinois.
           </p>
           <p>
-            Don&apos;t see your town? Ask. We reconfigure routes regularly and may already be on
+            Don’t see your town? Ask. We reconfigure routes regularly and may already be on
             your street.
           </p>
         </div>

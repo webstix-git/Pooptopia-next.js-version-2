@@ -37,12 +37,12 @@ function GoogleStars({ rating }: { rating: number }) {
 const standouts = [
   {
     icon: "home",
-    title: "Two of us, from the first visit.",
+    title: "Two of us, from the first visit",
     body: "Kim and David come to every estimate together, just like our two-person teams in the field. We walk your yard with you, answer your questions, and help you choose the service that fits.",
   },
   {
     icon: "users",
-    title: "Two-person teams. A thorough search.",
+    title: "Two-person teams. A thorough search",
     body: "Every visit includes two trained team members. We search in perpendicular directions to help find waste that a single pass can miss.",
   },
   {
@@ -58,7 +58,7 @@ const standouts = [
   {
     icon: "dog",
     title: "Toys gathered and tidied",
-    body: "We pick up and tidy your dog's toys as part of the visit. It's one of the small details that makes the service more complete.",
+    body: "We pick up and tidy your dog’s toys as part of the visit. It’s one of the small details that make the service more complete.",
   },
   {
     icon: "camera",
@@ -72,8 +72,8 @@ const standouts = [
   },
   {
     icon: "trash2",
-    title: "Dog waste bagged and hauled away.",
-    body: "We bag the dog waste and take it with us. You don't have to store it in your trash bin between pickups.",
+    title: "Dog waste bagged and hauled away",
+    body: "We bag the dog waste and take it with us. You don’t have to store it in your trash bin between pickups.",
   },
 ];
 
@@ -180,9 +180,9 @@ export async function HomePage() {
                 Stop dodging landmines in your own backyard.
               </h2>
               <p>
-                The smell. The flies. The mess your dog tracks back into the house. It doesn&apos;t take
+                The smell. The flies. The mess your dog tracks back into the house. It doesn’t take
                 long for skipped scooping to become another chore hanging over your week. Pooptopia™
-                takes the rake out of your hands. We scoop, spot sanitize, bag, and haul it away, then
+                takes the rake out of your hands. We scoop, spot-sanitize, bag, and haul it away, then
                 send you a visit recap and a photo of your latched gate or completed yard.
               </p>
               <div className="hero-actions">
@@ -302,7 +302,7 @@ export async function HomePage() {
                   </svg>
                   <h3>Your time is already spoken for</h3>
                 </div>
-                <p>Work, errands, family, and a dog who wants your attention. Spending your free time searching the grass for poop doesn&apos;t need to be part of the routine.</p>
+                <p>Work, errands, family, and a dog who wants your attention. Spending your free time searching the grass for poop doesn’t need to be part of the routine.</p>
               </li>
             </ul>
             <p className="yard-cost-close">
@@ -321,19 +321,19 @@ export async function HomePage() {
               <li>
                 <span className="how-num">1</span>
                 <h3>Tell us about your yard</h3>
-                <p>Complete the estimate request form with a few details about your dogs, your yard, and the service you&apos;re looking for.</p>
+                <p>Complete the estimate request form with a few details about your dogs, your yard, and the service you’re looking for.</p>
               </li>
               <li>
                 <span className="how-num">2</span>
                 <h3>Meet us in person</h3>
-                <p>Meet Kim and David for an in-person estimate. We&apos;ll walk your yard with you, answer your questions, and help you choose the service that fits.</p>
+                <p>Meet Kim and David for an in-person estimate. We’ll walk your yard with you, answer your questions, and help you choose the service that fits.</p>
               </li>
               <li>
                 <span className="how-num">3</span>
                 <h3>Leave the cleanup to us</h3>
                 <p>
                   Our two-person team searches your yard in perpendicular directions, removes the waste,
-                  and spot sanitizes affected areas. You receive arrival and completion updates, plus a detailed recap and photo.
+                  and spot-sanitizes affected areas. You receive arrival and completion updates, plus a detailed recap and photo.
                 </p>
               </li>
             </ol>
@@ -351,7 +351,7 @@ export async function HomePage() {
         <section className="stands" data-screen-label="Why Pooptopia stands out">
           <div className="wrap">
             <p className="stands-kicker">Why Pooptopia stands out</p>
-            <h2 className="titan">There&apos;s more to every visit than picking up the piles.</h2>
+            <h2 className="titan">There’s more to every visit than picking up the piles.</h2>
             <ul className="stands-grid">
               {standouts.map((item) => (
                 <li key={item.title}>
@@ -401,7 +401,7 @@ export async function HomePage() {
               </li>
             </ul>
             <a className="section-btn faq-more" href="/gallery">
-              See What We&apos;ve Cleaned Up
+              See What We’ve Cleaned Up
             </a>
           </div>
         </section>
@@ -411,7 +411,7 @@ export async function HomePage() {
             <p className="plans-kicker">Find your service</p>
             <h2 className="titan">Choose how often we take cleanup off your list.</h2>
             <p className="plans-lead">
-              Weekly visits, twice-weekly visits, or a one-time cleanup. We&apos;ll walk your yard with you
+              Weekly visits, twice-weekly visits, or a one-time cleanup. We’ll walk your yard with you
               at an in-person estimate and explain the service that fits your dogs and your routine.
             </p>
             <ul className="plans-grid">
@@ -421,7 +421,7 @@ export async function HomePage() {
                 <p className="plans-freq">Weekly dog waste removal</p>
                 <p>
                   Comprehensive weekly dog waste removal year-round. Our two-person team does a cross-grid
-                  search, removes and hauls away dog waste, and spot sanitizes the affected area.
+                  search, removes and hauls away dog waste, and spot-sanitizes the affected area.
                 </p>
                 <ul>
                   <li>Weekly scheduled visits</li>
@@ -435,7 +435,7 @@ export async function HomePage() {
                   <li>Security photo after every visit</li>
                 </ul>
                 <a className="plans-cta" href="/services#premium">
-                  See What&apos;s Included
+                  See What’s Included
                 </a>
               </li>
               <li className="plans-card">
@@ -458,19 +458,19 @@ export async function HomePage() {
                   <li>Includes a pack of one or more dogs</li>
                 </ul>
                 <a className="plans-cta" href="/services#prestige">
-                  See What&apos;s Included
+                  See What’s Included
                 </a>
               </li>
               <li className="plans-card">
                 <p className="plans-badge is-once">One time</p>
                 <h3>Pooptopia Precision Clean</h3>
-                <p className="plans-freq">One-time / spring cleaning service</p>
+                <p className="plans-freq">One-time or spring cleanup</p>
                 <p>
-                  When you need help getting caught up or a spring cleaning pick up. Mostly for spring pick
-                  up after the thaw, and available any time of the year.
+                  Need to get caught up? Precision Clean is mostly booked for spring pickup after the
+                  thaw, but it’s available any time of year.
                 </p>
                 <ul>
-                  <li>One-time / spring cleaning pickup</li>
+                  <li>One-time or spring cleanup</li>
                   <li>Cross-grid search</li>
                   <li>Complete waste removal and haul-away</li>
                   <li>Spot sanitization on the affected area</li>
@@ -480,7 +480,7 @@ export async function HomePage() {
                   <li>Security photo after every visit</li>
                 </ul>
                 <a className="plans-cta" href="/services#precision-clean">
-                  See What&apos;s Included
+                  See What’s Included
                 </a>
               </li>
             </ul>
@@ -513,14 +513,14 @@ export async function HomePage() {
                 what dogs encounter in their own yards.
               </p>
               <p>
-                Those experiences helped shape Pooptopia. We&apos;re Kim and David Mendlik, and we run this
+                Those experiences helped shape Pooptopia. We’re Kim and David Mendlik, and we run this
                 family business with a simple standard: pay attention, follow a thorough process, and
                 keep clients informed.
               </p>
               <p>
-                We know how much your dogs mean to you. They&apos;re the reason we take the details seriously.
+                We know how much your dogs mean to you. They’re the reason we take the details seriously.
               </p>
-              <a className="started-cta" href="/about/our-why">
+              <a className="started-cta" href="/about">
                 Meet the Family
               </a>
             </div>
@@ -541,11 +541,11 @@ export async function HomePage() {
               />
               </div>
               <p className="home-video-quote">
-                &ldquo;It was more about what can we do to help families that have dogs so that way their dog is cared for in a way that our dog wasn&apos;t.&rdquo;
+                &ldquo;It was more about what can we do to help families that have dogs so that way their dog is cared for in a way that our dog wasn’t.&rdquo;
               </p>
             </div>
             <div className="home-video-intro-copy">
-              <p className="started-kicker">Our Experience</p>
+              <p className="started-kicker">Our experience</p>
               <h2 className="titan">A thoughtful process. Every yard. Every visit.</h2>
               <p>
                 Experience shows up in the details: knowing where waste gets missed, noticing changes
@@ -553,18 +553,18 @@ export async function HomePage() {
               </p>
               <p>
                 Our trained two-person teams follow a consistent process. We search in perpendicular
-                directions, remove and haul away dog waste, and spot sanitize affected areas. Equipment
+                directions, remove and haul away dog waste, and spot-sanitize affected areas. Equipment
                 is sanitized throughout the job and after every visit.
               </p>
               <p>
-                We also pay attention to your dogs&apos; toys, gate security, unusual waste, and yard hazards.
+                We also pay attention to your dogs’ toys, gate security, unusual waste, and yard hazards.
                 You receive a detailed recap and a photo, so you know what was done and anything we noticed.
               </p>
               <p>
-                Whether you choose our <a href="/services#premium">Pooptopia Premium Package</a>,{" "}
+                Whether you choose the <a href="/services#premium">Pooptopia Premium Package</a>, the{" "}
                 <a href="/services#prestige">Pooptopia Prestige Package</a>, or{" "}
-                <a href="/services#precision-clean">Pooptopia Precision Clean</a>, whichever you choose,
-                you&apos;re working with real people who take the cleanup, and your trust, seriously.
+                <a href="/services#precision-clean">Pooptopia Precision Clean</a>, you’re working
+                with real people who take the cleanup, and your trust, seriously.
               </p>
               <a className="started-cta home-experience-cta" href={REQUEST_URL}>
                 Request Your Estimate
@@ -578,7 +578,7 @@ export async function HomePage() {
             <div className="blog-head">
               <div className="stack">
                 <span className="eyebrow">Woof to Waste Blog</span>
-                <h2 className="titan section-title">Tips for Happier Dogs and Cleaner Yards</h2>
+                <h2 className="titan section-title">Tips for happier dogs and cleaner yards</h2>
               </div>
             </div>
             <p className="blog-description">From everyday dog-care tips to keeping your yard clean through every season, we’re sharing helpful advice <br />and simple ideas for life with your four-legged friends.</p>
@@ -622,12 +622,12 @@ export async function HomePage() {
           <div className="wrap band-pad">
             <div className="faq-page-intro">
               <span className="started-kicker">FAQs</span>
-              <h2 className="titan">Frequently Asked Questions</h2>
+              <h2 className="titan">Frequently asked questions</h2>
               <p className="faq-home-note">
                 Have a question about your yard or our service? Email{" "}
                 <a href="mailto:admin@pooptopia.dog">admin@pooptopia.dog</a> or{" "}
                 <br />
-                call <a href="tel:2623512147">262-351-2147</a>. You&apos;ll hear from the real people behind Pooptopia.
+                call <a href="tel:2623512147">262-351-2147</a>. You’ll hear from the real people behind Pooptopia.
               </p>
             </div>
             <FaqList items={homeFaqs} />

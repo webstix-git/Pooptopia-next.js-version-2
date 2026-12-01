@@ -15,11 +15,11 @@ type GoogleReviewsProps = {
 export function GoogleReviews({
   feed,
   className,
-  label = "Pooptopia Reviews",
+  label = "Pooptopia reviews",
   title = "What clients say about Pooptopia.",
   summary,
   moreHref = "/reviews",
-  moreLabel = "Read All Pooptopia Reviews",
+  moreLabel = "Read all Pooptopia reviews",
   external = false,
 }: GoogleReviewsProps) {
   const reviews = feed.reviews.slice(0, 9);
@@ -32,7 +32,7 @@ export function GoogleReviews({
     >
       <div className="wrap">
         <div className="google-reviews-head">
-          <span className="eyebrow">Pooptopia Reviews</span>
+          <span className="eyebrow">Pooptopia reviews</span>
           <h2 className="titan">{title}</h2>
           {summary ? <p>{summary}</p> : null}
         </div>

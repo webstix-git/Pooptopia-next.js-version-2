@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { IconPhone, IconSearch } from "@/components/Icons";
+import { IconMenu, IconPhone, IconSearch } from "@/components/Icons";
 import { headerNav, REQUEST_URL, type NavItem } from "@/lib/site";
 
 function isCurrent(href: string, pathname: string) {
@@ -170,7 +170,7 @@ export function Header() {
 
   useEffect(() => {
     const syncSearchTitleWidth = () => {
-      const resources = [...document.querySelectorAll<HTMLElement>("[data-nav-label='Resources']")].find(
+      const resources = [...document.querySelectorAll<HTMLElement>("[data-nav-label='Resources’]")].find(
         (item) => item.getBoundingClientRect().width > 0,
       );
       const bar = document.querySelector(".header-bar");
@@ -264,10 +264,11 @@ export function Header() {
           <button
             type="button"
             className="menu-btn"
+            aria-label="Menu"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
-            Menu
+            <IconMenu size={22} />
           </button>
         </div>
       </div>

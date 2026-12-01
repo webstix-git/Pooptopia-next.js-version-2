@@ -49,11 +49,11 @@ const packages: {
   {
     name: "Precision Clean",
     kicker: "Precision Clean",
-    title: "One-time / spring",
-    body: "When you need help getting caught up or a spring cleaning pick up. Available any time of the year.",
+    title: "One-time or spring cleanup",
+    body: "Need to get caught up? Precision Clean is mostly booked for spring pickup after the thaw, but it’s available any time of year.",
     cta: "Request Precision Clean",
     points: [
-      { ok: true, text: "One-time / spring cleaning pickup" },
+      { ok: true, text: "One-time or spring cleanup" },
       { ok: true, text: "Two-person cross-grid search" },
       { ok: true, text: "Waste hauled away" },
       { ok: true, text: "Spot sanitization on the affected area" },
@@ -71,7 +71,7 @@ export function ServiceOfferings() {
     <section id="services" className="services-band" data-screen-label="Services">
       <div className="wrap services-inner">
         <div className="center-copy">
-          <span className="eyebrow">Pooptopia Services</span>
+          <span className="eyebrow">Pooptopia services</span>
           <h2 className="titan section-title">
             Service built around your <em className="em">yard</em>
           </h2>
@@ -141,7 +141,7 @@ export function ServiceOfferings() {
               <span className="extra-kicker">Also available · Let-out &amp; playtime</span>
               <span className="extra-title">Pooptopia Playtime Pickup</span>
               <span className="extra-text">
-                Dog let-out, playtime, and waste pickup while we&apos;re at your yard.
+                Dog let-out, playtime, and waste pickup while we’re at your yard.
               </span>
             </span>
             <span className="extra-arrow" aria-hidden="true">

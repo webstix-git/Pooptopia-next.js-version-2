@@ -21,10 +21,10 @@ export function SearchResultsPage({ query, currentPage = 1 }: { query: string; c
   return (
     <main className="reference-page site-search-page">
       <ReferencePageHero
-        title={searchQuery ? `Search Results for: ${searchQuery}` : "Search"}
+        title={searchQuery ? `Search results for: ${searchQuery}` : "Search"}
         description={
           searchQuery
-            ? `${results.length} ${results.length === 1 ? "page matches" : "pages match"} “${searchQuery}”.`
+            ? `${results.length} ${results.length === 1 ? "page matches" : "pages match"} "${searchQuery}".`
             : "Search pages, services, and blog posts."
         }
       />
@@ -34,7 +34,7 @@ export function SearchResultsPage({ query, currentPage = 1 }: { query: string; c
             <p className="site-search-crumb">
               <Link href="/">Home</Link>
               <span aria-hidden="true"> / </span>
-              <span>Search results for “{searchQuery}”</span>
+              <span>Search results for "{searchQuery}"</span>
             </p>
           ) : (
             <form className="blog-search" action="/search" method="get" role="search">
@@ -46,7 +46,7 @@ export function SearchResultsPage({ query, currentPage = 1 }: { query: string; c
             </form>
           )}
           {searchQuery && results.length === 0 ? (
-            <p className="site-search-empty">No pages matched “{searchQuery}”.</p>
+            <p className="site-search-empty">No pages matched "{searchQuery}".</p>
           ) : (
             <div className="site-search-list">
               {visibleResults.map((result) => (

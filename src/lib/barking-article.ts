@@ -19,7 +19,7 @@ export const barkingArticle: ArticleBlock[] = [
     "type": "p",
     "inlines": [
       {
-        "text": "So, how do you actually get your dog to stop barking without losing your mind? Let's break it down."
+        "text": "So, how do you actually get your dog to stop barking without losing your mind? Let’s break it down."
       }
     ]
   },

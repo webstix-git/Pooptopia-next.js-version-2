@@ -101,7 +101,7 @@ export const skunkArticle: ArticleBlock[] = [
     "depth": 1,
     "inlines": [
       {
-        "text": "This old wives' tale has been around forever, but unless you want a skunky dog that also smells like V8, don’t do it. Tomato juice might "
+        "text": "This old wives’ tale has been around forever, but unless you want a skunky dog that also smells like V8, don’t do it. Tomato juice might "
       },
       {
         "text": "mask",

@@ -68,7 +68,7 @@ export function ContactPage() {
   return (
     <main className="contact-page">
       <PageBanner
-        title="Contact Us"
+        title="Contact us"
         crumb="Contact"
         lede="Tell us about your yard and your dogs. Call, email, or send a note and we will be in touch."
       />
@@ -76,7 +76,7 @@ export function ContactPage() {
       <section className="contact-body" data-screen-label="Contact form">
         <div className="wrap contact-grid">
           <form className="contact-card" onSubmit={onSubmit}>
-            <h2 className="titan">Contact Us</h2>
+            <h2 className="titan">Contact us</h2>
             <p className="contact-lead">Share a few details and we will follow up soon.</p>
 
             <div className="contact-fields">
@@ -161,7 +161,7 @@ export function ContactPage() {
 
           <aside className="contact-side">
             <div className="contact-card">
-              <h2 className="titan">Contact Details</h2>
+              <h2 className="titan">Contact details</h2>
               <ul className="contact-details">
                 <li>
                   <span className="contact-icon">

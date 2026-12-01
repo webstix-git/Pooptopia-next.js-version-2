@@ -6,7 +6,7 @@ export function OurWhyPage() {
   return (
     <main className="contact-page">
       <PageBanner
-        title="Our Why"
+        title="Our why"
         lede="For Tico. With Olive and Louie."
         image="/images/about-family.jpg"
         position="50% 35%"
@@ -20,9 +20,9 @@ export function OurWhyPage() {
               A family business in <em className="em">Kenosha.</em>
             </h2>
             <p>
-              Pooptopia began in January of 2023 as a simple idea between Kim and David: if dogs
+              Pooptopia began in the fall of 2023 as a simple idea between Kim and David: if dogs
               give us unconditional love, the least we can do is give them a clean, safe yard to
-              enjoy.
+              enjoy. We began serving clients in January 2024.
             </p>
             <p>
               What started as a family solution quickly became a family business. Alongside us is
@@ -41,10 +41,10 @@ export function OurWhyPage() {
         </div>
       </section>
 
-      <section className="about-band is-soft" data-screen-label="Our Why">
+      <section className="about-band is-soft" data-screen-label="Our why">
         <div className="wrap about-grid is-flip">
           <div className="about-copy">
-            <span className="eyebrow">Our Why</span>
+            <span className="eyebrow">Our why</span>
             <h2 className="titan">
               For Tico. <em className="em">With Olive and Louie.</em>
             </h2>

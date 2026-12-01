@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminLoginForm } from "@/components/AdminLoginForm";
 
 export const metadata: Metadata = {
-  title: "Admin Login - Pooptopia",
+  title: "Admin login - Pooptopia",
   description: "Sign in to edit existing Woof to Waste blog posts.",
   robots: { index: false, follow: false },
 };

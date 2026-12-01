@@ -932,7 +932,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "So, how do you actually get your dog to stop barking without losing your mind? Let's break it down."
+          "text": "So, how do you actually get your dog to stop barking without losing your mind? Let’s break it down."
         }
       ]
     },
@@ -1808,7 +1808,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "depth": 1,
       "inlines": [
         {
-          "text": "This old wives' tale has been around forever, but unless you want a skunky dog that also smells like V8, don’t do it. Tomato juice might "
+          "text": "This old wives’ tale has been around forever, but unless you want a skunky dog that also smells like V8, don’t do it. Tomato juice might "
         },
         {
           "text": "mask",
@@ -2491,7 +2491,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "text": "If you’ve ever booped your dog’s nose and felt that cool, damp sensation, you’re probably familiar with the age-old question: "
         },
         {
-          "text": "Why are dogs' noses wet?",
+          "text": "Why are dogs’ noses wet?",
           "bold": true
         },
         {
@@ -2503,7 +2503,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "The Quick Answer: It's All About Sniffing and Cooling"
+          "text": "The Quick Answer: It’s All About Sniffing and Cooling"
         }
       ]
     },
@@ -2589,7 +2589,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " from the air. Think of it like a sticky note for smells—the wet surface grabs onto odors, making it easier for your dog to analyze all the fascinating scents around them. Whether it’s last night’s pizza crust, the neighbor’s cat, or another dog’s \"calling card,\" that wet nose is hard at work decoding the world."
+          "text": " from the air. Think of it like a sticky note for smells—the wet surface grabs onto odors, making it easier for your dog to analyze all the fascinating scents around them. Whether it’s last night’s pizza crust, the neighbor’s cat, or another dog’s \“calling card,\” that wet nose is hard at work decoding the world."
         }
       ]
     },
@@ -3294,7 +3294,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "The texture of your dog’s poop is just as important as its color. Use the \"Four Cs\" to assess:"
+          "text": "The texture of your dog’s poop is just as important as its color. Use the \“Four Cs\” to assess:"
         }
       ]
     },
@@ -3959,7 +3959,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Dog Poop Doesn't Disappear in Snow",
+          "text": "Dog Poop Doesn’t Disappear in Snow",
           "bold": true
         }
       ]
@@ -6064,7 +6064,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "As dog owners, we’ve all experienced our fair share of bizarre canine behavior. From the endless butt sniffing to inexplicable barking at thin air, dogs never fail to keep us on our toes. But perhaps the most baffling (and gross) behavior of them all? Poop eating. If you’ve ever caught your dog mid-snack in the litter box or sneaking \"yard treasures,\" you’ve probably found yourself gagging, yelling, and Googling, “Why does my dog eat poop?!” Let’s dive into this delightful topic, break it down, and uncover why your four-legged friend might be chowing down on nature’s least-appetizing buffet."
+          "text": "As dog owners, we’ve all experienced our fair share of bizarre canine behavior. From the endless butt sniffing to inexplicable barking at thin air, dogs never fail to keep us on our toes. But perhaps the most baffling (and gross) behavior of them all? Poop eating. If you’ve ever caught your dog mid-snack in the litter box or sneaking \“yard treasures,\” you’ve probably found yourself gagging, yelling, and Googling, “Why does my dog eat poop?!” Let’s dive into this delightful topic, break it down, and uncover why your four-legged friend might be chowing down on nature’s least-appetizing buffet."
         }
       ]
     },
@@ -9346,7 +9346,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Sources for \"Year in Review: Celebrating Your Dog’s Wins in 2024\"",
+          "text": "Sources for \“Year in Review: Celebrating Your Dog’s Wins in 2024\”",
           "bold": true
         }
       ]
@@ -9831,7 +9831,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Challenge your dog’s brain with new tricks or advanced training. Whether it’s mastering \"roll over\" or retrieving specific items, mental stimulation keeps your dog sharp."
+          "text": "Challenge your dog’s brain with new tricks or advanced training. Whether it’s mastering \“roll over\” or retrieving specific items, mental stimulation keeps your dog sharp."
         }
       ]
     },
@@ -10168,7 +10168,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Sources for \"New Year’s Resolutions: Health Goals for Dogs in 2025\"",
+          "text": "Sources for \“New Year’s Resolutions: Health Goals for Dogs in 2025\”",
           "bold": true
         }
       ]
@@ -10782,7 +10782,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Sources for \"Frosty Frolics: Safe Winter Fun with Your Dog\"",
+          "text": "Sources for \“Frosty Frolics: Safe Winter Fun with Your Dog\”",
           "bold": true
         }
       ]
@@ -11417,7 +11417,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Sources for \"Traveling Tails: Holiday Tips for Trips with Your Dog\"",
+          "text": "Sources for \“Traveling Tails: Holiday Tips for Trips with Your Dog\”",
           "bold": true
         }
       ]
@@ -12264,7 +12264,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Sources for \"Winter Weight Management: Adjusting Your Dog's Diet and Exercise Routine\"",
+          "text": "Sources for \“Winter Weight Management: Adjusting Your Dog’s Diet and Exercise Routine\”",
           "bold": true
         }
       ]
@@ -12275,7 +12275,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "depth": 0,
       "inlines": [
         {
-          "text": "American Kennel Club: How to Maintain Your Dog's Weight in Winter"
+          "text": "American Kennel Club: How to Maintain Your Dog’s Weight in Winter"
         }
       ]
     },
@@ -13028,7 +13028,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Sources for \"Holiday Hazards: Keeping Your Dog Safe from Festive Foods and Decorations\"",
+          "text": "Sources for \“Holiday Hazards: Keeping Your Dog Safe from Festive Foods and Decorations\”",
           "bold": true
         }
       ]
@@ -13727,7 +13727,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Sources for \"Indoor Adventures: Keeping Your Dog Mentally Stimulated During Winter\"",
+          "text": "Sources for \“Indoor Adventures: Keeping Your Dog Mentally Stimulated During Winter\”",
           "bold": true
         }
       ]
@@ -14520,7 +14520,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Sources for \"Cozy Canines: Choosing the Right Winter Gear for Your Dog\"",
+          "text": "Sources for \“Cozy Canines: Choosing the Right Winter Gear for Your Dog\”",
           "bold": true
         }
       ]
@@ -15160,7 +15160,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Sources for \"Paw-dicure 101: Protecting Your Dog's Paws from Winter's Wrath\""
+          "text": "Sources for \“Paw-dicure 101: Protecting Your Dog’s Paws from Winter’s Wrath\”"
         }
       ]
     },
@@ -15543,7 +15543,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Thanksgiving is a time of celebration, gathering with family and friends, and indulging in delicious feasts. While we enjoy all the trimmings, it's essential to remember that many of the foods, decorations, and activities associated with Thanksgiving can pose dangers to our pets. Dogs and cats are often curious, and the abundance of food and guests can lead to potentially hazardous situations."
+          "text": "Thanksgiving is a time of celebration, gathering with family and friends, and indulging in delicious feasts. While we enjoy all the trimmings, it’s essential to remember that many of the foods, decorations, and activities associated with Thanksgiving can pose dangers to our pets. Dogs and cats are often curious, and the abundance of food and guests can lead to potentially hazardous situations."
         }
       ]
     },
@@ -17676,7 +17676,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "In this blog post, we'll explain what reverse sneezing is, why it happens, and when you should be concerned. Understanding the causes and management of reverse sneezing can help you respond calmly the next time your dog experiences it."
+          "text": "In this blog post, we’ll explain what reverse sneezing is, why it happens, and when you should be concerned. Understanding the causes and management of reverse sneezing can help you respond calmly the next time your dog experiences it."
         }
       ]
     },
@@ -18285,7 +18285,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " Leaves block sunlight from reaching the grass, which can weaken the grass's roots and cause it to thin out."
+          "text": " Leaves block sunlight from reaching the grass, which can weaken the grass’s roots and cause it to thin out."
         }
       ]
     },
@@ -18299,7 +18299,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " A damp pile of leaves is like a five-star hotel for mold and fungi. When leaves stay wet for long periods, they provide the ideal breeding ground for fungi and mold that can be harmful to your lawn's health (and sometimes to your own)."
+          "text": " A damp pile of leaves is like a five-star hotel for mold and fungi. When leaves stay wet for long periods, they provide the ideal breeding ground for fungi and mold that can be harmful to your lawn’s health (and sometimes to your own)."
         }
       ]
     },
@@ -18845,7 +18845,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Winter can be a magical time for both humans and dogs. The cold air, snow, and outdoor fun are invigorating for many dogs, but the colder months also bring challenges that pet owners need to be aware of. From cold weather hazards to dry skin, winter conditions can affect your dog's paws, coat, and nose. Providing proper winter care for these areas ensures your dog stays healthy, happy, and comfortable throughout the season."
+          "text": "Winter can be a magical time for both humans and dogs. The cold air, snow, and outdoor fun are invigorating for many dogs, but the colder months also bring challenges that pet owners need to be aware of. From cold weather hazards to dry skin, winter conditions can affect your dog’s paws, coat, and nose. Providing proper winter care for these areas ensures your dog stays healthy, happy, and comfortable throughout the season."
         }
       ]
     },
@@ -18853,7 +18853,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "In this blog post, we'll explore how to care for your dog's paws, coat, and nose in the winter, highlighting key concerns and offering practical tips to keep your furry friend safe and warm."
+          "text": "In this blog post, we’ll explore how to care for your dog’s paws, coat, and nose in the winter, highlighting key concerns and offering practical tips to keep your furry friend safe and warm."
         }
       ]
     },
@@ -19734,7 +19734,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Understanding the Cause Behind the \"Corn Chip\" Odor",
+          "text": "Understanding the Cause Behind the \“Corn Chip\” Odor",
           "bold": true
         }
       ]
@@ -19743,7 +19743,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Have you ever leaned in for a sniff of your dog’s paws and noticed a peculiar, yet familiar scent—something that reminds you of Fritos, corn chips, or even popcorn? If so, you’re not alone! Many dog owners refer to this phenomenon as the “Frito feet” smell. While the odor is relatively common and usually harmless, it raises curiosity among pet owners: Why do dogs' feet smell like Fritos, and is it something to be concerned about?"
+          "text": "Have you ever leaned in for a sniff of your dog’s paws and noticed a peculiar, yet familiar scent—something that reminds you of Fritos, corn chips, or even popcorn? If so, you’re not alone! Many dog owners refer to this phenomenon as the “Frito feet” smell. While the odor is relatively common and usually harmless, it raises curiosity among pet owners: Why do dogs’ feet smell like Fritos, and is it something to be concerned about?"
         }
       ]
     },
@@ -19751,7 +19751,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "In this blog post, we'll explore the science behind why your dog's feet may have that corn chip aroma, what causes it, whether it’s something to worry about, and how you can manage or prevent the smell. We’ll also provide tips for maintaining good paw hygiene to ensure your furry friend’s feet stay healthy and clean."
+          "text": "In this blog post, we’ll explore the science behind why your dog’s feet may have that corn chip aroma, what causes it, whether it’s something to worry about, and how you can manage or prevent the smell. We’ll also provide tips for maintaining good paw hygiene to ensure your furry friend’s feet stay healthy and clean."
         }
       ]
     },
@@ -19768,7 +19768,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "The \"Frito feet\" smell is generally caused by natural bacteria and yeast that live on your dog's skin. These microorganisms are usually harmless and a normal part of your dog’s skin ecosystem. However, certain conditions can cause the bacteria and yeast to multiply, resulting in the characteristic smell of corn chips. Here are the primary causes behind the scent:"
+          "text": "The \“Frito feet\” smell is generally caused by natural bacteria and yeast that live on your dog’s skin. These microorganisms are usually harmless and a normal part of your dog’s skin ecosystem. However, certain conditions can cause the bacteria and yeast to multiply, resulting in the characteristic smell of corn chips. Here are the primary causes behind the scent:"
         }
       ]
     },
@@ -19799,7 +19799,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": ". These bacteria naturally occur on your dog's paws and can give off an odor that smells like corn chips. Pseudomonas, in particular, is known for producing compounds with a musty, earthy scent that many people liken to Fritos or popcorn."
+          "text": ". These bacteria naturally occur on your dog’s paws and can give off an odor that smells like corn chips. Pseudomonas, in particular, is known for producing compounds with a musty, earthy scent that many people liken to Fritos or popcorn."
         }
       ]
     },
@@ -19813,7 +19813,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " Dogs' paws are often exposed to various surfaces such as grass, dirt, water, and different outdoor environments. As a result, bacteria thrive in the warm, moist areas between the toes and pads of their feet. These dark, damp spaces are an ideal breeding ground for bacteria to flourish, particularly if your dog frequently licks or chews its paws."
+          "text": " Dogs’ paws are often exposed to various surfaces such as grass, dirt, water, and different outdoor environments. As a result, bacteria thrive in the warm, moist areas between the toes and pads of their feet. These dark, damp spaces are an ideal breeding ground for bacteria to flourish, particularly if your dog frequently licks or chews its paws."
         }
       ]
     },
@@ -19837,7 +19837,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " is another microorganism that commonly lives on your dog’s skin, particularly in moist environments. When the yeast population on your dog's paws becomes too high, it can contribute to the distinctive corn chip odor."
+          "text": " is another microorganism that commonly lives on your dog’s skin, particularly in moist environments. When the yeast population on your dog’s paws becomes too high, it can contribute to the distinctive corn chip odor."
         }
       ]
     },
@@ -19868,7 +19868,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "In most cases, the Frito feet smell is completely normal and doesn’t indicate any serious health concerns. Bacteria and yeast are natural organisms that reside on the skin of all dogs, and mild odors are a part of that ecosystem. As long as the smell isn't accompanied by other symptoms—such as excessive paw licking, redness, swelling, or discomfort—there’s generally no need to worry."
+          "text": "In most cases, the Frito feet smell is completely normal and doesn’t indicate any serious health concerns. Bacteria and yeast are natural organisms that reside on the skin of all dogs, and mild odors are a part of that ecosystem. As long as the smell isn’t accompanied by other symptoms—such as excessive paw licking, redness, swelling, or discomfort—there’s generally no need to worry."
         }
       ]
     },
@@ -20175,7 +20175,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dogs need more than just physical exercise; they also need mental stimulation to stay happy and healthy. Engaging your dog's brain helps prevent boredom, reduce anxiety, and curtail destructive behaviors. One of the best ways to provide that mental stimulation is through cognitive toys and puzzles. While there are plenty of store-bought options, you can also create your own DIY cognitive dog toys at home."
+          "text": "Dogs need more than just physical exercise; they also need mental stimulation to stay happy and healthy. Engaging your dog’s brain helps prevent boredom, reduce anxiety, and curtail destructive behaviors. One of the best ways to provide that mental stimulation is through cognitive toys and puzzles. While there are plenty of store-bought options, you can also create your own DIY cognitive dog toys at home."
         }
       ]
     },
@@ -21338,7 +21338,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " It's best to keep pets indoors during Halloween, as outdoor decorations, loud noises, and strangers can cause fear. Additionally, some people play pranks on Halloween that could be harmful to pets."
+          "text": " It’s best to keep pets indoors during Halloween, as outdoor decorations, loud noises, and strangers can cause fear. Additionally, some people play pranks on Halloween that could be harmful to pets."
         }
       ]
     },
@@ -22613,7 +22613,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "As dog owners, it’s our responsibility to be vigilant about the potential hazards in our homes. Many everyday items, from medications to cleaning supplies, can pose serious risks to your dog's health. By taking preventive measures, storing hazardous items out of reach, and being aware of the symptoms of poisoning or ingestion, you can help keep your dog safe."
+          "text": "As dog owners, it’s our responsibility to be vigilant about the potential hazards in our homes. Many everyday items, from medications to cleaning supplies, can pose serious risks to your dog’s health. By taking preventive measures, storing hazardous items out of reach, and being aware of the symptoms of poisoning or ingestion, you can help keep your dog safe."
         }
       ]
     },
@@ -24560,7 +24560,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Whether you're a first-time dog owner or you've had dogs your whole life, there are always ways to strengthen your bond and show your dog just how much they mean to you. In this blog post, we will cover the essential ways to show love to your dog, fostering a healthier, happier, and more fulfilling relationship."
+          "text": "Whether you’re a first-time dog owner or you’ve had dogs your whole life, there are always ways to strengthen your bond and show your dog just how much they mean to you. In this blog post, we will cover the essential ways to show love to your dog, fostering a healthier, happier, and more fulfilling relationship."
         }
       ]
     },
@@ -24643,7 +24643,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": ", quality time helps reduce your dog's stress and anxiety and reinforces the sense of security they get from being with you. Additionally, research shows that activities like petting and talking to your dog can increase oxytocin levels, often referred to as the \"love hormone,\" in both you and your dog."
+          "text": ", quality time helps reduce your dog’s stress and anxiety and reinforces the sense of security they get from being with you. Additionally, research shows that activities like petting and talking to your dog can increase oxytocin levels, often referred to as the \“love hormone,\” in both you and your dog."
         }
       ]
     },
@@ -24697,7 +24697,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " Forward ears can signify interest, while flattened ears often indicate fear or submission. Likewise, wide eyes may indicate stress or fear, especially if the whites of the eyes are visible (known as \"whale eye\")."
+          "text": " Forward ears can signify interest, while flattened ears often indicate fear or submission. Likewise, wide eyes may indicate stress or fear, especially if the whites of the eyes are visible (known as \“whale eye\”)."
         }
       ]
     },
@@ -25188,7 +25188,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Loving your dog goes beyond verbal affirmations—it's about understanding their needs, creating a safe and nurturing environment, and ensuring their physical and emotional well-being. By spending quality time, providing mental stimulation, maintaining a healthy diet, and keeping up with vet visits and grooming, you show your dog that they are truly a valued member of your family."
+          "text": "Loving your dog goes beyond verbal affirmations—it’s about understanding their needs, creating a safe and nurturing environment, and ensuring their physical and emotional well-being. By spending quality time, providing mental stimulation, maintaining a healthy diet, and keeping up with vet visits and grooming, you show your dog that they are truly a valued member of your family."
         }
       ]
     },
@@ -25234,7 +25234,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dogs are naturally energetic and curious animals. They love to explore, run, and engage in activities that stimulate both their minds and bodies. As responsible pet owners, it's essential to ensure that our dogs are getting enough exercise to stay healthy and happy. Keeping your dog active is not only important for their physical well-being but also for their mental health, reducing behavioral issues that can arise from boredom or pent-up energy. The good news is that there are plenty of fun ways to stay active with your dog, regardless of their breed, age, or size."
+          "text": "Dogs are naturally energetic and curious animals. They love to explore, run, and engage in activities that stimulate both their minds and bodies. As responsible pet owners, it’s essential to ensure that our dogs are getting enough exercise to stay healthy and happy. Keeping your dog active is not only important for their physical well-being but also for their mental health, reducing behavioral issues that can arise from boredom or pent-up energy. The good news is that there are plenty of fun ways to stay active with your dog, regardless of their breed, age, or size."
         }
       ]
     },
@@ -25242,7 +25242,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Let's explore various activities that you can do with your dog, from traditional walks and hikes to more unique and mentally stimulating exercises. These activities will not only keep your dog fit but will also strengthen the bond you share."
+          "text": "Let’s explore various activities that you can do with your dog, from traditional walks and hikes to more unique and mentally stimulating exercises. These activities will not only keep your dog fit but will also strengthen the bond you share."
         }
       ]
     },
@@ -25259,7 +25259,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Before diving into specific activities, it's essential to understand why regular exercise is so crucial for dogs."
+          "text": "Before diving into specific activities, it’s essential to understand why regular exercise is so crucial for dogs."
         }
       ]
     },
@@ -25293,7 +25293,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Exercise is not just about physical exertion—it's also about keeping your dog’s mind engaged. Boredom can lead to destructive behaviors such as excessive chewing, barking, or digging. Incorporating new activities and changing up your routine keeps your dog mentally sharp and challenged, reducing anxiety and stress."
+          "text": "Exercise is not just about physical exertion—it’s also about keeping your dog’s mind engaged. Boredom can lead to destructive behaviors such as excessive chewing, barking, or digging. Incorporating new activities and changing up your routine keeps your dog mentally sharp and challenged, reducing anxiety and stress."
         }
       ]
     },
@@ -25539,7 +25539,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "depth": 0,
       "inlines": [
         {
-          "text": "Incorporate commands like \"sit\" and \"drop\" to add a training element to the game."
+          "text": "Incorporate commands like \“sit\” and \“drop\” to add a training element to the game."
         }
       ]
     },
@@ -25668,7 +25668,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "depth": 0,
       "inlines": [
         {
-          "text": "Invest in a doggy life jacket for safety, especially if your dog is new to swimming or if you're swimming in open water."
+          "text": "Invest in a doggy life jacket for safety, especially if your dog is new to swimming or if you’re swimming in open water."
         }
       ]
     },
@@ -25724,7 +25724,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "depth": 0,
       "inlines": [
         {
-          "text": "Establish rules: Your dog should know the commands \"drop it\" or \"leave it\" to ensure they give up the toy when asked."
+          "text": "Establish rules: Your dog should know the commands \“drop it\” or \“leave it\” to ensure they give up the toy when asked."
         }
       ]
     },
@@ -26147,7 +26147,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dog poop can be harmful to your yard's health. When left untreated, it can damage your grass and landscaping. The waste, combined with winter’s moisture, can create unsightly brown spots and contribute to poor soil conditions. By cleaning up regularly, you prevent these issues and help maintain the integrity of your yard (PetSafe)."
+          "text": "Dog poop can be harmful to your yard’s health. When left untreated, it can damage your grass and landscaping. The waste, combined with winter’s moisture, can create unsightly brown spots and contribute to poor soil conditions. By cleaning up regularly, you prevent these issues and help maintain the integrity of your yard (PetSafe)."
         }
       ]
     },
@@ -26256,7 +26256,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Cleaning up after your dog during winter is essential for maintaining a healthy, safe, and pleasant environment. From preventing environmental damage to safeguarding your yard's appearance, regular poop pickup is a key part of responsible pet ownership. For more information on the importance of waste management, check out sources from the EPA, CDC, and AKC."
+          "text": "Cleaning up after your dog during winter is essential for maintaining a healthy, safe, and pleasant environment. From preventing environmental damage to safeguarding your yard’s appearance, regular poop pickup is a key part of responsible pet ownership. For more information on the importance of waste management, check out sources from the EPA, CDC, and AKC."
         }
       ]
     }
@@ -26426,7 +26426,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Daylight Savings Time (DST) can disrupt not just our schedules but our pets' routines as well. As clocks change and daylight hours shift, your dog might experience changes in behavior, sleep patterns, and more. Understanding how DST affects your dog can help you make a smoother transition."
+          "text": "Daylight Savings Time (DST) can disrupt not just our schedules but our pets’ routines as well. As clocks change and daylight hours shift, your dog might experience changes in behavior, sleep patterns, and more. Understanding how DST affects your dog can help you make a smoother transition."
         }
       ]
     },
@@ -26443,7 +26443,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dogs thrive on routine, and sudden changes can unsettle them. When the time shifts, your dog’s feeding and walking schedule might feel off. This disruption can lead to confusion and anxiety. It's essential to gradually adjust their schedule to align with the new time."
+          "text": "Dogs thrive on routine, and sudden changes can unsettle them. When the time shifts, your dog’s feeding and walking schedule might feel off. This disruption can lead to confusion and anxiety. It’s essential to gradually adjust their schedule to align with the new time."
         }
       ]
     },
@@ -27224,7 +27224,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "As autumn arrives and the days get cooler, it’s essential to keep your pets' safety in mind. Fall brings its own set of challenges and hazards that can affect your furry friends. From changing weather conditions to seasonal festivities, here’s a guide to help you ensure your pet stays safe and healthy throughout the fall season."
+          "text": "As autumn arrives and the days get cooler, it’s essential to keep your pets’ safety in mind. Fall brings its own set of challenges and hazards that can affect your furry friends. From changing weather conditions to seasonal festivities, here’s a guide to help you ensure your pet stays safe and healthy throughout the fall season."
         }
       ]
     },
@@ -27292,7 +27292,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "With shorter days and cooler temperatures, adjust your pet's outdoor routine. Check the ground for any hazardous items before letting your pet roam. Be mindful of early darkness and make sure your pet is visible with reflective gear if you’re walking them in the evening. Also, watch out for wildlife that might be more active during this time."
+          "text": "With shorter days and cooler temperatures, adjust your pet’s outdoor routine. Check the ground for any hazardous items before letting your pet roam. Be mindful of early darkness and make sure your pet is visible with reflective gear if you’re walking them in the evening. Also, watch out for wildlife that might be more active during this time."
         }
       ]
     },
@@ -27326,7 +27326,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Holiday treats and seasonal foods can be tempting, but stick to your pet's regular diet to avoid digestive issues. Be cautious with table scraps and ensure that any special foods are safe and appropriate for your pet. A balanced diet helps keep your pet healthy and happy throughout the season."
+          "text": "Holiday treats and seasonal foods can be tempting, but stick to your pet’s regular diet to avoid digestive issues. Be cautious with table scraps and ensure that any special foods are safe and appropriate for your pet. A balanced diet helps keep your pet healthy and happy throughout the season."
         }
       ]
     },
@@ -27589,7 +27589,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "A day at the beach can be a memorable experience for you and your dog. By following these tips, you can ensure that your furry friend stays safe, healthy, and happy while enjoying the sun, sand, and surf. Always keep your dog's well-being in mind and be prepared for any situation that may arise."
+          "text": "A day at the beach can be a memorable experience for you and your dog. By following these tips, you can ensure that your furry friend stays safe, healthy, and happy while enjoying the sun, sand, and surf. Always keep your dog’s well-being in mind and be prepared for any situation that may arise."
         }
       ]
     },
@@ -27620,7 +27620,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "A sunny day in the backyard can quickly turn stressful if your dog gets stung by a bee. Bees are natural explorers, just like your furry friend, but a curious sniff or playful pounce can lead to an unfortunate encounter. Knowing how to handle a bee sting and recognizing when it’s time to seek veterinary care can make all the difference in ensuring your dog's well-being. Here’s a comprehensive guide on what to do if your dog gets stung by a bee, based on insights from Chewy."
+          "text": "A sunny day in the backyard can quickly turn stressful if your dog gets stung by a bee. Bees are natural explorers, just like your furry friend, but a curious sniff or playful pounce can lead to an unfortunate encounter. Knowing how to handle a bee sting and recognizing when it’s time to seek veterinary care can make all the difference in ensuring your dog’s well-being. Here’s a comprehensive guide on what to do if your dog gets stung by a bee, based on insights from Chewy."
         }
       ]
     },
@@ -27980,7 +27980,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dog poop might seem like a mundane part of pet ownership, but there's more to those little piles than meets the eye. From health risks to environmental impact, understanding the hidden truths about dog waste can help you become a more responsible pet owner. Here are six surprising facts about dog poop, based on insights from "
+          "text": "Dog poop might seem like a mundane part of pet ownership, but there’s more to those little piles than meets the eye. From health risks to environmental impact, understanding the hidden truths about dog waste can help you become a more responsible pet owner. Here are six surprising facts about dog poop, based on insights from "
         },
         {
           "text": "Chewy",
@@ -28021,7 +28021,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dog waste is more than just a nuisance on your lawn. It’s considered a significant environmental pollutant by the Environmental Protection Agency (EPA). In fact, it's categorized in the same pollution group as oil spills and toxic chemicals. When dog poop is left on the ground, rain can wash it into storm drains and waterways, contaminating water sources with harmful bacteria and nutrients."
+          "text": "Dog waste is more than just a nuisance on your lawn. It’s considered a significant environmental pollutant by the Environmental Protection Agency (EPA). In fact, it’s categorized in the same pollution group as oil spills and toxic chemicals. When dog poop is left on the ground, rain can wash it into storm drains and waterways, contaminating water sources with harmful bacteria and nutrients."
         }
       ]
     },
@@ -28137,7 +28137,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "As dog owners, it's natural to want to share our favorite snacks with our furry friends. However, not all human foods are safe for dogs. Some can even be toxic. Understanding what is safe and what isn’t can help you make better dietary choices for your dog. Here’s a comprehensive guide based on insights from the American Kennel Club (AKC) to help you navigate which human foods your dog can and can’t eat."
+          "text": "As dog owners, it’s natural to want to share our favorite snacks with our furry friends. However, not all human foods are safe for dogs. Some can even be toxic. Understanding what is safe and what isn’t can help you make better dietary choices for your dog. Here’s a comprehensive guide based on insights from the American Kennel Club (AKC) to help you navigate which human foods your dog can and can’t eat."
         }
       ]
     },
@@ -28160,7 +28160,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": ": A crunchy treat that's good for your dog's teeth and a great source of vitamins."
+          "text": ": A crunchy treat that’s good for your dog’s teeth and a great source of vitamins."
         }
       ]
     },
@@ -28188,7 +28188,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": ": These small fruits are antioxidant-rich and great for your dog's immune system."
+          "text": ": These small fruits are antioxidant-rich and great for your dog’s immune system."
         }
       ]
     },
@@ -28216,7 +28216,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": ": Salmon and other fish are rich in omega-3 fatty acids, which are good for your dog's coat and skin. Ensure it's cooked properly and bones are removed."
+          "text": ": Salmon and other fish are rich in omega-3 fatty acids, which are good for your dog’s coat and skin. Ensure it’s cooked properly and bones are removed."
         }
       ]
     },
@@ -28230,7 +28230,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": ": A favorite for many dogs, it's a good source of protein and healthy fats. Choose unsalted and avoid any containing xylitol, a sweetener toxic to dogs."
+          "text": ": A favorite for many dogs, it’s a good source of protein and healthy fats. Choose unsalted and avoid any containing xylitol, a sweetener toxic to dogs."
         }
       ]
     },
@@ -28309,7 +28309,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": ": These can cause anemia by destroying a dog's red blood cells."
+          "text": ": These can cause anemia by destroying a dog’s red blood cells."
         }
       ]
     },
@@ -28419,7 +28419,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": ": Before introducing any new food into your dog's diet, consult with your veterinarian to ensure it's safe and appropriate."
+          "text": ": Before introducing any new food into your dog’s diet, consult with your veterinarian to ensure it’s safe and appropriate."
         }
       ]
     },
@@ -29252,7 +29252,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dog training is more than just teaching your furry friend a few tricks; it's about building a strong, positive relationship that ensures a happy, well-behaved pet. Whether you're a first-time dog owner or a seasoned handler, understanding the basics of dog training can make a world of difference. This guide will cover everything from the essentials of dog training to specific techniques and tips to help you and your dog thrive together."
+          "text": "Dog training is more than just teaching your furry friend a few tricks; it’s about building a strong, positive relationship that ensures a happy, well-behaved pet. Whether you’re a first-time dog owner or a seasoned handler, understanding the basics of dog training can make a world of difference. This guide will cover everything from the essentials of dog training to specific techniques and tips to help you and your dog thrive together."
         }
       ]
     },
@@ -29283,7 +29283,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "href": "https://www.similarweb.com/blog/marketing/seo/top-keywords/"
         },
         {
-          "text": ")​. Whether you're training a new puppy or an older dog, starting with the basics is key."
+          "text": ")​. Whether you’re training a new puppy or an older dog, starting with the basics is key."
         }
       ]
     },
@@ -29356,7 +29356,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Teaching your dog basic commands like \"sit,\" \"stay,\" \"come,\" and \"heel\" is essential. These commands provide a foundation for more advanced training and help keep your dog safe. Start with one command at a time and gradually introduce more as your dog masters each one."
+          "text": "Teaching your dog basic commands like \“sit,\” \“stay,\” \“come,\” and \“heel\” is essential. These commands provide a foundation for more advanced training and help keep your dog safe. Start with one command at a time and gradually introduce more as your dog masters each one."
         }
       ]
     },
@@ -29405,7 +29405,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Crate training can be a valuable tool for housebreaking and providing a safe space for your dog. When done correctly, the crate becomes a comfortable and secure environment where your dog can relax. It's important to introduce the crate gradually and never use it as a form of punishment."
+          "text": "Crate training can be a valuable tool for housebreaking and providing a safe space for your dog. When done correctly, the crate becomes a comfortable and secure environment where your dog can relax. It’s important to introduce the crate gradually and never use it as a form of punishment."
         }
       ]
     },
@@ -29486,7 +29486,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Aggression in dogs can stem from fear, territorial behavior, or a lack of socialization. If your dog displays aggressive behavior, it's important to consult with a professional trainer or behaviorist. They can help identify the underlying cause and develop a plan to address the issue."
+          "text": "Aggression in dogs can stem from fear, territorial behavior, or a lack of socialization. If your dog displays aggressive behavior, it’s important to consult with a professional trainer or behaviorist. They can help identify the underlying cause and develop a plan to address the issue."
         }
       ]
     },
@@ -29503,7 +29503,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Excessive barking can be a nuisance for both you and your neighbors. Identifying the cause of the barking—whether it's boredom, fear, or attention-seeking—is the first step in addressing the issue. Training your dog to respond to the \"quiet\" command and providing plenty of mental and physical stimulation can help reduce barking."
+          "text": "Excessive barking can be a nuisance for both you and your neighbors. Identifying the cause of the barking—whether it’s boredom, fear, or attention-seeking—is the first step in addressing the issue. Training your dog to respond to the \“quiet\” command and providing plenty of mental and physical stimulation can help reduce barking."
         }
       ]
     },
@@ -29536,7 +29536,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Agility training involves navigating a course of obstacles, such as jumps, tunnels, and weave poles. It's a great way to provide physical exercise and mental stimulation for your dog. Plus, it's a fun activity that strengthens the bond between you and your pet."
+          "text": "Agility training involves navigating a course of obstacles, such as jumps, tunnels, and weave poles. It’s a great way to provide physical exercise and mental stimulation for your dog. Plus, it’s a fun activity that strengthens the bond between you and your pet."
         }
       ]
     },
@@ -29553,7 +29553,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Obedience competitions test a dog's ability to perform specific tasks on command. These events require a high level of training and discipline, making them a great challenge for both dogs and handlers."
+          "text": "Obedience competitions test a dog’s ability to perform specific tasks on command. These events require a high level of training and discipline, making them a great challenge for both dogs and handlers."
         }
       ]
     },
@@ -29570,7 +29570,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Task training involves teaching your dog to perform specific tasks, such as fetching items, opening doors, or assisting with mobility. This type of training is particularly useful for service dogs and can greatly enhance a dog's quality of life."
+          "text": "Task training involves teaching your dog to perform specific tasks, such as fetching items, opening doors, or assisting with mobility. This type of training is particularly useful for service dogs and can greatly enhance a dog’s quality of life."
         }
       ]
     },
@@ -29612,7 +29612,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dogs have short attention spans, so it's important to keep training sessions brief and focused. Aim for 10-15 minute sessions, and end on a positive note to keep your dog motivated."
+          "text": "Dogs have short attention spans, so it’s important to keep training sessions brief and focused. Aim for 10-15 minute sessions, and end on a positive note to keep your dog motivated."
         }
       ]
     },
@@ -29629,7 +29629,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Use high-value rewards, such as your dog's favorite treats or toys, to motivate them during training. This can be especially helpful when working on more challenging commands or behaviors."
+          "text": "Use high-value rewards, such as your dog’s favorite treats or toys, to motivate them during training. This can be especially helpful when working on more challenging commands or behaviors."
         }
       ]
     },
@@ -29663,7 +29663,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "If you're struggling with a specific issue or if your dog has a history of aggression, don't hesitate to seek professional help. A certified dog trainer or behaviorist can provide valuable guidance and support."
+          "text": "If you’re struggling with a specific issue or if your dog has a history of aggression, don’t hesitate to seek professional help. A certified dog trainer or behaviorist can provide valuable guidance and support."
         }
       ]
     },
@@ -29703,7 +29703,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Training your dog is a rewarding experience that builds trust, strengthens your bond, and ensures a happy and well-behaved pet. Whether you're teaching basic commands or tackling more advanced tasks, the key to successful training is patience, consistency, and positive reinforcement."
+          "text": "Training your dog is a rewarding experience that builds trust, strengthens your bond, and ensures a happy and well-behaved pet. Whether you’re teaching basic commands or tackling more advanced tasks, the key to successful training is patience, consistency, and positive reinforcement."
         }
       ]
     },
@@ -29711,7 +29711,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Remember, every dog is unique, and what works for one may not work for another. Be flexible and willing to adjust your approach based on your dog's individual needs and personality. With dedication and love, you can transform your dog into a well-mannered and joyful companion."
+          "text": "Remember, every dog is unique, and what works for one may not work for another. Be flexible and willing to adjust your approach based on your dog’s individual needs and personality. With dedication and love, you can transform your dog into a well-mannered and joyful companion."
         }
       ]
     },
@@ -29719,7 +29719,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "So grab your treats, leash, and clicker, and start training! Your dog will thank you, and you'll enjoy the benefits of a well-trained pet for years to come. Happy training!"
+          "text": "So grab your treats, leash, and clicker, and start training! Your dog will thank you, and you’ll enjoy the benefits of a well-trained pet for years to come. Happy training!"
         }
       ]
     },
@@ -29849,7 +29849,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Always test the pavement temperature with the back of your hand before walking. If it’s too hot for your hand, it’s too hot for your dog's paws. Asphalt and concrete can reach extreme temperatures and cause burns. Consider walking on grass or dirt paths instead."
+          "text": "Always test the pavement temperature with the back of your hand before walking. If it’s too hot for your hand, it’s too hot for your dog’s paws. Asphalt and concrete can reach extreme temperatures and cause burns. Consider walking on grass or dirt paths instead."
         }
       ]
     },
@@ -30016,7 +30016,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Lawn rust, also known simply as \"rust,\" is a common fungal disease that affects grass, giving it a yellowish-orange tint. This disease can detract from the appearance of your lawn and, if left untreated, can weaken the grass. This comprehensive guide will explore what lawn rust is, how it affects lawns, methods to get rid of it, its impact on pets, and whether it can spread to other lawns."
+          "text": "Lawn rust, also known simply as \“rust,\” is a common fungal disease that affects grass, giving it a yellowish-orange tint. This disease can detract from the appearance of your lawn and, if left untreated, can weaken the grass. This comprehensive guide will explore what lawn rust is, how it affects lawns, methods to get rid of it, its impact on pets, and whether it can spread to other lawns."
         }
       ]
     },
@@ -30220,7 +30220,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "In cases where lawn rust has severely thinned the grass, overseeding with rust-resistant grass varieties can help. This not only improves the lawn's density but also introduces grass types that are less susceptible to the disease."
+          "text": "In cases where lawn rust has severely thinned the grass, overseeding with rust-resistant grass varieties can help. This not only improves the lawn’s density but also introduces grass types that are less susceptible to the disease."
         }
       ]
     },
@@ -30241,7 +30241,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "While cultural practices are usually sufficient for managing lawn rust, severe cases may require fungicide treatment. Fungicides containing active ingredients such as chlorothalonil, mancozeb, or propiconazole can be effective. Always follow the manufacturer's instructions and consider consulting a lawn care professional for guidance ."
+          "text": "While cultural practices are usually sufficient for managing lawn rust, severe cases may require fungicide treatment. Fungicides containing active ingredients such as chlorothalonil, mancozeb, or propiconazole can be effective. Always follow the manufacturer’s instructions and consider consulting a lawn care professional for guidance ."
         }
       ]
     },
@@ -30257,7 +30257,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Lawn rust is generally not harmful to dogs. The fungal spores that cause the disease are not toxic to animals. However, if your dog frequently walks or rolls on a rust-infected lawn, they may get the spores on their fur. This can be unsightly and may cause some minor irritation if the spores are ingested or inhaled. To prevent this, consider rinsing your dog's paws and coat after playing on a lawn with rust ."
+          "text": "Lawn rust is generally not harmful to dogs. The fungal spores that cause the disease are not toxic to animals. However, if your dog frequently walks or rolls on a rust-infected lawn, they may get the spores on their fur. This can be unsightly and may cause some minor irritation if the spores are ingested or inhaled. To prevent this, consider rinsing your dog’s paws and coat after playing on a lawn with rust ."
         }
       ]
     },
@@ -30273,7 +30273,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Yes, lawn rust can spread to other lawns, especially under favorable conditions. The fungal spores can be carried by wind, water, lawn equipment, or even by people and pets. It's important to clean and sanitize any tools and equipment used on an infected lawn to prevent spreading the spores. Additionally, maintaining good lawn health and practicing preventive measures can reduce the risk of rust spreading to neighboring lawns ."
+          "text": "Yes, lawn rust can spread to other lawns, especially under favorable conditions. The fungal spores can be carried by wind, water, lawn equipment, or even by people and pets. It’s important to clean and sanitize any tools and equipment used on an infected lawn to prevent spreading the spores. Additionally, maintaining good lawn health and practicing preventive measures can reduce the risk of rust spreading to neighboring lawns ."
         }
       ]
     },
@@ -30289,7 +30289,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "While lawn rust is not typically fatal, it can significantly weaken the grass. The disease disrupts the photosynthetic process by covering the grass blades with spores, reducing the plant's ability to produce energy. This weakening effect can lead to slower growth, thinning, and increased susceptibility to other diseases and environmental stresses. Over time, a lawn suffering from severe rust can become patchy and unattractive, potentially leading to more serious lawn health issues if not properly managed​ ("
+          "text": "While lawn rust is not typically fatal, it can significantly weaken the grass. The disease disrupts the photosynthetic process by covering the grass blades with spores, reducing the plant’s ability to produce energy. This weakening effect can lead to slower growth, thinning, and increased susceptibility to other diseases and environmental stresses. Over time, a lawn suffering from severe rust can become patchy and unattractive, potentially leading to more serious lawn health issues if not properly managed​ ("
         },
         {
           "text": "Shallowford Animal Hospital",
@@ -30480,7 +30480,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": " If you're a dog owner, you've probably caught your furry friend snacking on the lawn more than once. It's a quirky and sometimes puzzling behavior that leaves many pet parents scratching their heads. So, what's the deal with dogs eating grass? Is it a sign of something serious, or just another one of their curious habits? Let's dive into the theories and myths surrounding this common canine behavior."
+          "text": " If you’re a dog owner, you’ve probably caught your furry friend snacking on the lawn more than once. It’s a quirky and sometimes puzzling behavior that leaves many pet parents scratching their heads. So, what’s the deal with dogs eating grass? Is it a sign of something serious, or just another one of their curious habits? Let’s dive into the theories and myths surrounding this common canine behavior."
         }
       ]
     },
@@ -30496,7 +30496,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dogs don't all eat grass the same way. Some might nibble gently, like a cow grazing in a field, while others chomp down like they're in a hurry. Some dogs are picky, choosing only certain blades, while others aren't so fussy. Understanding these different styles can help us figure out why our dogs might be chowing down on the green stuff."
+          "text": "Dogs don’t all eat grass the same way. Some might nibble gently, like a cow grazing in a field, while others chomp down like they’re in a hurry. Some dogs are picky, choosing only certain blades, while others aren’t so fussy. Understanding these different styles can help us figure out why our dogs might be chowing down on the green stuff."
         }
       ]
     },
@@ -30516,7 +30516,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "One theory suggests that dogs eat grass because they're missing something in their diet, like fiber. However, most commercial dog foods are designed to be nutritionally complete, so this might not be the main reason. Some dogs may still crave the rough texture of grass, though."
+          "text": "One theory suggests that dogs eat grass because they’re missing something in their diet, like fiber. However, most commercial dog foods are designed to be nutritionally complete, so this might not be the main reason. Some dogs may still crave the rough texture of grass, though."
         }
       ]
     },
@@ -30528,7 +30528,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Another popular idea is that dogs use grass to help with digestion or to make themselves throw up when they're feeling queasy. While some dogs do vomit after eating grass, it's not always the case, and not all grass-eaters seem to have tummy troubles beforehand ."
+          "text": "Another popular idea is that dogs use grass to help with digestion or to make themselves throw up when they’re feeling queasy. While some dogs do vomit after eating grass, it’s not always the case, and not all grass-eaters seem to have tummy troubles beforehand ."
         }
       ]
     },
@@ -30540,7 +30540,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Dogs are descended from wild canines, like wolves, who sometimes eat plant material. This might explain why our domesticated buddies occasionally graze on grass. It's possible that this behavior is a leftover instinct, even though dogs today don't need to hunt for their meals."
+          "text": "Dogs are descended from wild canines, like wolves, who sometimes eat plant material. This might explain why our domesticated buddies occasionally graze on grass. It’s possible that this behavior is a leftover instinct, even though dogs today don’t need to hunt for their meals."
         }
       ]
     },
@@ -30552,7 +30552,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Sometimes, dogs eat grass simply because they're bored or anxious. Like humans, dogs need stimulation. Without enough exercise or mental activities, they might turn to grass as a way to cope or pass the time."
+          "text": "Sometimes, dogs eat grass simply because they’re bored or anxious. Like humans, dogs need stimulation. Without enough exercise or mental activities, they might turn to grass as a way to cope or pass the time."
         }
       ]
     },
@@ -30588,7 +30588,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "In rare cases, dogs might eat grass if they have parasites and are trying to cleanse their system. However, this isn't a common cause and should be checked out by a vet if suspected."
+          "text": "In rare cases, dogs might eat grass if they have parasites and are trying to cleanse their system. However, this isn’t a common cause and should be checked out by a vet if suspected."
         }
       ]
     },
@@ -30604,7 +30604,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "For the most part, eating grass isn't harmful. It's a natural behavior and most of the time, dogs seem to do it without any ill effects. However, there are a few things to watch out for:"
+          "text": "For the most part, eating grass isn’t harmful. It’s a natural behavior and most of the time, dogs seem to do it without any ill effects. However, there are a few things to watch out for:"
         }
       ]
     },
@@ -30618,7 +30618,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " If your dog regularly vomits after eating grass, it could be a sign of digestive issues or other health problems. It's worth consulting a vet if this happens frequently."
+          "text": " If your dog regularly vomits after eating grass, it could be a sign of digestive issues or other health problems. It’s worth consulting a vet if this happens frequently."
         }
       ]
     },
@@ -30632,7 +30632,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " Make sure the grass your dog eats isn't treated with pesticides, herbicides, or isn't near toxic plants. Some chemicals used on lawns can be harmful to pets."
+          "text": " Make sure the grass your dog eats isn’t treated with pesticides, herbicides, or isn’t near toxic plants. Some chemicals used on lawns can be harmful to pets."
         }
       ]
     },
@@ -30646,7 +30646,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": " If your dog seems obsessed with eating grass, it might be worth looking into their diet or lifestyle. They could be trying to tell you something's up, either with their nutrition or environment."
+          "text": " If your dog seems obsessed with eating grass, it might be worth looking into their diet or lifestyle. They could be trying to tell you something’s up, either with their nutrition or environment."
         }
       ]
     },
@@ -30662,7 +30662,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "If you're concerned about your dog's grass-eating, here are a few tips:"
+          "text": "If you’re concerned about your dog’s grass-eating, here are a few tips:"
         }
       ]
     },
@@ -30676,7 +30676,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Make sure your dog's getting a balanced diet. If you're not sure, ask your vet for advice. Sometimes, adding more fiber or changing their food can make a difference."
+          "text": "Make sure your dog’s getting a balanced diet. If you’re not sure, ask your vet for advice. Sometimes, adding more fiber or changing their food can make a difference."
         }
       ]
     },
@@ -30690,7 +30690,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Dogs need plenty of exercise and mental stimulation. Make sure they're getting enough playtime, walks, and interaction. Bored dogs are more likely to develop strange habits, including eating grass."
+          "text": "Dogs need plenty of exercise and mental stimulation. Make sure they’re getting enough playtime, walks, and interaction. Bored dogs are more likely to develop strange habits, including eating grass."
         }
       ]
     },
@@ -30704,7 +30704,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "If you're worried about the grass your dog is eating, try to limit their access to treated lawns or areas with potentially harmful plants. Keep an eye on them during walks and in your backyard."
+          "text": "If you’re worried about the grass your dog is eating, try to limit their access to treated lawns or areas with potentially harmful plants. Keep an eye on them during walks and in your backyard."
         }
       ]
     },
@@ -30718,7 +30718,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "You can use positive reinforcement to train your dog to avoid eating grass if it's becoming a problem. Reward them for paying attention to you instead of munching on the lawn."
+          "text": "You can use positive reinforcement to train your dog to avoid eating grass if it’s becoming a problem. Reward them for paying attention to you instead of munching on the lawn."
         }
       ]
     },
@@ -30734,7 +30734,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "At the end of the day, dogs eating grass is usually a harmless behavior. While it might seem strange, it's just one of the many quirky things our canine companions do. Whether they're satisfying a nutritional need, soothing an upset stomach, or just exploring, grass-eating is part of what makes dogs so fascinating and lovable."
+          "text": "At the end of the day, dogs eating grass is usually a harmless behavior. While it might seem strange, it’s just one of the many quirky things our canine companions do. Whether they’re satisfying a nutritional need, soothing an upset stomach, or just exploring, grass-eating is part of what makes dogs so fascinating and lovable."
         }
       ]
     },
@@ -30742,7 +30742,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "So next time you catch your pup grazing like a little cow, remember that it's likely nothing to worry about. Just keep an eye on them, make sure they're healthy, and enjoy the unique personality traits that make your dog one of a kind!"
+          "text": "So next time you catch your pup grazing like a little cow, remember that it’s likely nothing to worry about. Just keep an eye on them, make sure they’re healthy, and enjoy the unique personality traits that make your dog one of a kind!"
         }
       ]
     },
@@ -30807,7 +30807,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Kibble, or dry dog food, is the most popular choice for pet owners, largely due to its convenience. It's readily available in pet stores, supermarkets, and even online, with an extensive variety of brands, flavors, and formulations to suit different breeds, ages, and health needs. Whether your dog needs a special diet for allergies, weight management, or a specific life stage, there’s likely a kibble option available."
+          "text": "Kibble, or dry dog food, is the most popular choice for pet owners, largely due to its convenience. It’s readily available in pet stores, supermarkets, and even online, with an extensive variety of brands, flavors, and formulations to suit different breeds, ages, and health needs. Whether your dog needs a special diet for allergies, weight management, or a specific life stage, there’s likely a kibble option available."
         }
       ]
     },
@@ -30831,7 +30831,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Kibble has a long shelf life, making it a convenient option for storing and feeding. Unlike fresh food, it doesn't require refrigeration, and the dry form helps prevent bacterial growth, reducing the risk of spoilage. This convenience is a significant factor for many dog owners, especially those with busy lifestyles or limited storage space."
+          "text": "Kibble has a long shelf life, making it a convenient option for storing and feeding. Unlike fresh food, it doesn’t require refrigeration, and the dry form helps prevent bacterial growth, reducing the risk of spoilage. This convenience is a significant factor for many dog owners, especially those with busy lifestyles or limited storage space."
         }
       ]
     },
@@ -30863,7 +30863,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "One of the primary concerns with kibble is the quality of ingredients. Some commercial dog foods use lower-quality protein sources, fillers, and artificial additives. These ingredients can contribute to allergies, digestive issues, and other health problems. It's crucial to read labels carefully and choose high-quality brands that prioritize natural and wholesome ingredients."
+          "text": "One of the primary concerns with kibble is the quality of ingredients. Some commercial dog foods use lower-quality protein sources, fillers, and artificial additives. These ingredients can contribute to allergies, digestive issues, and other health problems. It’s crucial to read labels carefully and choose high-quality brands that prioritize natural and wholesome ingredients."
         }
       ]
     },
@@ -30931,7 +30931,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Every dog is unique, and their dietary needs can vary based on factors such as age, breed, activity level, and health conditions. Homemade dog food allows for complete customization, enabling pet owners to tailor meals to their dog's specific needs. This flexibility is particularly useful for managing health conditions such as kidney disease, diabetes, or food allergies."
+          "text": "Every dog is unique, and their dietary needs can vary based on factors such as age, breed, activity level, and health conditions. Homemade dog food allows for complete customization, enabling pet owners to tailor meals to their dog’s specific needs. This flexibility is particularly useful for managing health conditions such as kidney disease, diabetes, or food allergies."
         }
       ]
     },
@@ -30987,7 +30987,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "High-quality ingredients for homemade dog food can be expensive, especially if you're using organic or specialty items. While some pet owners find the investment worthwhile for the quality and health benefits, it can be a financial burden for others."
+          "text": "High-quality ingredients for homemade dog food can be expensive, especially if you’re using organic or specialty items. While some pet owners find the investment worthwhile for the quality and health benefits, it can be a financial burden for others."
         }
       ]
     },
@@ -31015,7 +31015,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Ultimately, the choice between homemade dog food and kibble depends on various factors, including your dog's specific needs, your lifestyle, and your resources. Here are some considerations to help you decide:"
+          "text": "Ultimately, the choice between homemade dog food and kibble depends on various factors, including your dog’s specific needs, your lifestyle, and your resources. Here are some considerations to help you decide:"
         }
       ]
     },
@@ -31027,7 +31027,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Before making any significant changes to your dog's diet, it's essential to consult with a veterinarian or veterinary nutritionist. They can help you assess your dog's nutritional needs and guide you in creating a balanced diet, whether you're choosing commercial kibble or homemade food."
+          "text": "Before making any significant changes to your dog’s diet, it’s essential to consult with a veterinarian or veterinary nutritionist. They can help you assess your dog’s nutritional needs and guide you in creating a balanced diet, whether you’re choosing commercial kibble or homemade food."
         }
       ]
     },
@@ -31039,7 +31039,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Consider how much time and effort you're willing to invest in preparing your dog's meals. Homemade dog food requires more time and planning, while kibble offers convenience and ease of feeding. There is no right or wrong choice; it’s about finding what works best for you and your dog."
+          "text": "Consider how much time and effort you’re willing to invest in preparing your dog’s meals. Homemade dog food requires more time and planning, while kibble offers convenience and ease of feeding. There is no right or wrong choice; it’s about finding what works best for you and your dog."
         }
       ]
     },
@@ -31051,7 +31051,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
           "bold": true
         },
         {
-          "text": "Evaluate your budget and the cost of feeding your dog. While kibble is generally more affordable, high-quality brands can still be expensive. Homemade dog food can be more costly, depending on the ingredients used. It's essential to find a balance between cost and quality that works for your situation."
+          "text": "Evaluate your budget and the cost of feeding your dog. While kibble is generally more affordable, high-quality brands can still be expensive. Homemade dog food can be more costly, depending on the ingredients used. It’s essential to find a balance between cost and quality that works for your situation."
         }
       ]
     },
@@ -31059,11 +31059,11 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "4. Monitor Your Dog's Health and Well-being:",
+          "text": "4. Monitor Your Dog’s Health and Well-being:",
           "bold": true
         },
         {
-          "text": "Regardless of the diet you choose, it's crucial to monitor your dog's health and well-being. Look for signs of allergies, digestive issues, changes in coat condition, or other health concerns. Regular veterinary check-ups can help ensure that your dog is thriving on their current diet."
+          "text": "Regardless of the diet you choose, it’s crucial to monitor your dog’s health and well-being. Look for signs of allergies, digestive issues, changes in coat condition, or other health concerns. Regular veterinary check-ups can help ensure that your dog is thriving on their current diet."
         }
       ]
     },
@@ -31087,7 +31087,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "The key is to stay informed, be flexible, and prioritize your dog's health and happiness. Whether you opt for the convenience of kibble, the control of homemade dog food, or a mix of both, your goal should be to provide a balanced, nutritious diet that supports your dog's overall well-being."
+          "text": "The key is to stay informed, be flexible, and prioritize your dog’s health and happiness. Whether you opt for the convenience of kibble, the control of homemade dog food, or a mix of both, your goal should be to provide a balanced, nutritious diet that supports your dog’s overall well-being."
         }
       ]
     },
@@ -31095,7 +31095,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "So, whether you're a kibble connoisseur or a homemade dog food enthusiast, remember that the best diet for your dog is the one that keeps them healthy, happy, and wagging their tail with delight!"
+          "text": "So, whether you’re a kibble connoisseur or a homemade dog food enthusiast, remember that the best diet for your dog is the one that keeps them healthy, happy, and wagging their tail with delight!"
         }
       ]
     }
@@ -31316,14 +31316,14 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
     {
       "type": "image",
       "src": "/images/blog/diet-poop-quality.jpg",
-      "alt": "Olive enjoying a deer antler, it's her favorite!",
-      "caption": "Olive enjoying a deer antler, it's her favorite!"
+      "alt": "Olive enjoying a deer antler, it’s her favorite!",
+      "caption": "Olive enjoying a deer antler, it’s her favorite!"
     },
     {
       "type": "p",
       "inlines": [
         {
-          "text": "As a pet owner, you might not give much thought to your dog's poop beyond the necessity of cleaning it up. However, your dog's stool can provide valuable insights into their overall health and well-being, with diet playing a pivotal role in determining the quality of their poop. Understanding how different foods and nutritional choices impact your dog's digestive system can help you make informed decisions about their diet and improve their health."
+          "text": "As a pet owner, you might not give much thought to your dog’s poop beyond the necessity of cleaning it up. However, your dog’s stool can provide valuable insights into their overall health and well-being, with diet playing a pivotal role in determining the quality of their poop. Understanding how different foods and nutritional choices impact your dog’s digestive system can help you make informed decisions about their diet and improve their health."
         }
       ]
     },
@@ -31340,7 +31340,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Protein is an essential component of a dog's diet, crucial for muscle development, tissue repair, and overall growth. However, the quality and source of protein significantly affect poop quality."
+          "text": "Protein is an essential component of a dog’s diet, crucial for muscle development, tissue repair, and overall growth. However, the quality and source of protein significantly affect poop quality."
         }
       ]
     },
@@ -31475,7 +31475,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Fats are a necessary part of a dog's diet, providing energy and supporting cell function. However, the type and amount of fat can influence stool quality."
+          "text": "Fats are a necessary part of a dog’s diet, providing energy and supporting cell function. However, the type and amount of fat can influence stool quality."
         }
       ]
     },
@@ -31610,7 +31610,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "In conclusion, the quality of your dog's poop is a direct reflection of their diet and overall health. By choosing high-quality proteins, balanced fiber sources, appropriate carbohydrates, healthy fats, and ensuring proper hydration, you can significantly improve your dog's digestive health. Monitoring your dog's stool can provide early signs of dietary issues or health problems, allowing you to make necessary adjustments and seek veterinary advice when needed. A well-balanced diet tailored to your dog's specific needs is the key to maintaining their health and ensuring they live a happy, active life."
+          "text": "In conclusion, the quality of your dog’s poop is a direct reflection of their diet and overall health. By choosing high-quality proteins, balanced fiber sources, appropriate carbohydrates, healthy fats, and ensuring proper hydration, you can significantly improve your dog’s digestive health. Monitoring your dog’s stool can provide early signs of dietary issues or health problems, allowing you to make necessary adjustments and seek veterinary advice when needed. A well-balanced diet tailored to your dog’s specific needs is the key to maintaining their health and ensuring they live a happy, active life."
         }
       ]
     }
@@ -31626,7 +31626,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dog poop is more than just a nuisance to clean up; it's a vital indicator of your dog’s overall health. By paying close attention to the characteristics of your dog's stool, you can gain valuable insights into their digestive health, diet, and even detect potential medical issues early. Here’s what you need to know about what your dog’s poop can tell you about their health."
+          "text": "Dog poop is more than just a nuisance to clean up; it’s a vital indicator of your dog’s overall health. By paying close attention to the characteristics of your dog’s stool, you can gain valuable insights into their digestive health, diet, and even detect potential medical issues early. Here’s what you need to know about what your dog’s poop can tell you about their health."
         }
       ]
     },
@@ -31643,7 +31643,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "The color of your dog's poop is one of the most obvious indicators of health:"
+          "text": "The color of your dog’s poop is one of the most obvious indicators of health:"
         }
       ]
     },
@@ -31929,7 +31929,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "In conclusion, monitoring your dog's poop is a simple yet effective way to keep an eye on their health. By understanding what different poop characteristics indicate, you can ensure your furry friend stays happy and healthy. Regular vet check-ups, a balanced diet, and proper hydration are key to maintaining good digestive health in your dog."
+          "text": "In conclusion, monitoring your dog’s poop is a simple yet effective way to keep an eye on their health. By understanding what different poop characteristics indicate, you can ensure your furry friend stays happy and healthy. Regular vet check-ups, a balanced diet, and proper hydration are key to maintaining good digestive health in your dog."
         }
       ]
     }
@@ -31945,7 +31945,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Many dog owners believe that rain will wash away dog poop, making regular cleanup unnecessary. This myth is not only incorrect but also potentially harmful to your yard, local environment, and health. Let's debunk this myth and understand why it’s crucial to pick up after your dog, rain or shine."
+          "text": "Many dog owners believe that rain will wash away dog poop, making regular cleanup unnecessary. This myth is not only incorrect but also potentially harmful to your yard, local environment, and health. Let’s debunk this myth and understand why it’s crucial to pick up after your dog, rain or shine."
         }
       ]
     },
@@ -32190,14 +32190,14 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
     {
       "type": "image",
       "src": "/images/blog/poop-fertilizer.jpg",
-      "alt": "Green patches in the lawn doesn't mean the dog poop is fertilizing it.",
-      "caption": "Green patches in the lawn doesn't mean the dog poop is fertilizing it."
+      "alt": "Green patches in the lawn doesn’t mean the dog poop is fertilizing it.",
+      "caption": "Green patches in the lawn doesn’t mean the dog poop is fertilizing it."
     },
     {
       "type": "p",
       "inlines": [
         {
-          "text": " Dog owners often wonder if their furry friend's waste can be repurposed as fertilizer for their garden or lawn. After all, it's organic matter, right? However, the reality is more complex than meets the eye. Let's explore whether dog poop is truly fertilizer and what implications it has for your outdoor spaces."
+          "text": " Dog owners often wonder if their furry friend’s waste can be repurposed as fertilizer for their garden or lawn. After all, it’s organic matter, right? However, the reality is more complex than meets the eye. Let’s explore whether dog poop is truly fertilizer and what implications it has for your outdoor spaces."
         }
       ]
     },
@@ -32349,7 +32349,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "As responsible pet owners, let's prioritize the well-being of our furry companions and the environment by conscientiously managing their waste. By doing so, we can create safer, healthier outdoor spaces for everyone to enjoy."
+          "text": "As responsible pet owners, let’s prioritize the well-being of our furry companions and the environment by conscientiously managing their waste. By doing so, we can create safer, healthier outdoor spaces for everyone to enjoy."
         }
       ]
     }
@@ -32365,7 +32365,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "As temperatures drop and snow begins to fall, many pet owners might be tempted to neglect picking up their dog’s poop, thinking that it will just freeze and eventually decompose naturally. However, maintaining diligent waste removal during the winter months is crucial for several reasons, ranging from environmental health to community well-being. Let's explore why it’s essential to pick up after your dog, even when it's cold outside."
+          "text": "As temperatures drop and snow begins to fall, many pet owners might be tempted to neglect picking up their dog’s poop, thinking that it will just freeze and eventually decompose naturally. However, maintaining diligent waste removal during the winter months is crucial for several reasons, ranging from environmental health to community well-being. Let’s explore why it’s essential to pick up after your dog, even when it’s cold outside."
         }
       ]
     },
@@ -32382,7 +32382,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "One of the primary reasons to pick up dog poop year-round is to protect the environment. Dog waste contains harmful bacteria and parasites, such as E. coli, Giardia, and roundworms, which can contaminate soil and water sources. In the winter, when snow melts, it can carry these contaminants into storm drains and eventually into rivers, lakes, and oceans, leading to water pollution. By picking up your dog's waste, you prevent these pathogens from spreading and protect local waterways and ecosystems."
+          "text": "One of the primary reasons to pick up dog poop year-round is to protect the environment. Dog waste contains harmful bacteria and parasites, such as E. coli, Giardia, and roundworms, which can contaminate soil and water sources. In the winter, when snow melts, it can carry these contaminants into storm drains and eventually into rivers, lakes, and oceans, leading to water pollution. By picking up your dog’s waste, you prevent these pathogens from spreading and protect local waterways and ecosystems."
         }
       ]
     },
@@ -32399,7 +32399,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dog poop poses significant health risks to humans and other animals. When left on the ground, it can spread diseases, including zoonotic diseases that transfer from animals to humans. This risk doesn't diminish in the winter. Children playing in the snow, other pets, and even adults can come into contact with contaminated snow, leading to potential infections and illnesses. Regularly picking up dog poop helps minimize these health hazards, ensuring a safer environment for everyone in the community."
+          "text": "Dog poop poses significant health risks to humans and other animals. When left on the ground, it can spread diseases, including zoonotic diseases that transfer from animals to humans. This risk doesn’t diminish in the winter. Children playing in the snow, other pets, and even adults can come into contact with contaminated snow, leading to potential infections and illnesses. Regularly picking up dog poop helps minimize these health hazards, ensuring a safer environment for everyone in the community."
         }
       ]
     },
@@ -32407,7 +32407,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "h3",
       "inlines": [
         {
-          "text": "Preventing the \"Spring Thaw\" Mess",
+          "text": "Preventing the \“Spring Thaw\” Mess",
           "bold": true
         }
       ]
@@ -32416,7 +32416,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "One common misconception is that winter conditions will naturally break down dog poop. In reality, the cold weather preserves it, and when spring arrives and the snow melts, all the accumulated waste reappears, creating a messy and unpleasant situation known as the \"spring thaw.\" This can lead to unsightly yards, foul odors, and an overwhelming cleanup task. By staying on top of waste removal during the winter, you can avoid the hassle and environmental impact of a massive spring cleanup."
+          "text": "One common misconception is that winter conditions will naturally break down dog poop. In reality, the cold weather preserves it, and when spring arrives and the snow melts, all the accumulated waste reappears, creating a messy and unpleasant situation known as the \“spring thaw.\” This can lead to unsightly yards, foul odors, and an overwhelming cleanup task. By staying on top of waste removal during the winter, you can avoid the hassle and environmental impact of a massive spring cleanup."
         }
       ]
     },
@@ -32450,7 +32450,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Leaving dog waste in your yard can affect your pet's health and behavior. Dogs are known to investigate and sometimes eat feces, which can lead to the ingestion of harmful bacteria and parasites. Consistent cleanup reduces the risk of your pet encountering old, potentially hazardous waste. Additionally, a clean yard provides a healthier, more enjoyable space for your dog to play and exercise."
+          "text": "Leaving dog waste in your yard can affect your pet’s health and behavior. Dogs are known to investigate and sometimes eat feces, which can lead to the ingestion of harmful bacteria and parasites. Consistent cleanup reduces the risk of your pet encountering old, potentially hazardous waste. Additionally, a clean yard provides a healthier, more enjoyable space for your dog to play and exercise."
         }
       ]
     },
@@ -32534,7 +32534,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Dog owners often find themselves battling a persistent enemy in their yards: flies and maggots attracted to their furry friend's waste. Beyond being a nuisance, these pests can have significant implications for both human health and environmental well-being. Let's delve into the impact of flies and maggots associated with dog poop and explore ways to mitigate their presence."
+          "text": "Dog owners often find themselves battling a persistent enemy in their yards: flies and maggots attracted to their furry friend’s waste. Beyond being a nuisance, these pests can have significant implications for both human health and environmental well-being. Let’s delve into the impact of flies and maggots associated with dog poop and explore ways to mitigate their presence."
         }
       ]
     },
@@ -32707,7 +32707,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
       "type": "p",
       "inlines": [
         {
-          "text": "Flies and maggots associated with dog poop pose significant health and environmental risks, highlighting the importance of proactive management and responsible pet ownership. By promptly removing dog waste, maintaining clean outdoor spaces, and implementing effective pest control measures, dog owners can mitigate the impact of flies and maggots, creating safer and more enjoyable environments for themselves and their communities. Let's work together to keep our yards free from pests and our furry friends healthy and happy."
+          "text": "Flies and maggots associated with dog poop pose significant health and environmental risks, highlighting the importance of proactive management and responsible pet ownership. By promptly removing dog waste, maintaining clean outdoor spaces, and implementing effective pest control measures, dog owners can mitigate the impact of flies and maggots, creating safer and more enjoyable environments for themselves and their communities. Let’s work together to keep our yards free from pests and our furry friends healthy and happy."
         }
       ]
     }
@@ -32716,13 +32716,13 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
     {
       "inlines": [
         {
-          "text": "Olive and Louie enjoying a clean and safe lawn at Kim's parent's home."
+          "text": "Olive and Louie enjoying a clean and safe lawn at Kim’s parent’s home."
         }
       ],
       "type": "p"
     },
     {
-      "alt": "Olive and Louie enjoying a clean and safe lawn at Kim's parent's home.",
+      "alt": "Olive and Louie enjoying a clean and safe lawn at Kim’s parent’s home.",
       "caption": "",
       "src": "/images/blog/safe-yard.jpg",
       "type": "image"
@@ -32810,7 +32810,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
     {
       "inlines": [
         {
-          "text": "Inspect your yard regularly for potential hazards that could pose risks to your pet's safety. Remove toxic plants, sharp objects, and chemical products that may be harmful if ingested. Secure fencing to prevent escapes and minimize exposure to external dangers such as traffic or wildlife."
+          "text": "Inspect your yard regularly for potential hazards that could pose risks to your pet’s safety. Remove toxic plants, sharp objects, and chemical products that may be harmful if ingested. Secure fencing to prevent escapes and minimize exposure to external dangers such as traffic or wildlife."
         }
       ],
       "type": "p"
@@ -32868,13 +32868,13 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
     {
       "inlines": [
         {
-          "text": "Tico in 2019 loved his time at Wagin' Tails Resort before they closed in 2020."
+          "text": "Tico in 2019 loved his time at Wagin’ Tails Resort before they closed in 2020."
         }
       ],
       "type": "p"
     },
     {
-      "alt": "Tico in 2019 loved his time at Wagin' Tails Resort before they closed in 2020.",
+      "alt": "Tico in 2019 loved his time at Wagin’ Tails Resort before they closed in 2020.",
       "caption": "",
       "src": "/images/blog/doggie-daycare.jpg",
       "type": "image"
@@ -33274,7 +33274,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
     {
       "inlines": [
         {
-          "text": "Dog poop is rich in nitrogen, and while nitrogen is a key nutrient for grass, too much can cause \"nitrogen burn,\" leading to unsightly brown or yellow patches on your lawn. By removing dog waste promptly, Pooptopia helps prevent these burns, ensuring your grass remains green and vibrant​ (Pooptopia)​."
+          "text": "Dog poop is rich in nitrogen, and while nitrogen is a key nutrient for grass, too much can cause \“nitrogen burn,\” leading to unsightly brown or yellow patches on your lawn. By removing dog waste promptly, Pooptopia helps prevent these burns, ensuring your grass remains green and vibrant​ (Pooptopia)​."
         }
       ],
       "type": "p"
@@ -33290,7 +33290,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
     {
       "inlines": [
         {
-          "text": "Dog feces can contain harmful bacteria and parasites that can infect the soil and, subsequently, the grass. These pathogens can harm the lawn's health and pose risks to humans and other pets. Regular removal of dog waste by Pooptopia helps maintain a disease-free environment, promoting healthier soil and grass growth​​."
+          "text": "Dog feces can contain harmful bacteria and parasites that can infect the soil and, subsequently, the grass. These pathogens can harm the lawn’s health and pose risks to humans and other pets. Regular removal of dog waste by Pooptopia helps maintain a disease-free environment, promoting healthier soil and grass growth​​."
         }
       ],
       "type": "p"
@@ -33330,7 +33330,7 @@ export const liveBlogArticles: Record<string, ArticleBlock[]> = {
     {
       "inlines": [
         {
-          "text": "In summary, Pooptopia helps maintain your lawn's health by preventing nitrogen burns, reducing disease spread, promoting even nutrient distribution, and enhancing soil quality. Their professional service ensures that your yard remains a safe, clean, and healthy environment for both your grass and your pets."
+          "text": "In summary, Pooptopia helps maintain your lawn’s health by preventing nitrogen burns, reducing disease spread, promoting even nutrient distribution, and enhancing soil quality. Their professional service ensures that your yard remains a safe, clean, and healthy environment for both your grass and your pets."
         }
       ],
       "type": "p"

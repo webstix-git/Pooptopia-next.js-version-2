@@ -5,8 +5,8 @@ import { ADDRESS_MAPS_URL, REQUEST_URL } from "@/lib/site";
 export function ServiceIndexPage() {
   return (
     <InfoPage
-      title="Pooptopia Service Index"
-      lead="Dog Waste Removal & Yard Sanitization Services"
+      title="Pooptopia service index"
+      lead="Dog waste removal & yard sanitization services"
       lede={
         <>
           <span className="service-index-lede-line">
@@ -20,7 +20,7 @@ export function ServiceIndexPage() {
     >
       <div className="service-index">
         <section className="service-index-item">
-          <h2>Business Information</h2>
+          <h2>Business information</h2>
           <ul className="service-index-facts">
             <li>
               <strong>Business Name:</strong> Pooptopia
@@ -66,9 +66,9 @@ export function ServiceIndexPage() {
         </section>
 
         <section className="service-index-item">
-          <h2>Our Services</h2>
+          <h2>Our services</h2>
 
-          <h3>Dog Waste Removal Services</h3>
+          <h3>Dog waste removal services</h3>
           <p>
             Professional dog waste removal to keep residential yards clean, hygienic, and safer for
             pets and families. Every package starts with a free in-person estimate. Visits use a
@@ -123,10 +123,10 @@ export function ServiceIndexPage() {
           <h4 id="precision-clean">Pooptopia Precision Clean</h4>
           <ul className="service-index-facts">
             <li>
-              <strong>Service Type:</strong> One-time / spring cleaning service
+              <strong>Service Type:</strong> One-time or spring cleanup
             </li>
             <li>
-              <strong>Availability:</strong> Mostly for spring pick up after the thaw, and available
+              <strong>Availability:</strong> Most clients book it after the spring thaw, but it is available
               any time of the year when you need to get caught up
             </li>
             <li>Thorough dog waste removal</li>
@@ -142,7 +142,7 @@ export function ServiceIndexPage() {
             <Link href="/services#precision-clean">Full Precision Clean details</Link>
           </p>
 
-          <h3 id="paw-protection">Yard Sanitization Services</h3>
+          <h3 id="paw-protection">Yard sanitization services</h3>
           <h4>Paw Protection by Pooptopia</h4>
           <ul className="service-index-facts">
             <li>
@@ -168,7 +168,7 @@ export function ServiceIndexPage() {
             <Link href="/services#paw-protection">Full Paw Protection details</Link>
           </p>
 
-          <h3 id="playtime-pickup">Additional Services</h3>
+          <h3 id="playtime-pickup">Additional services</h3>
           <h4>Pooptopia Playtime Pickup</h4>
           <ul className="service-index-facts">
             <li>
@@ -186,7 +186,7 @@ export function ServiceIndexPage() {
         </section>
 
         <section className="service-index-item">
-          <h2>Service Area</h2>
+          <h2>Service area</h2>
           <p>Pooptopia serves residential customers in:</p>
           <ul className="service-index-facts">
             <li>All of Kenosha County, Wisconsin</li>
@@ -201,7 +201,7 @@ export function ServiceIndexPage() {
         </section>
 
         <section className="service-index-item">
-          <h2>Frequently Asked Questions</h2>
+          <h2>Frequently asked questions</h2>
 
           <h3>Does Pooptopia offer weekly dog waste removal?</h3>
           <p>
@@ -217,9 +217,7 @@ export function ServiceIndexPage() {
 
           <h3>Does Pooptopia offer one-time cleanup?</h3>
           <p>
-            Yes. <Link href="/services#precision-clean">Precision Clean</Link> is a one-time /
-            spring cleaning service. It is mostly for spring pick up after the thaw, and it is
-            available any time of the year when you need to get caught up.
+            Yes. <Link href="/services#precision-clean">Precision Clean</Link> is our one-time or spring cleanup for when you need to get caught up. Most clients book it after the spring thaw, but it is available any time of year.
           </p>
 
           <h3>Does Pooptopia offer yard sanitization?</h3>
@@ -237,7 +235,7 @@ export function ServiceIndexPage() {
         </section>
 
         <section className="service-index-item service-index-cta">
-          <h2>Contact Information</h2>
+          <h2>Contact information</h2>
           <ul className="service-index-facts">
             <li>
               <strong>Business:</strong> Pooptopia

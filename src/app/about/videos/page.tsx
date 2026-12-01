@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { VideosPage } from "@/components/VideosPage";
 
 export const metadata: Metadata = {
-  title: "Pooptopia Videos - Pooptopia",
+  title: "Pooptopia videos - Pooptopia",
 };
 
 export default function Page() {

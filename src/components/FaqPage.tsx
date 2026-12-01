@@ -1,6 +1,4 @@
-"use client";
-
-import { FaqAnswer } from "@/components/FaqList";
+import { FaqList } from "@/components/FaqList";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
 import { faqs } from "@/lib/site";
 
@@ -8,8 +6,8 @@ export function FaqPage() {
   return (
     <main className="reference-page reference-faq-page">
       <ReferencePageHero
-        eyebrow=""
-        title="Frequently Asked Questions"
+        eyebrow="FAQs"
+        title="Frequently asked questions"
         description={
           <>
             Have a question about your yard or our service? Email{" "}
@@ -23,14 +21,7 @@ export function FaqPage() {
 
       <section className="faq-page reference-faq-content" data-screen-label="FAQs list">
         <div className="wrap">
-          <div className="faq-page-list">
-            {faqs.map((item) => (
-              <div key={item.q} className="faq-page-item is-open">
-                <h3 className="faq-page-trigger">{item.q}</h3>
-                <FaqAnswer item={item} />
-              </div>
-            ))}
-          </div>
+          <FaqList items={faqs} />
         </div>
       </section>
 

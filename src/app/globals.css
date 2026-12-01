@@ -427,17 +427,20 @@ input {
 
 .menu-btn {
   display: none;
-  font: 600 13px var(--font-hanken), "Hanken Grotesk", sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   color: #1d3550;
   background: transparent;
   border: 1px solid #1d3550;
-  border-radius: calc(4px + 0.75rem);
-  white-space: nowrap;
-  padding: 12px 20px;
-  min-height: 44px;
+  border-radius: 6px;
   cursor: pointer;
+}
+
+.menu-btn svg {
+  display: block;
 }
 
 body.nav-lock {
@@ -648,7 +651,7 @@ body.nav-lock {
   }
 
   .menu-btn {
-    display: inline-block;
+    display: inline-flex;
   }
 }
 
@@ -658,54 +661,65 @@ body.nav-lock {
   }
 
   .header-bar {
-    gap: 10px;
-    width: min(1280px, calc(100% - 24px));
+    gap: 8px;
+    width: min(1280px, calc(100% - 32px));
   }
 
   .header-end {
-    gap: 8px;
+    gap: 6px;
     flex: none;
+    flex-shrink: 0;
     min-width: 0;
   }
 
   .logo-link {
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
+    flex: 1 1 auto;
   }
 
   .header-mark {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
   }
 
   .header-wordmark {
-    width: min(180px, 40vw);
+    width: min(150px, 34vw);
+    max-width: 100%;
   }
 
   .menu-btn {
-    padding: 10px 14px;
-    font-size: 12px;
-    letter-spacing: 0.06em;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
   }
 
   .search-btn {
+    flex-shrink: 0;
     width: 40px;
     height: 40px;
   }
 }
 
 @media (max-width: 380px) {
+  .header-bar {
+    width: min(1280px, calc(100% - 28px));
+    gap: 6px;
+  }
+
   .header-wordmark {
-    width: min(140px, 36vw);
+    width: min(120px, 30vw);
   }
 
   .header-mark {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
   }
 
-  .menu-btn {
-    padding: 9px 12px;
+  .menu-btn,
+  .search-btn {
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -2263,7 +2277,25 @@ body.nav-lock {
   }
 
   .stands-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stands-grid li {
+    padding: 14px 12px;
+  }
+
+  .stands-icon {
+    margin-bottom: 12px;
+  }
+
+  .stands-grid h3 {
+    font-size: 15px;
+  }
+
+  .stands-grid p {
+    margin-top: 6px;
+    font-size: 13px;
   }
 }
 
@@ -3599,7 +3631,14 @@ body.nav-lock {
 
 @media (max-width: 640px) {
   .area.is-home .area-towns--under-copy {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .area.is-home .area-towns--under-copy li {
+    min-height: 40px;
+    padding: 8px;
+    font-size: 12px;
   }
 }
 
@@ -4495,6 +4534,10 @@ body.nav-lock {
   .google-reviews-grid {
     grid-template-columns: 1fr;
   }
+
+  .google-reviews-grid > li:nth-child(n + 4) {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4900,10 +4943,28 @@ body.nav-lock {
 
 @media (max-width: 768px) {
   .to-top {
-    right: calc(16px + env(safe-area-inset-right, 0px));
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    width: 44px;
-    height: 44px;
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: 36px;
+    height: 36px;
+    background: rgba(69, 116, 159, 0.55);
+    box-shadow: 0 6px 16px -10px rgba(69, 116, 159, 0.55);
+  }
+
+  .to-top.is-visible {
+    opacity: 0.7;
+  }
+
+  .to-top.is-visible:hover,
+  .to-top.is-visible:focus-visible,
+  .to-top.is-visible:active {
+    opacity: 0.95;
+    background: rgba(69, 116, 159, 0.9);
+  }
+
+  .to-top svg {
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -8726,6 +8787,10 @@ body.nav-lock {
   padding: 6px 22px;
 }
 
+.faq-page-heading {
+  margin: 0;
+}
+
 .faq-page-trigger {
   all: unset;
   box-sizing: border-box;
@@ -8743,8 +8808,24 @@ body.nav-lock {
   line-height: calc(1em + 9px);
 }
 
-h3.faq-page-trigger {
-  cursor: default;
+.faq-page-chevron {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.faq-page-item.is-open .faq-page-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-page-panel[hidden] {
+  display: none;
 }
 
 #top .faq-page-answer {

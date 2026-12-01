@@ -99,8 +99,8 @@ export async function BlogPage({
           {searchQuery ? (
             <p className="blog-search-status">
               {posts.length === 0
-                ? `No articles match “${searchQuery}”.`
-                : `${posts.length} ${posts.length === 1 ? "article matches" : "articles match"} “${searchQuery}”.`}
+                ? `No articles match "${searchQuery}".`
+                : `${posts.length} ${posts.length === 1 ? "article matches" : "articles match"} "${searchQuery}".`}
             </p>
           ) : null}
           <BlogCards posts={visiblePosts} />

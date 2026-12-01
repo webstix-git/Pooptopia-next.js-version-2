@@ -29,7 +29,7 @@ export const blogPosts: BlogPost[] = [
     image: "/images/blog/olive-bath.jpg",
   },
   {
-    title: "Why Are Dogs' Noses Wet? The Cool, Sniff-Tastic Truth",
+    title: "Why Are Dogs’ Noses Wet? The Cool, Sniff-Tastic Truth",
     href: "https://pooptopia.dog/woof-to-waste-blog/f/why-are-dogs-noses-wet-the-cool-sniff-tastic-truth",
     date: "2025-02-06",
     dateLabel: "February 6, 2025",
@@ -148,7 +148,7 @@ export const blogPosts: BlogPost[] = [
     image: "/images/blog/cozy-canines.jpg",
   },
   {
-    title: "Paw-dicure 101: Protecting Your Dog's Paws from Winter's Wrath",
+    title: "Paw-dicure 101: Protecting Your Dog’s Paws from Winter’s Wrath",
     href: "https://pooptopia.dog/woof-to-waste-blog/f/paw-dicure-101-protecting-your-dogs-paws-from-winters-wrath",
     date: "2024-12-03",
     dateLabel: "December 3, 2024",
@@ -204,7 +204,7 @@ export const blogPosts: BlogPost[] = [
     image: "/images/blog/rake-fall-leaves.jpg",
   },
   {
-    title: "Caring for Your Dog's Paws, Coat, and Nose in the Winter",
+    title: "Caring for Your Dog’s Paws, Coat, and Nose in the Winter",
     href: "https://pooptopia.dog/woof-to-waste-blog/f/caring-for-your-dogs-paws-coat-and-nose-in-the-winter",
     date: "2024-11-07",
     dateLabel: "November 7, 2024",
@@ -414,7 +414,7 @@ export const blogPosts: BlogPost[] = [
     image: "/images/blog/homemade-vs-kibble.jpg",
   },
   {
-    title: "Dog Poop's Toll on Lawn Gear & Why Cleanup is Key",
+    title: "Dog Poop’s Toll on Lawn Gear & Why Cleanup is Key",
     href: "https://pooptopia.dog/woof-to-waste-blog/f/dog-poops-toll-on-lawn-gear-why-cleanup-is-key",
     date: "2024-06-11",
     dateLabel: "June 11, 2024",
@@ -449,7 +449,7 @@ export const blogPosts: BlogPost[] = [
     image: "/images/blog/poop-fertilizer.jpg",
   },
   {
-    title: "The Importance of Picking Up Your Dog's Poop Even in Winter",
+    title: "The Importance of Picking Up Your Dog’s Poop Even in Winter",
     href: "https://pooptopia.dog/woof-to-waste-blog/f/the-importance-of-picking-up-your-dogs-poop-even-in-winter",
     date: "2024-06-01",
     dateLabel: "June 1, 2024",

@@ -34,19 +34,19 @@ export const headerNav: NavItem[] = [
   { href: "/", label: "Home" },
   {
     href: "/services",
-    label: "Pooptopia Services",
+    label: "Pooptopia services",
     children: [
-      { href: "/services", label: "Pooptopia Services" },
-      { href: "/services/new-request", label: "New Estimate Request" },
+      { href: "/services", label: "Pooptopia services" },
+      { href: "/services/new-request", label: "New estimate request" },
     ],
   },
   { href: "/gallery", label: "Gallery" },
   {
-    href: "/about/our-why",
-    label: "About Us",
+    href: "/about",
+    label: "About us",
     children: [
-      { href: "/about/our-why", label: "Our Why" },
-      { href: "/about/videos", label: "Pooptopia Videos" },
+      { href: "/about", label: "Our why" },
+      { href: "/about/videos", label: "Pooptopia videos" },
       { href: "/about/blog", label: "Woof to Waste Blog" },
       { href: "/reviews", label: "Reviews" },
     ],
@@ -54,10 +54,10 @@ export const headerNav: NavItem[] = [
   {
     label: "Resources",
     children: [
-      { href: CLIENT_LOGIN, label: "Client Log-In" },
-      { href: "/login", label: "Admin Log-In", openInNewTab: true },
-      { href: DOG_PARK_URL, label: "Pooptopia Dog Park" },
-      { href: NOW_HIRING_URL, label: "Now Hiring" },
+      { href: CLIENT_LOGIN, label: "Client log-in" },
+      { href: "/login", label: "Admin log-in", openInNewTab: true },
+      { href: DOG_PARK_URL, label: "Pooptopia dog park" },
+      { href: NOW_HIRING_URL, label: "Now hiring" },
     ],
   },
   { href: "/faq", label: "FAQs" },
@@ -68,19 +68,19 @@ export const siteNav: NavItem[] = [
   { href: "/", label: "Home" },
   {
     href: "/services",
-    label: "Pooptopia Services",
+    label: "Pooptopia services",
     children: [
-      { href: "/services", label: "Pooptopia Services" },
-      { href: "/services/new-request", label: "New Estimate Request" },
+      { href: "/services", label: "Pooptopia services" },
+      { href: "/services/new-request", label: "New estimate request" },
     ],
   },
   { href: "/gallery", label: "Gallery" },
   {
-    href: "/about/our-why",
-    label: "About Us",
+    href: "/about",
+    label: "About us",
     children: [
-      { href: "/about/our-why", label: "Our Why" },
-      { href: "/about/videos", label: "Pooptopia Videos" },
+      { href: "/about", label: "Our why" },
+      { href: "/about/videos", label: "Pooptopia videos" },
       { href: "/about/blog", label: "Woof to Waste Blog" },
       { href: "/reviews", label: "Reviews" },
     ],
@@ -88,10 +88,10 @@ export const siteNav: NavItem[] = [
   {
     label: "Resources",
     children: [
-      { href: CLIENT_LOGIN, label: "Client Log-In" },
-      { href: "/login", label: "Admin Log-In", openInNewTab: true },
-      { href: DOG_PARK_URL, label: "Pooptopia Dog Park" },
-      { href: NOW_HIRING_URL, label: "Now Hiring" },
+      { href: CLIENT_LOGIN, label: "Client log-in" },
+      { href: "/login", label: "Admin log-in", openInNewTab: true },
+      { href: DOG_PARK_URL, label: "Pooptopia dog park" },
+      { href: NOW_HIRING_URL, label: "Now hiring" },
     ],
   },
   { href: "/faq", label: "FAQs" },
@@ -118,16 +118,16 @@ export const gallery: GalleryItem[] = [
   { src: "/images/gallery/before-after-snow-corner.webp", title: "Before and after a snowy corner", category: "before-after" },
   { src: "/images/gallery/before-after-marked-lawn.jpg", title: "Before and after a marked lawn", category: "before-after" },
   { src: "/images/gallery/before-after-fenced-lawn.jpg", title: "Before and after a fenced lawn", category: "before-after" },
-  { src: "/images/gallery/before-after-abraham.jpg", title: "Before and after Abraham's yard", category: "before-after" },
-  { src: "/images/gallery/before-after-alexa.jpg", title: "Before and after Alexa's yard", category: "before-after" },
-  { src: "/images/gallery/before-after-billy.jpg", title: "Before and after Billy's yard", category: "before-after" },
-  { src: "/images/gallery/before-after-edwin.jpg", title: "Before and after Edwin's yard", category: "before-after" },
-  { src: "/images/gallery/before-after-nikki-kenosha.jpg", title: "Before and after Nikki's Kenosha yard", category: "before-after" },
-  { src: "/images/gallery/before-after-ray.jpg", title: "Before and after Ray's yard", category: "before-after" },
-  { src: "/images/gallery/before-after-shianne.jpg", title: "Before and after Shianne's yard", category: "before-after" },
-  { src: "/images/gallery/before-after-william.jpg", title: "Before and after William's yard", category: "before-after" },
+  { src: "/images/gallery/before-after-abraham.jpg", title: "Before and after Abraham’s yard", category: "before-after" },
+  { src: "/images/gallery/before-after-alexa.jpg", title: "Before and after Alexa’s yard", category: "before-after" },
+  { src: "/images/gallery/before-after-billy.jpg", title: "Before and after Billy’s yard", category: "before-after" },
+  { src: "/images/gallery/before-after-edwin.jpg", title: "Before and after Edwin’s yard", category: "before-after" },
+  { src: "/images/gallery/before-after-nikki-kenosha.jpg", title: "Before and after Nikki’s Kenosha yard", category: "before-after" },
+  { src: "/images/gallery/before-after-ray.jpg", title: "Before and after Ray’s yard", category: "before-after" },
+  { src: "/images/gallery/before-after-shianne.jpg", title: "Before and after Shianne’s yard", category: "before-after" },
+  { src: "/images/gallery/before-after-william.jpg", title: "Before and after William’s yard", category: "before-after" },
   { src: "/images/gallery/before-after-gravel-circle.jpg", title: "Before and after a gravel circle yard", category: "before-after" },
-  { src: "/images/gallery/before-after-brian.jpg", title: "Before and after Brian's yard", category: "before-after" },
+  { src: "/images/gallery/before-after-brian.jpg", title: "Before and after Brian’s yard", category: "before-after" },
   { src: "/images/gallery/dogs-with-supplies.webp", title: "Dogs beside sanitation supplies", category: "dogs" },
   { src: "/images/gallery/pickup-with-dog.webp", title: "A visit with a dog", category: "dogs" },
   { src: "/images/gallery/dog-with-team.webp", title: "A team member with a dog", category: "dogs" },
@@ -227,26 +227,26 @@ export const searchCatalog: SearchItem[] = [
   },
   {
     href: "/services",
-    title: "Pooptopia Services",
+    title: "Pooptopia services",
     text: "regular and one-time cleanup packages add-ons",
   },
   {
-    href: "/services",
+    href: "/services#premium",
     title: "Pooptopia Premium Package",
     text: "weekly full detailing two technicians sticky spots waste hauled away gate photo",
   },
   {
-    href: "/services",
+    href: "/services#prestige",
     title: "Pooptopia Prestige Package",
     text: "twice weekly dog waste removal two-person team",
   },
   {
-    href: "/services",
+    href: "/services#precision-clean",
     title: "Pooptopia Precision Clean",
-    text: "one-time spring cleaning pick up after the thaw available any time of the year",
+    text: "one-time or spring cleanup after the thaw available any time of year",
   },
   {
-    href: "/services",
+    href: "/services#paw-protection",
     title: "Paw Protection by Pooptopia",
     text: "entire yard sanitization and deodorization ChlorTastic Wysiwash SDS",
   },
@@ -257,7 +257,7 @@ export const searchCatalog: SearchItem[] = [
   },
   {
     href: "/services/new-request",
-    title: "New Estimate Request",
+    title: "New estimate request",
     text: "request estimate get started",
   },
   {
@@ -266,9 +266,9 @@ export const searchCatalog: SearchItem[] = [
     text: gallery.map((item) => item.title).join(" "),
   },
   {
-    href: "/about/our-why",
-    title: "About Us",
-    text: "locally owned family-run since 2023",
+    href: "/about",
+    title: "About us",
+    text: "locally owned family-run since 2023 family story Olive and Louie",
   },
   {
     href: "/reviews",
@@ -276,13 +276,8 @@ export const searchCatalog: SearchItem[] = [
     text: "google reviews neighbors",
   },
   {
-    href: "/about/our-why",
-    title: "Our Why",
-    text: "family story Olive and Louie",
-  },
-  {
     href: "/about/videos",
-    title: "Pooptopia Videos",
+    title: "Pooptopia videos",
     text: "videos",
   },
   {
@@ -307,17 +302,17 @@ export const searchCatalog: SearchItem[] = [
   },
   {
     href: "/service-index",
-    title: "Pooptopia Service Index",
+    title: "Pooptopia service index",
     text: "premium prestige precision clean paw protection playtime pickup packages",
   },
   {
     href: "/our-terms-of-service",
-    title: "Our Terms of Service",
+    title: "Our terms of service",
     text: "personal information email phone contact form",
   },
   {
     href: "/ai-policy",
-    title: "AI Policy",
+    title: "AI policy",
     text: "people perform visits photos are from Pooptopia",
   },
 ];
@@ -328,7 +323,7 @@ export type FaqItem = {
   links?: { phrase: string; href: string }[];
 };
 
-export const faqs: FaqItem[] = [
+export const homeFaqs: FaqItem[] = [
   {
     q: "What does Pooptopia do?",
     a: "Pooptopia is a locally owned, family-run dog waste removal and comprehensive yard-care service. Our trained teams provide thorough, year-round cleanup, targeted spot sanitization, and waste haul-away. We keep up with the mess so you have one less chore to think about.",
@@ -340,7 +335,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "What makes Pooptopia different?",
-    a: "Every visit is handled by a trained two-person team following a detailed cleaning process. We search in perpendicular directions, spot sanitize affected areas, gather and tidy dog toys, bag and haul away the waste, and double-check our work before leaving.\n\nYou also receive service updates, a detailed recap, and a photo of your secured gate or completed yard. And when you have a question, you can reach the real people who run the business.",
+    a: "Every visit is handled by a trained two-person team following a detailed cleaning process. We search in perpendicular directions, spot-sanitize affected areas, gather and tidy dog toys, bag and haul away the waste, and double-check our work before leaving.\n\nYou also receive service updates, a detailed recap, and a photo of your secured gate or completed yard. And when you have a question, you can reach the real people who run the business.",
   },
   {
     q: "How do you find waste that might be missed?",
@@ -357,7 +352,7 @@ export const faqs: FaqItem[] = [
   {
     q: "Do you sanitize the entire yard at every visit?",
     a: "Our regular dog waste removal includes targeted spot sanitization of affected areas. Paw Protection by Pooptopia is a separate entire yard sanitization and deodorization service. We use ChlorTastic with the Wysiwash Professional Sanitizing System. We can explain the options at your in-person estimate.",
-    links: [{ phrase: "Paw Protection", href: "/services#paw-protection" }],
+    links: [{ phrase: "Paw Protection by Pooptopia", href: "/services#paw-protection" }],
   },
   {
     q: "How do you clean your equipment?",
@@ -381,7 +376,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Do you offer one-time cleanups?",
-    a: "Yes. Pooptopia Precision Clean is our one-time / spring cleaning service for when you need help getting caught up or a spring cleaning pick up. It is mostly for spring pick up after the thaw, but is available any time of the year. We meet you for an in-person estimate, walk the yard, and discuss the cleanup needed.",
+    a: "Yes. Pooptopia Precision Clean is our one-time or spring cleanup for when you need to get caught up. Most clients book it after the spring thaw, but it’s available any time of year. We meet you for an in-person estimate, walk the yard, and discuss the cleanup needed.",
     links: [{ phrase: "Pooptopia Precision Clean", href: "/services#precision-clean" }],
   },
   {
@@ -399,26 +394,63 @@ export const faqs: FaqItem[] = [
     a: "Let us know your preferred day. We work established routes and will do our best to accommodate your request. If your service day needs to change, we’ll let you know in advance.",
   },
   {
+    q: "Do you service yards in snow and bad weather?",
+    a: "Yes. We provide service year-round, snow included. We pick up everything we can see, plus whatever our boots find under the snow. When the weather makes a visit unsafe, like heavy rain, thunderstorms or extreme cold, we’ll let you know and either come back as soon as conditions allow or catch up on your next visit.",
+  },
+  {
     q: "What areas do you serve?",
-    a: "Pooptopia serves Kenosha, Racine, and Walworth counties in Wisconsin, and Lake County in Illinois. Include your address when you request an estimate so we can confirm availability in your neighborhood.",
-    links: [
-      {
-        phrase: "Kenosha, Racine, and Walworth counties in Wisconsin, and Lake County in Illinois",
-        href: "/contact",
-      },
-    ],
+    a: "Pooptopia serves all of Kenosha County, plus select communities in Racine and Walworth counties and Lake County, IL. Include your address when you request an estimate so we can confirm availability in your neighborhood.",
   },
   {
     q: "Can I contact the people who run Pooptopia?",
     a: "Yes. Pooptopia is run by Kim and David Mendlik. You can call, text, or email with questions about your yard or your service. Getting to know our clients and their dogs is part of how we work.",
     links: [
-      { phrase: "Kim and David Mendlik", href: "/about/our-why" },
+      { phrase: "Kim and David Mendlik", href: "/about" },
       { phrase: "call, text, or email", href: "/contact" },
     ],
   },
 ];
 
-export const homeFaqs: FaqItem[] = faqs;
+export const faqs: FaqItem[] = [
+  ...homeFaqs,
+  {
+    q: "Are you insured?",
+    a: "Yes. Pooptopia carries business, liability, auto, and workers’ compensation insurance.",
+  },
+  {
+    q: "How many dogs do you service?",
+    a: "The Pooptopia Premium Package includes up to two dogs, with the option to add more. The Pooptopia Prestige Package covers a pack of one or more dogs.",
+    links: [
+      { phrase: "Pooptopia Premium Package", href: "/services#premium" },
+      { phrase: "Pooptopia Prestige Package", href: "/services#prestige" },
+    ],
+  },
+  {
+    q: "Is your sanitizer safe for my dogs?",
+    a: "Yes. We use ChlorTastic with the Wysiwash Professional Sanitizing System, a pet-safe sanitizing solution. Once treated areas are dry, typically within 30 minutes, your dogs are safe to return.",
+  },
+  {
+    q: "Do I need to be home?",
+    a: "No. If your gate has a code or lock, share it with us ahead of time. If we can’t get in when we arrive, we’ll contact you before we leave.",
+  },
+  {
+    q: "What if my dog is outside when you arrive?",
+    a: "Friendly dogs are welcome to stay out while we work. We’ll talk through what works best for your dogs at the in-person estimate.",
+  },
+  {
+    q: "Do you clean areas besides the lawn?",
+    a: "Yes. We clean anywhere your dog goes: front, back, and side yards, patios and decks, dog runs and gravel, and mulch and garden beds.",
+  },
+  {
+    q: "Do you service commercial properties, HOAs, or apartments?",
+    a: "Yes. Commercial properties, HOAs, and apartment communities can request an estimate, and we’ll walk the property with you.",
+  },
+  {
+    q: "Do you offer every-other-week service?",
+    a: "No. Pooptopia is about keeping your dogs and family as protected as we can, and a visit every other week doesn’t fit that purpose. Two weeks of dog waste builds up fast, so our recurring service starts at weekly with the Pooptopia Premium Package.",
+    links: [{ phrase: "Pooptopia Premium Package", href: "/services#premium" }],
+  },
+];
 
 for (const item of faqs) {
   searchCatalog.push({ href: "/faq", title: item.q, text: item.a });

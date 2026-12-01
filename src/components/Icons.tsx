@@ -264,6 +264,16 @@ export function IconX({ size = 40 }: IconProps) {
   );
 }
 
+export function IconMenu({ size = 24 }: IconProps) {
+  return (
+    <Svg size={size}>
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+    </Svg>
+  );
+}
+
 export function IconYelp({ size = 40 }: IconProps) {
   return (
     <SocialBadge size={size}>

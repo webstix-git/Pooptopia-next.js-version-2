@@ -32,8 +32,8 @@ export function NewsletterForm() {
     setStatus(nextStatus);
     setMessage(
       nextStatus === "existing"
-        ? "You're already subscribed. You'll keep getting our newsletter updates."
-        : "Successfully subscribed! You'll receive our newsletter updates soon.",
+        ? "You’re already subscribed. You’ll keep getting our newsletter updates."
+        : "Successfully subscribed! You’ll receive our newsletter updates soon.",
     );
     form.reset();
   }
