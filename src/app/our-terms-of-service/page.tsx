@@ -3,7 +3,8 @@ import { PrivacyPolicyPage } from "@/components/PrivacyPolicyPage";
 
 export const metadata: Metadata = {
   title: "Our terms of service - Pooptopia",
-  description: "Pooptopia Terms of Service, revised 01/01/2026, including the privacy policy.",
+  description:
+    "Pooptopia Terms of Service for Get Healthy for You LLC, revised November 28, 2026.",
 };
 
 export default function Page() {
