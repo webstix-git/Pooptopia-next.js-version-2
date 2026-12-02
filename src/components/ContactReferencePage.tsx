@@ -16,6 +16,10 @@ export function ContactReferencePage() {
         title="Contact us"
         lead="We’re here to help."
         description="Choose an option below: request an estimate, send us a message, or reach us by phone or email."
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Contact" },
+        ]}
       />
 
       <section className="reference-contact-content">

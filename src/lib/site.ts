@@ -55,7 +55,6 @@ export const headerNav: NavItem[] = [
     label: "Resources",
     children: [
       { href: CLIENT_LOGIN, label: "Client log-in" },
-      { href: "/login", label: "Admin log-in", openInNewTab: true },
       { href: DOG_PARK_URL, label: "Pooptopia dog park" },
       { href: NOW_HIRING_URL, label: "Now hiring" },
     ],
@@ -89,7 +88,6 @@ export const siteNav: NavItem[] = [
     label: "Resources",
     children: [
       { href: CLIENT_LOGIN, label: "Client log-in" },
-      { href: "/login", label: "Admin log-in", openInNewTab: true },
       { href: DOG_PARK_URL, label: "Pooptopia dog park" },
       { href: NOW_HIRING_URL, label: "Now hiring" },
     ],

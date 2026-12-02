@@ -9,6 +9,10 @@ export function AboutReferencePage() {
         title="About us"
         lead="We don’t just remove waste. We detail your yard."
         description="Pooptopia began in the fall of 2023 as a simple idea between Kim and David: if dogs give us unconditional love, the least we can do is give them a clean, safe yard to enjoy. We began serving clients in January 2024."
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "About us" },
+        ]}
       />
 
       <section className="reference-about-intro">

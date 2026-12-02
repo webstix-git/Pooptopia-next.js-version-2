@@ -66,7 +66,15 @@ export function SitemapPage({
 }) {
   return (
     <main className="reference-page sitemap-page">
-      <ReferencePageHero eyebrow="" title={title} description={lede} />
+      <ReferencePageHero
+        eyebrow=""
+        title={title}
+        description={lede}
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: title },
+        ]}
+      />
       <div className="wrap sitemap-list">
         <p className="sitemap-kicker">Site navigation</p>
         <h1>Pages</h1>

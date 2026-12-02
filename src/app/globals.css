@@ -753,12 +753,13 @@ body.nav-lock {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
+  min-width: 0;
   margin: 0;
-  padding: 9px 14px;
+  padding: 8px 12px;
   border-radius: 999px;
   background: #ffffff;
   box-shadow: 0 12px 30px rgba(28, 20, 32, 0.16);
@@ -769,6 +770,7 @@ body.nav-lock {
   line-height: calc(1em + 9px);
   position: relative;
   z-index: 2;
+  overflow: hidden;
 }
 
 .hero-copy {
@@ -779,25 +781,30 @@ body.nav-lock {
   gap: 22px;
   padding: 12px 0 8px;
   min-width: 0;
-  overflow: visible;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .hero-seo-service {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   color: #1c1420;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: calc(1em + 9px);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .hero-seo-chip {
   display: inline-flex;
   align-items: flex-start;
   gap: 6px;
-  min-width: 0;
+  flex: 0 1 auto;
+  width: fit-content;
   max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 6px 10px;
   border-radius: 999px;
   background: #f6e4ec;
@@ -806,10 +813,16 @@ body.nav-lock {
   font-weight: 600;
   letter-spacing: 0;
   line-height: calc(1em + 9px);
+  overflow: hidden;
 }
 
 .hero-seo-chip > span {
+  display: block;
   min-width: 0;
+  flex: 1 1 auto;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .hero-seo-chip svg {
@@ -824,34 +837,20 @@ body.nav-lock {
   stroke-linejoin: round;
 }
 
-@media (min-width: 1100px) {
+@media (max-width: 1399px) {
   .hero-seo-title {
-    flex-wrap: nowrap;
-    white-space: nowrap;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 16px;
+  }
+
+  .hero-seo-service {
+    font-size: 15px;
   }
 
   .hero-seo-chip {
-    white-space: nowrap;
-  }
-
-  .hero-seo-chip > span {
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 1099px) {
-  .hero-seo-title {
-    border-radius: 18px;
-    max-width: 100%;
-  }
-
-  .hero-seo-chip {
-    border-radius: 14px;
-  }
-
-  .hero-seo-chip > span {
-    white-space: normal;
-    overflow-wrap: anywhere;
+    padding: 5px 8px;
+    border-radius: 12px;
   }
 }
 
@@ -864,22 +863,7 @@ body.nav-lock {
 
 @media (max-width: 640px) {
   .hero-seo-title {
-    width: 100%;
-    padding: 10px 12px;
-  }
-
-  .hero-seo-service {
-    white-space: normal;
-  }
-
-  .hero-copy {
-    width: 100%;
-    max-width: 100%;
-    overflow: visible;
-  }
-
-  .hero-grid {
-    overflow: visible;
+    padding: 8px 10px;
   }
 }
 
@@ -1226,11 +1210,19 @@ body.nav-lock {
 
   .hero-media {
     justify-content: center;
-    padding: 0;
+    padding: 0 0 96px;
   }
 
   .hero-card {
     width: min(520px, 100%);
+  }
+
+  .hero-note {
+    left: 0;
+    right: auto;
+    bottom: auto;
+    top: calc(100% + 14px);
+    max-width: min(280px, calc(100% - 24px));
   }
 }
 
@@ -1250,6 +1242,10 @@ body.nav-lock {
     right: 12px;
     max-width: none;
     box-sizing: border-box;
+  }
+
+  .hero-media {
+    padding-bottom: 110px;
   }
 
   .hero-points {
@@ -1289,12 +1285,15 @@ body.nav-lock {
   }
 
   .hero-media {
-    padding-bottom: 76px;
+    padding-bottom: 100px;
   }
 
   .hero-note {
     left: 0 !important;
-    bottom: -75px !important;
+    right: auto !important;
+    bottom: auto !important;
+    top: calc(100% + 14px) !important;
+    max-width: min(280px, calc(100% - 24px));
   }
 }
 
@@ -5806,6 +5805,85 @@ body.nav-lock {
   background: #365f84;
 }
 
+.reference-contact-thank-you {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.reference-contact-thank-you .reference-section-eyebrow {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f3eef1;
+  color: #6f6370;
+  letter-spacing: 0.14em;
+}
+
+.reference-contact-thank-you h2 {
+  margin: 22px 0 0;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: calc(1em + 9px);
+}
+
+.reference-contact-thank-you-note {
+  display: inline-block;
+  margin: 20px 0 0 !important;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #f6f1f4;
+  color: #6f6370 !important;
+  font-size: 16px !important;
+}
+
+.reference-contact-thank-you-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.reference-contact-thank-you-help {
+  padding: 72px 0;
+  background:
+    linear-gradient(90deg, rgba(162, 75, 120, 0.88) 0%, rgba(168, 58, 112, 0.78) 100%),
+    #a24b78 url("/images/hero-dog-man.jpg") center 35% / cover no-repeat;
+  color: #ffffff;
+  text-align: center;
+}
+
+.reference-contact-thank-you-help h2 {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-outfit), Outfit, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: calc(1em + 9px);
+}
+
+.reference-contact-thank-you-help p {
+  margin: 14px auto 0;
+  max-width: 34em;
+  color: #fff5fb;
+  font-size: 18px;
+  line-height: calc(1em + 9px);
+}
+
+.reference-contact-thank-you-help .reference-contact-thank-you-actions {
+  justify-content: center;
+}
+
+.reference-contact-thank-you-help .reference-page-button--outline {
+  border-color: #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+
+.reference-contact-thank-you-help .reference-page-button--outline:hover,
+.reference-contact-thank-you-help .reference-page-button--outline:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+}
+
 .reference-contact-form {
   display: grid;
   gap: 18px;
@@ -5824,6 +5902,20 @@ body.nav-lock {
   line-height: calc(1em + 9px);
 }
 
+.reference-contact-form-error {
+  margin: 0;
+  color: #c46b6b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: calc(1em + 9px);
+}
+
+.reference-contact-form label.is-invalid input,
+.reference-contact-form label.is-invalid select {
+  border-color: #d48484;
+  box-shadow: 0 0 0 1px #d48484;
+}
+
 .reference-contact-form label {
   display: grid;
   gap: 7px;
@@ -5837,6 +5929,7 @@ body.nav-lock {
 }
 
 .reference-contact-form input,
+.reference-contact-form select,
 .reference-contact-form textarea {
   box-sizing: border-box;
   width: 100%;
@@ -5848,9 +5941,14 @@ body.nav-lock {
   font-size: 16px;
 }
 
-.reference-contact-form input {
+.reference-contact-form input,
+.reference-contact-form select {
   min-height: 46px;
   padding: 0 12px;
+}
+
+.reference-contact-form select {
+  cursor: pointer;
 }
 
 .reference-contact-form textarea {
@@ -5860,6 +5958,7 @@ body.nav-lock {
 }
 
 .reference-contact-form input:focus-visible,
+.reference-contact-form select:focus-visible,
 .reference-contact-form textarea:focus-visible {
   outline: 2px solid #d56ea7;
   outline-offset: 2px;
@@ -8828,6 +8927,20 @@ body.nav-lock {
   display: none;
 }
 
+@media (min-width: 769px) {
+  .faq-page-panel[hidden] {
+    display: block;
+  }
+
+  .faq-page-chevron {
+    display: none;
+  }
+
+  .faq-page-trigger {
+    cursor: default;
+  }
+}
+
 #top .faq-page-answer {
   padding-right: 0;
   color: #333;
@@ -8997,6 +9110,12 @@ body.nav-lock {
 #top .hero-seo-chip {
   font-size: 13px;
   font-weight: 600;
+}
+
+@media (max-width: 1399px) {
+  #top .hero-seo-service {
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 768px) {

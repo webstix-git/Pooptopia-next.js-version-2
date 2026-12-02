@@ -17,6 +17,10 @@ export function FaqPage() {
             Pooptopia.
           </>
         }
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "FAQs" },
+        ]}
       />
 
       <section className="faq-page reference-faq-content" data-screen-label="FAQs list">

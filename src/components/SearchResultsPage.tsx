@@ -27,16 +27,14 @@ export function SearchResultsPage({ query, currentPage = 1 }: { query: string; c
             ? `${results.length} ${results.length === 1 ? "page matches" : "pages match"} "${searchQuery}".`
             : "Search pages, services, and blog posts."
         }
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: searchQuery ? `Search results for "${searchQuery}"` : "Search" },
+        ]}
       />
       <section className="site-search-content">
         <div className="wrap">
-          {searchQuery ? (
-            <p className="site-search-crumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true"> / </span>
-              <span>Search results for "{searchQuery}"</span>
-            </p>
-          ) : (
+          {!searchQuery ? (
             <form className="blog-search" action="/search" method="get" role="search">
               <label className="sr-only" htmlFor="page-search">
                 Search the site
@@ -44,7 +42,7 @@ export function SearchResultsPage({ query, currentPage = 1 }: { query: string; c
               <input id="page-search" name="s" type="search" placeholder="Search" required />
               <button type="submit">Search</button>
             </form>
-          )}
+          ) : null}
           {searchQuery && results.length === 0 ? (
             <p className="site-search-empty">No pages matched "{searchQuery}".</p>
           ) : (

@@ -14,6 +14,10 @@ export function GalleryPage() {
             every Pooptopia visit feel complete.
           </>
         }
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Gallery" },
+        ]}
       />
       <section className="reference-gallery-content">
         <div className="wrap">

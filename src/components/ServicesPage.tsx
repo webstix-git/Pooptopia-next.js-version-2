@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { REQUEST_URL } from "@/lib/site";
 
 const CHLORTASTIC_SDS_URL = "https://www.wysiwash.com/downloads/ChlorTastic_SDS.pdf";
@@ -258,6 +259,13 @@ export function ServicesPage() {
           <p>Every Pooptopia package starts with a free in-person estimate. Same two-person crew, same sanitized equipment, same photo proof after every visit.</p>
         </div>
       </section>
+
+      <PageBreadcrumb
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Services" },
+        ]}
+      />
 
       <section className="services-compare" aria-labelledby="services-compare-heading">
         <div className="wrap">

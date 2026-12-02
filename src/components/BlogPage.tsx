@@ -59,6 +59,11 @@ export async function BlogPage({
         title="Woof to Waste Blog"
         lead="Tips for Happier Dogs and Cleaner Yards"
         description="From everyday dog-care tips to keeping your yard clean through every season, we’re sharing helpful advice and simple ideas for life with your four-legged friends."
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "About us", href: "/about" },
+          { label: "Blog" },
+        ]}
       />
       <section className="reference-blog-content">
         <div className="wrap">

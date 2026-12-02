@@ -171,8 +171,7 @@ export async function HomePage() {
                     <circle cx="12" cy="10" r="2.5" />
                   </svg>
                   <span>
-                    Kenosha, WI&nbsp;&nbsp;·&nbsp;&nbsp;Racine, WI&nbsp;&nbsp;·&nbsp;&nbsp;Walworth
-                    County, WI&nbsp;&nbsp;·&nbsp;&nbsp;Lake County, IL
+                    Kenosha, WI · Racine, WI · Walworth County, WI · Lake County, IL
                   </span>
                 </span>
               </h1>

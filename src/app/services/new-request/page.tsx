@@ -15,6 +15,11 @@ export default function Page() {
         title="Request an estimate"
         lead="Request an estimate in about two minutes"
         description="Tell us about your yard and your dogs. We’ll follow up to schedule your free in-person estimate with Kim and David."
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services", href: "/services" },
+          { label: "Request an estimate" },
+        ]}
       />
       <section className="reference-request-content">
         <div className="wrap">

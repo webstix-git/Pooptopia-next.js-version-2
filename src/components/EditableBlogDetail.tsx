@@ -439,6 +439,12 @@ export function EditableBlogDetail({
       {isAdmin && !hideAdminBar ? <AdminBlogBar /> : null}
       <ReferencePageHero
         eyebrow="Woof to Waste Blog"
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "About us", href: "/about" },
+          { label: "Blog", href: "/about/blog" },
+          { label: liveTitle },
+        ]}
         title={
           showTools ? (
             <span

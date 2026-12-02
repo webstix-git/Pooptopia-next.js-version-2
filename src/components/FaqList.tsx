@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { faqs, type FaqItem } from "@/lib/site";
 
 export function FaqAnswer({ item }: { item: FaqItem }) {
@@ -33,12 +33,21 @@ export function FaqAnswer({ item }: { item: FaqItem }) {
 }
 
 export function FaqList({ items = faqs }: { items?: FaqItem[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 769px)");
+    const sync = () => setIsDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   return (
     <div className="faq-page-list">
       {items.map((item, index) => {
-        const isOpen = openIndex === index;
+        const isOpen = isDesktop || openIndex === index;
         const panelId = `faq-panel-${index}`;
         const triggerId = `faq-trigger-${index}`;
 
@@ -51,7 +60,10 @@ export function FaqList({ items = faqs }: { items?: FaqItem[] }) {
                 className="faq-page-trigger"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => setOpenIndex(isOpen ? null : index)}
+                onClick={() => {
+                  if (isDesktop) return;
+                  setOpenIndex(isOpen ? null : index);
+                }}
               >
                 <span>{item.q}</span>
                 <svg className="faq-page-chevron" viewBox="0 0 24 24" aria-hidden="true">

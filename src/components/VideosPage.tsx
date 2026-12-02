@@ -9,6 +9,11 @@ export function VideosPage() {
         title="Pooptopia videos"
         lead="Inside Pooptopia"
         description="We had a chance to sit down the other day and create this video about why we decided to start a dog poop pickup service."
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "About us", href: "/about" },
+          { label: "Videos" },
+        ]}
       />
       <section className="reference-videos-content">
         <div className="wrap reference-videos-layout">
