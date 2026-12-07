@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { MidwestFamilyPortalTracker } from "@/components/MidwestFamilyPortalTracker";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <BackToTop />
         <GoogleAnalytics />
+        <MidwestFamilyPortalTracker />
       </body>
     </html>
   );
