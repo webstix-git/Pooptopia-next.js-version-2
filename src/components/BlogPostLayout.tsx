@@ -1,12 +1,24 @@
 import type { ReactNode } from "react";
 import { BlogSignupForm } from "@/components/BlogSignupForm";
 import { blogPosts } from "@/lib/blog";
+import { BLOG_CATEGORY_OPTIONS } from "@/lib/blog-categories";
 import { REQUEST_URL } from "@/lib/site";
 import { SmartImage } from "@/components/SmartImage";
 
-export function BlogPostLayout({ children, currentHref }: { children: ReactNode; currentHref?: string }) {
+export function BlogPostLayout({
+  children,
+  currentHref,
+  categoryOptions,
+}: {
+  children: ReactNode;
+  currentHref?: string;
+  categoryOptions?: string[];
+}) {
   const recent = blogPosts.filter((post) => post.href !== currentHref).slice(0, 3);
-  const categories = ["All Posts", "Dog Health", "Dog Poop", "Lawn Health & Dog Poop", "Our Why"];
+  const categories = [
+    "All Posts",
+    ...(categoryOptions?.length ? categoryOptions : BLOG_CATEGORY_OPTIONS),
+  ];
 
   return (
     <div className="blog-layout">

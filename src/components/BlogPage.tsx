@@ -2,22 +2,16 @@ import Link from "next/link";
 import { AdminBlogBarSlot } from "@/components/AdminBlogBarSlot";
 import { BlogCards } from "@/components/BlogCards";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
-import { blogSlug } from "@/lib/blog-href";
-import { getBlogPostsWithOverrides } from "@/lib/blog-overrides";
-import { liveBlogCategories } from "@/lib/live-blog-categories";
+import {
+  getBlogCategoryOptions,
+  getBlogPostsWithOverrides,
+} from "@/lib/blog-overrides";
 import { blogPostMatches } from "@/lib/search";
 
-const categories = ["All Posts", "Dog Health", "Dog Poop", "Lawn Health & Dog Poop", "Our Why"];
 const postsPerPage = 12;
-const liveSlugOverrides: Record<string, string> = {
-  "can-you-put-neosporin-on-a-dog": "can-you-put-neosporin-on-a-dog-what-you-need-to-know",
-  "how-to-stop-a-dog-from-barking": "how-to-stop-a-dog-from-barking-a-guide-to-sanity",
-  "how-to-get-rid-of-skunk-smell": "how-to-get-rid-of-skunk-smell-on-your-dog",
-};
 
-function getPostCategories(href: string) {
-  const slug = liveSlugOverrides[blogSlug(href)] ?? blogSlug(href);
-  return liveBlogCategories[slug] ?? [];
+function getPostCategories(post: { href: string; categories?: string[] }) {
+  return post.categories ?? [];
 }
 
 export async function BlogPage({
@@ -29,13 +23,17 @@ export async function BlogPage({
   currentPage?: number;
   query?: string;
 }) {
-  const blogPosts = await getBlogPostsWithOverrides();
+  const [blogPosts, categoryOptions] = await Promise.all([
+    getBlogPostsWithOverrides(),
+    getBlogCategoryOptions(),
+  ]);
+  const categories = ["All Posts", ...categoryOptions];
   const activeCategory = categories.includes(selectedCategory) ? selectedCategory : "All Posts";
   const searchQuery = query.trim();
   const categoryPosts =
     activeCategory === "All Posts"
       ? blogPosts
-      : blogPosts.filter((post) => getPostCategories(post.href).includes(activeCategory));
+      : blogPosts.filter((post) => getPostCategories(post).includes(activeCategory));
   const posts = searchQuery
     ? blogPosts.filter((post) => blogPostMatches(post, searchQuery))
     : categoryPosts;

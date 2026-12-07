@@ -3,6 +3,11 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { blogPosts } from "@/lib/blog";
+import {
+  contentTextToBlocks,
+  findCustomBlogPost,
+  isBlogPostRemoved,
+} from "@/lib/blog-overrides";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 import { liveBlogImages } from "@/lib/live-blog-images";
 import type { ArticleBlock } from "@/lib/neosporin-article";
@@ -39,11 +44,17 @@ function getLiveSlug(postHref: string) {
 
 function getPost(slug: string) {
   const liveSlug = localSlugOverrides[slug] ?? slug;
-  return blogPosts.find(
-    (post) =>
-      getLiveSlug(post.href) === liveSlug ||
-      post.href === `/about/blog/${slug}`,
-  );
+  const localFromLive = Object.entries(localSlugOverrides).find(([, live]) => live === slug)?.[0];
+
+  return blogPosts.find((post) => {
+    const postSlug = getLiveSlug(post.href);
+    return (
+      postSlug === liveSlug ||
+      postSlug === slug ||
+      post.href === `/about/blog/${slug}` ||
+      (localFromLive != null && post.href === `/about/blog/${localFromLive}`)
+    );
+  });
 }
 
 export function generateStaticParams() {
@@ -64,7 +75,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const post = getPost(decodedSlug);
+  if (await isBlogPostRemoved(decodedSlug)) {
+    return pageMetadata({
+      title: "Blog | Pooptopia",
+      description: "Read dog-care tips and yard-cleanup advice from Pooptopia’s Woof to Waste blog.",
+      path: "/about/blog",
+      noIndex: true,
+    });
+  }
+
+  const custom = await findCustomBlogPost(decodedSlug);
+  const post = custom?.post ?? getPost(decodedSlug);
   if (!post) {
     return pageMetadata({
       title: "Blog | Pooptopia",
@@ -75,7 +96,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = clipMeta(`${post.title} | Pooptopia`, 60);
   const description = clipMeta(
-    `Read “${post.title}” on Pooptopia’s Woof to Waste blog for practical dog-care and yard tips.`,
+    ("description" in post && post.description
+      ? String(post.description)
+      : `Read “${post.title}” on Pooptopia’s Woof to Waste blog for practical dog-care and yard tips.`),
     160,
   );
 
@@ -89,20 +112,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 async function BlogSlugPage({ params }: PageProps) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const post = getPost(decodedSlug);
+  if (await isBlogPostRemoved(decodedSlug)) notFound();
 
+  const custom = await findCustomBlogPost(decodedSlug);
+  const post = custom?.post ?? getPost(decodedSlug);
   if (!post) notFound();
 
   const liveSlug = getLiveSlug(post.href);
   const articleBlocks = liveBlogArticles[liveSlug] ?? liveBlogArticles[encodeURIComponent(liveSlug)];
-  const blocks: ArticleBlock[] = articleBlocks ?? [
-    {
-      type: "image",
-      src: liveBlogImages[liveSlug] ?? liveBlogImages[encodeURIComponent(liveSlug)] ?? post.image,
-      alt: post.title,
-      caption: post.title,
-    },
-  ];
+  const blocks: ArticleBlock[] = custom
+    ? contentTextToBlocks(custom.detail.content || "", {
+        src: custom.post.image,
+        alt: custom.post.title,
+        caption: custom.detail.caption || custom.post.title,
+      })
+    : articleBlocks ?? [
+        {
+          type: "image",
+          src: liveBlogImages[liveSlug] ?? liveBlogImages[encodeURIComponent(liveSlug)] ?? post.image,
+          alt: post.title,
+          caption: post.title,
+        },
+      ];
   const postsWithoutExcerpt = new Set([
     "protecting-your-dog’s-paws-in-winter-tips-for-happyhealthy-feet",
     "why-dogs-eat-poop-the-smelly-truth-we-can’t-ignore",
@@ -112,7 +143,11 @@ async function BlogSlugPage({ params }: PageProps) {
     "why-do-my-dog’s-feet-smell-like-fritos",
     "diy-cognitive-dog-toys-for-home-how-to-stimulate-your-dog’s-mind",
   ]);
-  const description = postsWithoutExcerpt.has(liveSlug) ? "" : post.title;
+  const description = custom
+    ? custom.post.description || ""
+    : postsWithoutExcerpt.has(liveSlug)
+      ? ""
+      : post.title;
 
   return (
     <BlogDetailPage

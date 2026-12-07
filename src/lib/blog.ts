@@ -4,6 +4,7 @@ export type BlogPost = {
   date: string;
   dateLabel: string;
   image: string;
+  categories?: string[];
 };
 
 export const blogPosts: BlogPost[] = [

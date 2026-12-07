@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogCardDeleteButton } from "@/components/BlogCardDeleteButton";
 import { BlogCardEditButton } from "@/components/BlogCardEditButton";
 import type { BlogPost } from "@/lib/blog";
 import { getLocalBlogHref, liveSlugForLocalHref } from "@/lib/blog-href";
@@ -21,6 +22,7 @@ function getBlogDescription(post: BlogCardPost) {
 }
 
 function getBlogCategories(post: BlogPost) {
+  if (post.categories?.length) return post.categories;
   const liveSlug = liveSlugForLocalHref(post.href);
   return liveBlogCategories[liveSlug] ?? [];
 }
@@ -45,7 +47,10 @@ export function BlogCards({ posts }: { posts: BlogCardPost[] }) {
                 <p className="blog-card-description">{getBlogDescription(post)}</p>
               </div>
             </Link>
-            <BlogCardEditButton href={href} />
+            <div className="blog-card-admin-actions">
+              <BlogCardEditButton href={href} />
+              <BlogCardDeleteButton href={href} />
+            </div>
           </li>
         );
       })}
