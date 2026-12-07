@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
+const CONTACT_FORM_URL = process.env.NEXT_PUBLIC_CONTACT_FORM_URL?.trim() ?? "";
+
 const services = [
   "Pooptopia Premium Package",
   "Pooptopia Prestige Package",
@@ -26,10 +28,23 @@ function formatMissingList(labels: string[]) {
   return `${labels.slice(0, -1).join(", ")}, and ${labels[labels.length - 1]}`;
 }
 
+function resolveRedirectPath(redirectUrl?: string) {
+  if (!redirectUrl) return "/contact/thank-you";
+  if (redirectUrl.startsWith("http://") || redirectUrl.startsWith("https://")) {
+    try {
+      return new URL(redirectUrl).pathname || "/contact/thank-you";
+    } catch {
+      return "/contact/thank-you";
+    }
+  }
+  return redirectUrl.startsWith("/") ? redirectUrl : `/${redirectUrl}`;
+}
+
 export function ContactForm() {
   const router = useRouter();
   const [errors, setErrors] = useState<Partial<Record<FieldName, boolean>>>({});
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   function clearFieldError(field: FieldName) {
     setErrors((current) => {
@@ -40,7 +55,7 @@ export function ContactForm() {
     });
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -49,6 +64,7 @@ export function ContactForm() {
     const email = String(data.get("email") || "").trim();
     const phone = String(data.get("phone") || "").trim();
     const service = String(data.get("service") || "").trim();
+    const note = String(data.get("message") || "").trim();
 
     const nextErrors: Partial<Record<FieldName, boolean>> = {};
     if (!name) nextErrors.name = true;
@@ -64,8 +80,49 @@ export function ContactForm() {
       return;
     }
 
+    if (!CONTACT_FORM_URL) {
+      setMessage("Contact form is not configured. Please call or email us instead.");
+      return;
+    }
+
     setMessage("");
-    router.push("/contact/thank-you");
+    setSubmitting(true);
+
+    try {
+      const response = await fetch(CONTACT_FORM_URL, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          service,
+          message: note,
+        }),
+      });
+
+      const payload = (await response.json().catch(() => null)) as
+        | { success?: boolean; redirect_url?: string; error?: string; message?: string }
+        | null;
+
+      if (!response.ok || !payload?.success) {
+        setMessage(
+          payload?.error ||
+            payload?.message ||
+            "Something went wrong sending your message. Please try again.",
+        );
+        return;
+      }
+
+      router.push(resolveRedirectPath(payload.redirect_url));
+    } catch {
+      setMessage("Something went wrong sending your message. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -88,6 +145,7 @@ export function ContactForm() {
             name="name"
             autoComplete="name"
             required
+            disabled={submitting}
             aria-invalid={errors.name || undefined}
             onChange={() => {
               clearFieldError("name");
@@ -104,6 +162,7 @@ export function ContactForm() {
             name="email"
             autoComplete="email"
             required
+            disabled={submitting}
             aria-invalid={errors.email || undefined}
             onChange={() => {
               clearFieldError("email");
@@ -120,6 +179,7 @@ export function ContactForm() {
             name="phone"
             autoComplete="tel"
             required
+            disabled={submitting}
             aria-invalid={errors.phone || undefined}
             onChange={() => {
               clearFieldError("phone");
@@ -135,6 +195,7 @@ export function ContactForm() {
             name="service"
             required
             defaultValue=""
+            disabled={submitting}
             aria-invalid={errors.service || undefined}
             onChange={() => {
               clearFieldError("service");
@@ -153,10 +214,12 @@ export function ContactForm() {
         </label>
         <label>
           <span>Message:</span>
-          <textarea name="message" rows={4} />
+          <textarea name="message" rows={4} disabled={submitting} />
         </label>
       </div>
-      <button type="submit">Send message</button>
+      <button type="submit" disabled={submitting}>
+        {submitting ? "Sending…" : "Send message"}
+      </button>
     </form>
   );
 }
