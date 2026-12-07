@@ -2,10 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-
-const CONTACT_FORM_URL =
-  process.env.NEXT_PUBLIC_CONTACT_FORM_URL?.trim() ||
-  "https://ywwxvriolxwuqcwjaluh.supabase.co/functions/v1/form-submit/b4ad54dc-2bad-4b3a-934b-2ed5beeb5102";
+import { Turnstile } from "@/components/Turnstile";
 
 const services = [
   "Pooptopia Premium Package",
@@ -47,6 +44,8 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<FieldName, boolean>>>({});
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   function clearFieldError(field: FieldName) {
     setErrors((current) => {
@@ -82,8 +81,8 @@ export function ContactForm() {
       return;
     }
 
-    if (!CONTACT_FORM_URL) {
-      setMessage("Contact form is not configured. Please call or email us instead.");
+    if (!turnstileToken) {
+      setMessage("Please complete the captcha.");
       return;
     }
 
@@ -91,7 +90,7 @@ export function ContactForm() {
     setSubmitting(true);
 
     try {
-      const response = await fetch(CONTACT_FORM_URL, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -103,6 +102,7 @@ export function ContactForm() {
           phone,
           service,
           message: note,
+          turnstileToken,
         }),
       });
 
@@ -116,12 +116,16 @@ export function ContactForm() {
             payload?.message ||
             "Something went wrong sending your message. Please try again.",
         );
+        setTurnstileToken("");
+        setTurnstileReset((value) => value + 1);
         return;
       }
 
       router.push(resolveRedirectPath(payload.redirect_url));
     } catch {
       setMessage("Something went wrong sending your message. Please try again.");
+      setTurnstileToken("");
+      setTurnstileReset((value) => value + 1);
     } finally {
       setSubmitting(false);
     }
@@ -207,9 +211,9 @@ export function ContactForm() {
             <option value="" disabled>
               Select a service
             </option>
-            {services.map((service) => (
-              <option key={service} value={service}>
-                {service}
+            {services.map((serviceOption) => (
+              <option key={serviceOption} value={serviceOption}>
+                {serviceOption}
               </option>
             ))}
           </select>
@@ -218,6 +222,18 @@ export function ContactForm() {
           <span>Message:</span>
           <textarea name="message" rows={4} disabled={submitting} />
         </label>
+        <Turnstile
+          resetSignal={turnstileReset}
+          onToken={(token) => {
+            setTurnstileToken(token);
+            setMessage("");
+          }}
+          onExpire={() => setTurnstileToken("")}
+          onError={() => {
+            setTurnstileToken("");
+            setMessage("Captcha failed to load. Please refresh and try again.");
+          }}
+        />
       </div>
       <button type="submit" disabled={submitting}>
         {submitting ? "Sending…" : "Send message"}
