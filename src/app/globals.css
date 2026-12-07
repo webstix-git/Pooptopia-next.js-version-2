@@ -2068,7 +2068,7 @@ body.nav-lock {
       rgba(0, 0, 0, 0.28) 72%,
       rgba(0, 0, 0, 0.08)
     ),
-    url("/images/home-cta-bg.png") center / cover no-repeat;
+    url("/images/home-cta-dogs.jpg") 68% 42% / cover no-repeat;
   color: #ffffff;
 }
 
@@ -5600,6 +5600,7 @@ body.nav-lock {
 .reference-about-wide-image {
   height: 430px;
   border-radius: 18px;
+  object-position: center 28%;
 }
 
 .reference-about-copy h2,
@@ -6114,6 +6115,7 @@ body.nav-lock {
   .reference-about-wide-image {
     height: auto;
     aspect-ratio: 1.5 / 1;
+    object-position: center 28%;
   }
 
   .reference-about-why-image {
@@ -7122,6 +7124,20 @@ body.nav-lock {
   height: 6px;
   border-radius: 50%;
   background: #d56ea7;
+}
+
+.info-page .service-index-callout {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-left: 3px solid #d56ea7;
+  background: #fdf6fa;
+  color: #333333;
+  font-size: 17px;
+  line-height: calc(1em + 9px);
+}
+
+.info-page .service-index-callout strong {
+  color: #1c1420;
 }
 
 .info-page .service-index-cta {

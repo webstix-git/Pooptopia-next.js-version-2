@@ -501,7 +501,7 @@ export async function HomePage() {
               src="/images/about-family.jpg"
               alt="Kim, David, and Logan with Olive and Louie"
               width={1024}
-              height={681}
+              height={682}
             />
             <div>
               <p className="started-kicker">Why we do this</p>

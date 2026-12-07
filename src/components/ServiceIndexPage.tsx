@@ -85,7 +85,7 @@ export function ServiceIndexPage() {
               <strong>Service Frequency:</strong> Weekly
             </li>
             <li>
-              <strong>Dog Limit:</strong> Up to 2 dogs
+              <strong>Dog Limit:</strong> Up to 2 dogs, with the option to add more
             </li>
             <li>Two-person cross-grid yard search</li>
             <li>Waste bagged and hauled away</li>
@@ -95,6 +95,10 @@ export function ServiceIndexPage() {
             <li>Equipment sanitization</li>
             <li>Security photo after every visit</li>
           </ul>
+          <p className="service-index-callout">
+            <strong>Is your pack bigger than 2?</strong> We’ve got you covered. Ask about adding
+            more dogs when you request your estimate.
+          </p>
           <p>
             <Link href="/services#premium">Full Premium Package details</Link>
           </p>

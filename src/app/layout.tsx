@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Hanken_Grotesk, Outfit, Titan_One } from "next/font/google";
 import { BackToTop } from "@/components/BackToTop";
 import { Footer } from "@/components/Footer";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Header } from "@/components/Header";
 import "./globals.css";
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <BackToTop />
+        <GoogleAnalytics />
       </body>
     </html>
   );
