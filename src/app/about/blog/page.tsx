@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { BlogPage } from "@/components/BlogPage";
 
-export const metadata: Metadata = {
-  title: "Woof to Waste Blog - Pooptopia",
-  description: "The Doggy Digest, the Woof to Waste blog from Pooptopia.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Woof to Waste Blog | Pooptopia',
+  description: 'Dog-care tips and yard-cleanup advice from Pooptopia’s Woof to Waste blog for happier pets and cleaner lawns.',
+  path: '/about/blog',
+});
+
 
 type BlogSearchParams = Promise<{
   blogcategory?: string | string[];

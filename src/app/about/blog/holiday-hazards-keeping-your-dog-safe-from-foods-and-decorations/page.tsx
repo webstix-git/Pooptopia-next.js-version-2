@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Holiday Hazards: Keeping Your Dog Safe from Foods and Decorations - Pooptopia",
-  description:
-    "The holiday season is a time for joy, laughter, and celebration, but it can also be fraught with dangers for our furry companions.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Holiday Hazards for Dogs | Pooptopia',
+  description: 'Keep dogs safe during the holidays from toxic foods, decorations, and common seasonal household dangers.',
+  path: '/about/blog/holiday-hazards-keeping-your-dog-safe-from-foods-and-decorations',
+});
+
 
 export default function Page() {
   return (

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Frosty Frolics: Safe Winter Fun with Your Dog - Pooptopia",
-  description:
-    "Winter can be a magical time to bond with your dog. The crisp air, snow-covered landscapes, and holiday cheer create the perfect backdrop for outdoor adventures.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Safe Winter Fun with Your Dog | Pooptopia',
+  description: 'Enjoy safe winter adventures with your dog, with tips for cold weather play, walks, and outdoor bonding.',
+  path: '/about/blog/frosty-frolics-safe-winter-fun-with-your-dog',
+});
+
 
 export default function Page() {
   return (

@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+
+export const SITE_URL = "https://www.pooptopia.dog";
+export const SITE_NAME = "Pooptopia";
+export const TITLE_MAX = 60;
+export const DESCRIPTION_MAX = 160;
+
+export const DEFAULT_TITLE = "Dog Poop Pickup in Kenosha, WI | Pooptopia";
+export const DEFAULT_DESCRIPTION =
+  "Family-run dog waste removal in Kenosha, WI. Two-person crews, in-person estimates, and a photo recap after every visit.";
+
+type PageMetaInput = {
+  title: string;
+  description: string;
+  path: string;
+  noIndex?: boolean;
+};
+
+export function clipMeta(text: string, max: number) {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  if (normalized.length <= max) return normalized;
+  const clipped = normalized.slice(0, max - 1).trimEnd();
+  const lastSpace = clipped.lastIndexOf(" ");
+  const base = lastSpace > Math.floor(max * 0.6) ? clipped.slice(0, lastSpace) : clipped;
+  return `${base.replace(/[.,;:!?-]+$/, "")}…`;
+}
+
+export function pageMetadata({
+  title,
+  description,
+  path,
+  noIndex = false,
+}: PageMetaInput): Metadata {
+  const safeTitle = clipMeta(title, TITLE_MAX);
+  const safeDescription = clipMeta(description, DESCRIPTION_MAX);
+  const canonicalPath = path.startsWith("/") ? path : `/${path}`;
+
+  return {
+    title: {
+      absolute: safeTitle,
+    },
+    description: safeDescription,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: safeTitle,
+      description: safeDescription,
+      url: canonicalPath,
+      siteName: SITE_NAME,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: safeTitle,
+      description: safeDescription,
+    },
+    ...(noIndex
+      ? {
+          robots: {
+            index: false,
+            follow: false,
+          },
+        }
+      : {}),
+  };
+}
+
+export function localBusinessJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${SITE_URL}/#business`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    image: `${SITE_URL}/images/logo-header.png`,
+    telephone: "+1-262-351-2147",
+    email: "admin@pooptopia.dog",
+    description: DEFAULT_DESCRIPTION,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "6806 55th St.",
+      addressLocality: "Kenosha",
+      addressRegion: "WI",
+      postalCode: "53144",
+      addressCountry: "US",
+    },
+    areaServed: [
+      "Kenosha County, WI",
+      "Racine County, WI",
+      "Walworth County, WI",
+      "Lake County, IL",
+    ],
+    priceRange: "$$",
+    sameAs: [
+      "https://www.facebook.com/pooptopia/",
+      "https://www.instagram.com/princessolive_n_sirlouie/",
+      "https://www.x.com/Pooptopia2023",
+      "https://www.youtube.com/@Pooptopia2023",
+    ],
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${SITE_URL}/search?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+}

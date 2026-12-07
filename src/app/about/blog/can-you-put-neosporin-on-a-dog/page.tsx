@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Can You Put Neosporin on a Dog? What You Need to Know - Pooptopia",
-  description:
-    "If you’ve ever owned a dog, you know that at some point, they’re going to come limping inside with a mysterious scrape, scratch, or cut.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Can You Put Neosporin on a Dog? | Pooptopia',
+  description: 'Learn when Neosporin is safe for dogs, when to skip it, and how to care for scrapes, scratches, and cuts.',
+  path: '/about/blog/can-you-put-neosporin-on-a-dog',
+});
+
 
 export default function Page() {
   return (

@@ -5,6 +5,7 @@ import { BlogCards } from "@/components/BlogCards";
 import { blogPosts } from "@/lib/blog";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { homeFaqs, REQUEST_URL } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 function GoogleStars({ rating }: { rating: number }) {
   return (
@@ -236,7 +237,7 @@ export async function HomePage() {
             </div>
             <div className="hero-media">
               <div className="hero-card">
-                <img
+                <SmartImage
                   className="hero-shot"
                   src="/images/hero-before-after.jpg"
                   alt="Before and after a lawn cleanup in a fenced yard"
@@ -375,7 +376,7 @@ export async function HomePage() {
             </p>
             <ul className="proof-grid">
               <li>
-                <img
+                <SmartImage
                   src="/images/gallery/before-after-slope.webp"
                   alt="Before and after a sloped yard: waste marked on the grass, then the lawn cleared"
                   width={984}
@@ -383,7 +384,7 @@ export async function HomePage() {
                 />
               </li>
               <li>
-                <img
+                <SmartImage
                   src="/images/gallery/before-after-fence.webp"
                   alt="Before and after along the fence: waste marked on the grass, then the lawn cleared"
                   width={984}
@@ -391,7 +392,7 @@ export async function HomePage() {
                 />
               </li>
               <li>
-                <img
+                <SmartImage
                   src="/images/gallery/before-after-tree.webp"
                   alt="Before and after under a shade tree: waste marked on the grass, then the lawn cleared"
                   width={984}
@@ -497,7 +498,7 @@ export async function HomePage() {
 
         <section className="started" data-screen-label="Why we do this">
           <div className="wrap started-grid">
-            <img
+            <SmartImage
               src="/images/about-family.jpg"
               alt="Kim, David, and Logan with Olive and Louie"
               width={1024}

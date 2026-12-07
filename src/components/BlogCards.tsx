@@ -5,6 +5,7 @@ import { getLocalBlogHref, liveSlugForLocalHref } from "@/lib/blog-href";
 import { liveBlogCategories } from "@/lib/live-blog-categories";
 import { liveBlogDescriptions } from "@/lib/live-blog-descriptions";
 import { liveBlogImages } from "@/lib/live-blog-images";
+import { SmartImage } from "@/components/SmartImage";
 
 type BlogCardPost = BlogPost & { description?: string };
 
@@ -32,7 +33,7 @@ export function BlogCards({ posts }: { posts: BlogCardPost[] }) {
         return (
           <li key={post.href} className="blog-card-item">
             <Link className="blog-card" href={href} prefetch>
-              <img src={getBlogImage(post)} alt="" />
+              <SmartImage src={getBlogImage(post)} alt="" />
               <div className="blog-card-body">
                 <div className="blog-card-meta">
                   <time dateTime={post.date}>{post.dateLabel}</time>

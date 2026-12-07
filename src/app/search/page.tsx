@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { SearchResultsPage } from "@/components/SearchResultsPage";
 
-export const metadata: Metadata = {
-  title: "Search - Pooptopia",
-  description: "Search Pooptopia pages, services, and blog posts.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Search | Pooptopia',
+  description: 'Search Pooptopia pages, services, and Woof to Waste blog posts for dog waste removal help.',
+  path: '/search',
+});
+
 
 type SearchParams = Promise<{
   s?: string | string[];

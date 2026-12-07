@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { gallery, type GalleryCategory } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 const filters: { id: GalleryCategory; label: string }[] = [
   { id: "before-after", label: "Before & after" },
@@ -72,7 +73,7 @@ export function Gallery() {
             aria-label={`Open ${current.title}`}
             onClick={() => setOpen(true)}
           >
-            <img src={current.src} alt="" />
+            <SmartImage src={current.src} alt="" />
           </button>
         </div>
 
@@ -100,7 +101,7 @@ export function Gallery() {
                   aria-current={itemIndex === index ? "true" : undefined}
                   onClick={() => setIndex(itemIndex)}
                 >
-                  <img src={item.src} alt="" />
+                  <SmartImage src={item.src} alt="" />
                 </button>
               </li>
             ))}
@@ -118,7 +119,7 @@ export function Gallery() {
           aria-label={current.title}
           onClick={() => setOpen(false)}
         >
-          <img className="lightbox-blur" src={current.src} alt="" aria-hidden="true" />
+          <SmartImage className="lightbox-blur" src={current.src} alt="" aria-hidden="true" />
           <div className="lightbox-card" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="lightbox-close" aria-label="Close" onClick={() => setOpen(false)}>
               ×
@@ -129,7 +130,7 @@ export function Gallery() {
             <button type="button" className="gallery-arrow is-next" aria-label="Next photo" onClick={() => step(1)}>
               ›
             </button>
-            <img className="lightbox-photo" src={current.src} alt="" />
+            <SmartImage className="lightbox-photo" src={current.src} alt="" />
           </div>
         </div>
       ) : null}

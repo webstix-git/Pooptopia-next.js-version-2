@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Why Are Dogs’ Noses Wet? The Cool, Sniff-Tastic Truth - Pooptopia",
-  description:
-    "If you’ve ever booped your dog’s nose and felt that cool, damp sensation, you’re probably familiar with the age-old question: Why are dogs’ noses wet?",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Why Are Dogs’ Noses Wet? | Pooptopia',
+  description: 'Why are dogs’ noses wet? Learn what a cool, damp nose can tell you about scent and health.',
+  path: '/about/blog/why-are-dogs-noses-wet-the-cool-sniff-tastic-truth',
+});
+
 
 export default function Page() {
   return (

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "The Secret Language of Dog Poop: What It Reveals About Your Dog - Pooptopia",
-  description:
-    "Dog poop might not be the most glamorous topic, but it’s one of the best ways to monitor your furry friend’s health.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'What Dog Poop Reveals About Health | Pooptopia',
+  description: 'Dog poop can reveal a lot about health. Learn what changes in stool may mean for your pet.',
+  path: '/about/blog/the-secret-language-of-dog-poop-what-it-reveals-about-your-dog',
+});
+
 
 export default function Page() {
   return (

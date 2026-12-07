@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "New Year, New Yard: Setting Up Dog-Friendly Outdoor Resolutions - Pooptopia",
-  description:
-    "As the calendar flips to January and the world feels fresh with opportunity, many of us set resolutions to improve our health, happiness, and homes.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Dog-Friendly Yard Resolutions | Pooptopia',
+  description: 'Start the year with dog-friendly outdoor resolutions that keep yards cleaner, safer, and more enjoyable.',
+  path: '/about/blog/new-year-new-yard-setting-up-dog-friendly-outdoor-resolutions',
+});
+
 
 export default function Page() {
   return (

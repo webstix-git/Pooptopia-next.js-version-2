@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "How to Stop a Dog from Barking: A Guide to Sanity - Pooptopia",
-  description:
-    "If you’ve ever had your dog suddenly go full alert mode because a leaf blew past the window, or bark at absolutely nothing, then you know the struggle of excessive barking.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'How to Stop a Dog from Barking | Pooptopia',
+  description: 'Practical tips to calm excessive barking and help your dog (and household) find more peace and quiet.',
+  path: '/about/blog/how-to-stop-a-dog-from-barking',
+});
+
 
 export default function Page() {
   return (

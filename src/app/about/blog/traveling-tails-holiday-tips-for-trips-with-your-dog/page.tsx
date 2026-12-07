@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Traveling Tails: Holiday Tips for Trips with Your Dog - Pooptopia",
-  description:
-    "The holiday season often means hitting the road or the skies to visit family and friends. If your furry companion is part of the travel plans, it’s essential to ensure their comfort, safety, and happiness during the journey.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Holiday Travel Tips with Dogs | Pooptopia',
+  description: 'Holiday travel tips to keep dogs comfortable and safe on road trips, flights, and family visits.',
+  path: '/about/blog/traveling-tails-holiday-tips-for-trips-with-your-dog',
+});
+
 
 export default function Page() {
   return (

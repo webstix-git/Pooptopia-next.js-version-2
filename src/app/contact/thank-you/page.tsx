@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
 
-export const metadata: Metadata = {
-  title: "Thank you - Pooptopia",
-  description: "Thanks for contacting us! We will get in touch with you shortly.",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Thank You | Pooptopia',
+  description: 'Thanks for contacting Pooptopia. We will get in touch with you shortly about your yard and estimate.',
+  path: '/contact/thank-you',
+});
+
 
 export default function Page() {
   return (

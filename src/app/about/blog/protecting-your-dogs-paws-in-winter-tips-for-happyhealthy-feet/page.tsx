@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Protecting Your Dog’s Paws in Winter: Tips for Happy/Healthy Feet - Pooptopia",
-  description:
-    "Winter weather brings a unique set of challenges for our furry companions, especially when it comes to their paws.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Winter Paw Care Tips for Dogs | Pooptopia',
+  description: 'Winter paw care tips to keep your dog’s feet happy and healthy through snow, salt, and ice.',
+  path: '/about/blog/protecting-your-dogs-paws-in-winter-tips-for-happyhealthy-feet',
+});
+
 
 export default function Page() {
   return (

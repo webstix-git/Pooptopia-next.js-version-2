@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Can Dogs See TV? Understanding How Dogs Perceive Television - Pooptopia",
-  description:
-    "If you’ve ever caught your dog seemingly fixated on the television screen or barking at a particular animal on a TV show, you might wonder: Can dogs actually see and understand TV?",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Can Dogs See TV? | Pooptopia',
+  description: 'Can dogs see and understand TV? Learn how dogs perceive screens and what catches their attention.',
+  path: '/about/blog/can-dogs-see-tv-understanding-how-dogs-perceive-television',
+});
+
 
 export default function Page() {
   return (

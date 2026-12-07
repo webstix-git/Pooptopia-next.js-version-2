@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { AdminLoginForm } from "@/components/AdminLoginForm";
 
-export const metadata: Metadata = {
-  title: "Admin login - Pooptopia",
-  description: "Sign in to edit existing Woof to Waste blog posts.",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Admin Login | Pooptopia',
+  description: 'Sign in to edit existing Woof to Waste blog posts on the Pooptopia website.',
+  path: '/login',
+  noIndex: true,
+});
+
 
 export default function LoginPage() {
   return (

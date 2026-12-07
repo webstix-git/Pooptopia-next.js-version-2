@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { REQUEST_URL } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 const CHLORTASTIC_SDS_URL = "https://www.wysiwash.com/downloads/ChlorTastic_SDS.pdf";
 
@@ -302,7 +303,7 @@ export function ServicesPage() {
               className={`services-package${index % 2 === 1 ? " is-reversed is-tinted" : ""}`}
               key={plan.title}
             >
-              <div className="services-package-media"><img src={plan.image} alt={plan.imageAlt} /></div>
+              <div className="services-package-media"><SmartImage src={plan.image} alt={plan.imageAlt} /></div>
               <div className="services-package-copy">
                 <p className="services-package-label">{plan.label}</p>
                 <h2>{plan.title}</h2>

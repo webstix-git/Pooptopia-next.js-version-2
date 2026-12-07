@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Winter Yard Tips: Keeping Your Dog Safe and Comfortable - Pooptopia",
-  description:
-    "Winter can transform your yard into a magical wonderland, but it also presents challenges for pet owners.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Winter Yard Tips for Dogs | Pooptopia',
+  description: 'Winter yard tips to keep dogs safe and comfortable when snow, ice, and cold change outdoor routines.',
+  path: '/about/blog/winter-yard-tips-keeping-your-dog-safe-and-comfortable',
+});
+
 
 export default function Page() {
   return (

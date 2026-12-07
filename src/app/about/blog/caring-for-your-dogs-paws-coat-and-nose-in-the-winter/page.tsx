@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Caring for Your Dog’s Paws, Coat, and Nose in the Winter - Pooptopia",
-  description:
-    "Winter can be a magical time for both humans and dogs. The cold air, snow, and outdoor fun are invigorating for many dogs, but the colder months also bring challenges that pet owners need to be aware of.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Winter Dog Paw, Coat & Nose Care | Pooptopia',
+  description: 'Winter tips for protecting your dog’s paws, coat, and nose from cold, salt, and dry air.',
+  path: '/about/blog/caring-for-your-dogs-paws-coat-and-nose-in-the-winter',
+});
+
 
 export default function Page() {
   return (

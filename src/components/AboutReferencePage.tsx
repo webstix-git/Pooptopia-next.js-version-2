@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
 import { REQUEST_URL } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 export function AboutReferencePage() {
   return (
@@ -17,7 +18,7 @@ export function AboutReferencePage() {
 
       <section className="reference-about-intro">
         <div className="wrap reference-about-intro-grid">
-          <img
+          <SmartImage
             className="reference-about-wide-image"
             src="/images/reference/about-team.jpg"
             alt="The Pooptopia family with their dogs"
@@ -43,7 +44,7 @@ export function AboutReferencePage() {
       <section className="reference-about-cards">
         <div className="wrap reference-about-cards-grid">
           <article className="reference-about-card">
-            <img src="/images/reference/about-olive-louie.jpg" alt="Olive and Louie, the Pooptopia dogs" />
+            <SmartImage src="/images/reference/about-olive-louie.jpg" alt="Olive and Louie, the Pooptopia dogs" />
             <div>
               <h2>Louie &amp; Olive</h2>
               <p>
@@ -55,7 +56,7 @@ export function AboutReferencePage() {
           </article>
 
           <article className="reference-about-card">
-            <img src="/images/reference/about-cleanup.jpg" alt="Kim and David working on a Pooptopia cleanup visit" />
+            <SmartImage src="/images/reference/about-cleanup.jpg" alt="Kim and David working on a Pooptopia cleanup visit" />
             <div>
               <h2>We still do the work.</h2>
               <p>

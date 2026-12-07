@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ServiceRequestForm } from "@/components/ServiceRequestForm";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
 
-export const metadata: Metadata = {
-  title: "New estimate request - Pooptopia",
-  description:
-    "Request dog waste removal from Pooptopia. Tell us about your yard and your dogs in Kenosha, Racine, Walworth, or Lake County.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Request an Estimate | Pooptopia',
+  description: 'Request dog waste removal from Pooptopia. Tell us about your yard and dogs in Kenosha, Racine, Walworth, or Lake County.',
+  path: '/services/new-request',
+});
+
 
 export default function Page() {
   return (

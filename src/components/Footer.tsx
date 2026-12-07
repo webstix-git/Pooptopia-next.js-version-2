@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FooterNewsletter } from "@/components/FooterNewsletter";
 import { IconCalendarPlain, IconMail, IconPhone, IconPin, IconFacebook, IconInstagram, IconX, IconYouTube } from "@/components/Icons";
 import { ADDRESS_MAPS_URL, socials } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -27,14 +28,14 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <span className="footer-logo-lockup">
-              <img
+              <SmartImage
                 src="/images/logo-header-wordmark.png"
                 alt="Pooptopia"
                 width={903}
                 height={222}
                 className="footer-logo-wordmark"
               />
-              <img
+              <SmartImage
                 src="/images/logo-header-mark.png"
                 alt=""
                 width={698}
@@ -117,7 +118,7 @@ export function Footer() {
               rel="noreferrer"
             >
               Website Designed by
-              <img src="/images/wsx-logo.png" alt="webstix" width={1039} height={227} />
+              <SmartImage src="/images/wsx-logo.png" alt="webstix" width={1039} height={227} />
             </a>
           </div>
         </div>

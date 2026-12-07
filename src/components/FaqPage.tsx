@@ -1,10 +1,25 @@
 import { FaqList } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
 import { faqs } from "@/lib/site";
 
 export function FaqPage() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <main className="reference-page reference-faq-page">
+      <JsonLd data={faqJsonLd} />
       <ReferencePageHero
         eyebrow="FAQs"
         title="Frequently asked questions"

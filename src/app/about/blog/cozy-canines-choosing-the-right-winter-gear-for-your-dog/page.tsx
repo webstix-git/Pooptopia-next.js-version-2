@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Cozy Canines: Choosing the Right Winter Gear for Your Dog - Pooptopia",
-  description:
-    "As winter sets in, the frosty air and icy ground can be tough on your dog, especially if they’re not equipped to handle the chilly weather.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Winter Gear for Dogs | Pooptopia',
+  description: 'Choose the right winter gear for your dog, from coats to booties, for safer cold-weather walks.',
+  path: '/about/blog/cozy-canines-choosing-the-right-winter-gear-for-your-dog',
+});
+
 
 export default function Page() {
   return (

@@ -4,6 +4,15 @@ import { BackToTop } from "@/components/BackToTop";
 import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  localBusinessJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 const hanken = Hanken_Grotesk({
@@ -28,11 +37,29 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Dog Poop Pickup & Dog Waste Removal in Kenosha, WI | Pooptopia",
-  description:
-    "Family-operated dog poop pickup and dog waste removal in Kenosha, WI. Two-person teams, in-person estimates, and a recap and photo after every visit.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
   verification: {
     google: "BZI5XDg8oJt__0ejHCI7B2huO39kqG8Wjp2NBbjQd2Y",
+  },
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
 };
 
@@ -44,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${hanken.variable} ${titan.variable} ${dmSans.variable} ${outfit.variable}`}
     >
       <body>
+        <JsonLd data={[localBusinessJsonLd(), websiteJsonLd()]} />
         <Header />
         {children}
         <Footer />

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ArticleBlock, ArticleRun } from "@/lib/neosporin-article";
+import { SmartImage } from "@/components/SmartImage";
 
 function Runs({ runs }: { runs: ArticleRun[] }) {
   return (
@@ -79,7 +80,7 @@ export function BlogArticle({ blocks }: { blocks: ArticleBlock[] }) {
     if (block.type === "image") {
       nodes.push(
         <figure key={`figure-${nodes.length}`}>
-          <img src={block.src} alt={block.alt} />
+          <SmartImage src={block.src} alt={block.alt} />
           {block.caption ? <figcaption>{block.caption}</figcaption> : null}
         </figure>,
       );

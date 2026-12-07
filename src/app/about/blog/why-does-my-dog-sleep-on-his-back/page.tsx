@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Why Does My Dog Sleep on His Back? - Pooptopia",
-  description:
-    "If you’ve ever noticed your dog sprawled out on his back, legs in the air, you may have wondered what this peculiar sleeping position means.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Why Dogs Sleep on Their Back | Pooptopia',
+  description: 'Why does your dog sleep on his back? Learn what belly-up sleep can mean for comfort and trust.',
+  path: '/about/blog/why-does-my-dog-sleep-on-his-back',
+});
+
 
 export default function Page() {
   return (

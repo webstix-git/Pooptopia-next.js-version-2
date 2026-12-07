@@ -1,4 +1,5 @@
 import type { GoogleReview } from "@/lib/google-reviews";
+import { SmartImage } from "@/components/SmartImage";
 
 function reviewBody(text: string) {
   return text.replace(/^(?:[\s⭐★☆✩✪✭✮✯✰*]|\uFE0F)+/u, "").trim();
@@ -38,7 +39,7 @@ export function ReviewCard({ review, compact = false }: { review: GoogleReview; 
       <footer>
         <span className="google-review-person">
           {review.photoUrl ? (
-            <img src={review.photoUrl} alt="" />
+            <SmartImage src={review.photoUrl} alt="" />
           ) : (
             <span className="google-review-avatar" aria-hidden="true">
               {review.author.trim().charAt(0).toUpperCase()}

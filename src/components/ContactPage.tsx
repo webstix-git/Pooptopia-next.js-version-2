@@ -14,6 +14,7 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageBanner } from "@/components/PageBanner";
 import { blogPosts } from "@/lib/blog";
 import { ADDRESS_MAPS_URL, socials } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 const services = [
   "Pooptopia Premium Package",
@@ -266,9 +267,9 @@ export function ContactPage() {
               <NewsletterForm />
             </div>
             <div className="newsletter-photo">
-              <img src="/images/gallery/dogs-with-supplies.webp" alt="Dogs beside sanitation supplies" />
+              <SmartImage src="/images/gallery/dogs-with-supplies.webp" alt="Dogs beside sanitation supplies" />
               <a className="newsletter-latest" href={blogPosts[0].href}>
-                <img src={blogPosts[0].image} alt="" />
+                <SmartImage src={blogPosts[0].image} alt="" />
                 <span>
                   <span className="newsletter-kicker">Latest from the blog</span>
                   <strong>{blogPosts[0].title}</strong>

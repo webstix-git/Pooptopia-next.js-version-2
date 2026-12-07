@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ServiceIndexPage } from "@/components/ServiceIndexPage";
 
-export const metadata: Metadata = {
-  title: "Pooptopia service index - Dog poop pickup services",
-  description:
-    "Pooptopia dog poop pickup services in Kenosha, WI: Premium weekly, Prestige twice-weekly, Precision Clean one-time or spring cleanup available any time of the year, Paw Protection yard sanitization, and Playtime Pickup.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Service Index | Pooptopia Packages',
+  description: 'Browse Pooptopia dog poop pickup packages: Premium, Prestige, Precision Clean, Paw Protection, and Playtime Pickup.',
+  path: '/service-index',
+});
+
 
 export default function Page() {
   return <ServiceIndexPage />;

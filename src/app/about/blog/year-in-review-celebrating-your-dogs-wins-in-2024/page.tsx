@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Year in Review: Celebrating Your Dog’s Wins in 2024 - Pooptopia",
-  description:
-    "As we bid farewell to 2024 and welcome a brand-new year, it’s the perfect time to reflect on all the joyful moments, milestones, and successes your dog has achieved over the past 12 months.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Celebrate Your Dog’s Year in Review | Pooptopia',
+  description: 'Reflect on your dog’s milestones and wins from the past year with a simple, joyful year-in-review.',
+  path: '/about/blog/year-in-review-celebrating-your-dogs-wins-in-2024',
+});
+
 
 export default function Page() {
   return (

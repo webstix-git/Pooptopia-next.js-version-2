@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Why Dogs Eat Poop: The Smelly Truth We Can’t Ignore - Pooptopia",
-  description:
-    "As dog owners, we’ve all experienced our fair share of bizarre canine behavior.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Why Dogs Eat Poop | Pooptopia',
+  description: 'Why dogs eat poop, what may cause it, and practical steps owners can take to discourage the habit.',
+  path: '/about/blog/why-dogs-eat-poop-the-smelly-truth-we-cant-ignore',
+});
+
 
 export default function Page() {
   return (

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { IconMenu, IconPhone, IconSearch } from "@/components/Icons";
 import { headerNav, REQUEST_URL, type NavItem } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 function isCurrent(href: string, pathname: string) {
   if (href === "/") return pathname === "/";
@@ -224,14 +225,14 @@ export function Header() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="header-bar">
         <Link href="/" className="logo-link" onClick={close}>
-          <img
+          <SmartImage
             src="/images/logo-header-wordmark.png"
             alt="Pooptopia"
             width={903}
             height={222}
             className="header-wordmark"
           />
-          <img
+          <SmartImage
             src="/images/logo-header-mark.png"
             alt=""
             width={698}

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Why a Poop-Free Lawn Matters Year-Round - Pooptopia",
-  description:
-    "As a dog owner, you know the joys and challenges that come with your furry friend. While their companionship is priceless, there’s one responsibility we’d all love to pass off: picking up dog poop.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Why a Poop-Free Lawn Matters | Pooptopia',
+  description: 'A cleaner yard protects pets and family year-round. Learn why regular dog waste removal matters.',
+  path: '/about/blog/why-a-poop-free-lawn-matters-year-round',
+});
+
 
 export default function Page() {
   return (

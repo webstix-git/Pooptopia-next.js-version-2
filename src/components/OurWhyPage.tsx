@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageBanner } from "@/components/PageBanner";
 import { REQUEST_URL } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 export function OurWhyPage() {
   return (
@@ -36,7 +37,7 @@ export function OurWhyPage() {
             </p>
           </div>
           <div className="about-photo">
-            <img src="/images/about-family.jpg" alt="Kim, David, and Logan with Olive and Louie" />
+            <SmartImage src="/images/about-family.jpg" alt="Kim, David, and Logan with Olive and Louie" />
           </div>
         </div>
       </section>
@@ -66,7 +67,7 @@ export function OurWhyPage() {
             </p>
           </div>
           <div className="about-photo">
-            <img src="/images/blog/olive-and-louie.jpg" alt="Olive and Louie" />
+            <SmartImage src="/images/blog/olive-and-louie.jpg" alt="Olive and Louie" />
           </div>
         </div>
       </section>
@@ -94,7 +95,7 @@ export function OurWhyPage() {
             </Link>
           </div>
           <div className="about-photo">
-            <img src="/images/gallery/dogs-in-yard.webp" alt="Dogs in a clean yard" />
+            <SmartImage src="/images/gallery/dogs-in-yard.webp" alt="Dogs in a clean yard" />
           </div>
         </div>
       </section>

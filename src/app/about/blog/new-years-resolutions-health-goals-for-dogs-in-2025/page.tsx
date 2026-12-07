@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "New Year’s Resolutions: Health Goals for Dogs in 2025 - Pooptopia",
-  description:
-    "As the year comes to a close, it’s the perfect time to reflect on your dog’s well-being and set new health goals for the coming year.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Dog Health Goals for the New Year | Pooptopia',
+  description: 'Set practical health goals for your dog in the new year, from exercise and weight to wellness routines.',
+  path: '/about/blog/new-years-resolutions-health-goals-for-dogs-in-2025',
+});
+
 
 export default function Page() {
   return (

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Indoor Adventures: Keep Your Dog Mentally Stimulated In Winter - Pooptopia",
-  description:
-    "As winter tightens its frosty grip, keeping your dog physically active and mentally engaged indoors can be a challenge.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Indoor Dog Enrichment in Winter | Pooptopia',
+  description: 'Keep your dog mentally stimulated indoors during winter with games, training, and enrichment ideas.',
+  path: '/about/blog/indoor-adventures-keep-your-dog-mentally-stimulated-in-winter',
+});
+
 
 export default function Page() {
   return (

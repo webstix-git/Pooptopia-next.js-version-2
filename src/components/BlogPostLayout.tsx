@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { BlogSignupForm } from "@/components/BlogSignupForm";
 import { blogPosts } from "@/lib/blog";
 import { REQUEST_URL } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 export function BlogPostLayout({ children, currentHref }: { children: ReactNode; currentHref?: string }) {
   const recent = blogPosts.filter((post) => post.href !== currentHref).slice(0, 3);
@@ -49,7 +50,7 @@ export function BlogPostLayout({ children, currentHref }: { children: ReactNode;
                   href={post.href}
                   {...(post.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                 >
-                  <img src={post.image} alt="" />
+                  <SmartImage src={post.image} alt="" />
                   <span>
                     <time dateTime={post.date}>{post.dateLabel}</time>
                     <strong>{post.title}</strong>

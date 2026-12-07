@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "Winter Weight Management: Adjusting Your Dog’s Diet and Exercise - Pooptopia",
-  description:
-    "As temperatures drop and snow blankets the ground, your dog’s activity levels may plummet right along with them.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Winter Dog Weight Management | Pooptopia',
+  description: 'Adjust diet and exercise in winter to help dogs stay fit when cold weather lowers activity levels.',
+  path: '/about/blog/winter-weight-management-adjusting-your-dogs-diet-and-exercise',
+});
+
 
 export default function Page() {
   return (

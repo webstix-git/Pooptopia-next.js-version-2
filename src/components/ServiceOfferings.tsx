@@ -1,4 +1,5 @@
 import { REQUEST_URL } from "@/lib/site";
+import { SmartImage } from "@/components/SmartImage";
 
 const packages: {
   name: string;
@@ -120,7 +121,7 @@ export function ServiceOfferings() {
         <div className="extra-grid">
           <a className="extra-card" href={REQUEST_URL}>
             <span className="extra-icon" aria-hidden="true">
-              <img src="/images/icon-lawn-mower.png?v=2" alt="" />
+              <SmartImage src="/images/icon-lawn-mower.png?v=2" alt="" />
             </span>
             <span className="extra-copy">
               <span className="extra-kicker">Also available · Entire yard sanitization</span>
@@ -135,7 +136,7 @@ export function ServiceOfferings() {
           </a>
           <a className="extra-card" href={REQUEST_URL}>
             <span className="extra-icon" aria-hidden="true">
-              <img src="/images/icon-paw.png" alt="" />
+              <SmartImage src="/images/icon-paw.png" alt="" />
             </span>
             <span className="extra-copy">
               <span className="extra-kicker">Also available · Let-out &amp; playtime</span>

@@ -6,6 +6,7 @@ import { blogPosts } from "@/lib/blog";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 import { liveBlogImages } from "@/lib/live-blog-images";
 import type { ArticleBlock } from "@/lib/neosporin-article";
+import { clipMeta, pageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -62,10 +63,27 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(decodeURIComponent(slug));
-  return post
-    ? { title: `${post.title} - Pooptopia`, description: post.title }
-    : { title: "Blog - Pooptopia" };
+  const decodedSlug = decodeURIComponent(slug);
+  const post = getPost(decodedSlug);
+  if (!post) {
+    return pageMetadata({
+      title: "Blog | Pooptopia",
+      description: "Read dog-care tips and yard-cleanup advice from Pooptopia’s Woof to Waste blog.",
+      path: "/about/blog",
+    });
+  }
+
+  const title = clipMeta(`${post.title} | Pooptopia`, 60);
+  const description = clipMeta(
+    `Read “${post.title}” on Pooptopia’s Woof to Waste blog for practical dog-care and yard tips.`,
+    160,
+  );
+
+  return pageMetadata({
+    title,
+    description,
+    path: `/about/blog/${decodedSlug}`,
+  });
 }
 
 async function BlogSlugPage({ params }: PageProps) {

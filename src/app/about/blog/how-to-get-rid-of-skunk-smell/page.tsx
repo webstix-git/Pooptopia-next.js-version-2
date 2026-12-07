@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogDetailPage } from "@/components/BlogDetailPage";
 import { liveBlogArticles } from "@/lib/live-blog-articles";
 
-export const metadata: Metadata = {
-  title: "How to Get Rid of Skunk Smell on Your Dog - Pooptopia",
-  description:
-    "We all love our dogs, until they come barreling into the house, tail wagging, eyes bright, smelling like they just got back from a week-long road trip with a skunk.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Get Rid of Skunk Smell on Dogs | Pooptopia',
+  description: 'Practical steps to remove skunk smell from your dog and keep the stink from spreading through your home.',
+  path: '/about/blog/how-to-get-rid-of-skunk-smell',
+});
+
 
 export default function Page() {
   return (
