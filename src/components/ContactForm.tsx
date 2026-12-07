@@ -3,7 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
-const CONTACT_FORM_URL = process.env.NEXT_PUBLIC_CONTACT_FORM_URL?.trim() ?? "";
+const CONTACT_FORM_URL =
+  process.env.NEXT_PUBLIC_CONTACT_FORM_URL?.trim() ||
+  "https://ywwxvriolxwuqcwjaluh.supabase.co/functions/v1/form-submit/b4ad54dc-2bad-4b3a-934b-2ed5beeb5102";
 
 const services = [
   "Pooptopia Premium Package",
