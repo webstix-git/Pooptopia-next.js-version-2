@@ -5806,83 +5806,41 @@ body.nav-lock {
   background: #365f84;
 }
 
-.reference-contact-thank-you {
+.reference-contact-card.reference-contact-thank-you {
   max-width: 720px;
   margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   text-align: center;
 }
 
 .reference-contact-thank-you .reference-section-eyebrow {
-  display: inline-flex;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: #f3eef1;
-  color: #6f6370;
+  display: inline-block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #c4a35a;
   letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .reference-contact-thank-you h2 {
-  margin: 22px 0 0;
+  margin: 18px 0 0;
   font-size: clamp(32px, 4vw, 48px);
   line-height: calc(1em + 9px);
 }
 
 .reference-contact-thank-you-note {
-  display: inline-block;
-  margin: 20px 0 0 !important;
-  padding: 12px 18px;
-  border-radius: 10px;
-  background: #f6f1f4;
+  display: block;
+  margin: 16px 0 0 !important;
+  padding: 0;
+  border-radius: 0;
+  background: none;
   color: #6f6370 !important;
-  font-size: 16px !important;
-}
-
-.reference-contact-thank-you-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.reference-contact-thank-you-help {
-  padding: 72px 0;
-  background:
-    linear-gradient(90deg, rgba(162, 75, 120, 0.88) 0%, rgba(168, 58, 112, 0.78) 100%),
-    #a24b78 url("/images/hero-dog-man.jpg") center 35% / cover no-repeat;
-  color: #ffffff;
-  text-align: center;
-}
-
-.reference-contact-thank-you-help h2 {
-  margin: 0;
-  color: #ffffff;
-  font-family: var(--font-outfit), Outfit, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 700;
-  line-height: calc(1em + 9px);
-}
-
-.reference-contact-thank-you-help p {
-  margin: 14px auto 0;
-  max-width: 34em;
-  color: #fff5fb;
-  font-size: 18px;
-  line-height: calc(1em + 9px);
-}
-
-.reference-contact-thank-you-help .reference-contact-thank-you-actions {
-  justify-content: center;
-}
-
-.reference-contact-thank-you-help .reference-page-button--outline {
-  border-color: #ffffff;
-  background: transparent;
-  color: #ffffff;
-}
-
-.reference-contact-thank-you-help .reference-page-button--outline:hover,
-.reference-contact-thank-you-help .reference-page-button--outline:focus-visible {
-  background: rgba(255, 255, 255, 0.12);
+  font-size: 18px !important;
 }
 
 .reference-contact-form {
