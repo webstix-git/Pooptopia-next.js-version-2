@@ -31,6 +31,9 @@ export const metadata: Metadata = {
   title: "Dog Poop Pickup & Dog Waste Removal in Kenosha, WI | Pooptopia",
   description:
     "Family-operated dog poop pickup and dog waste removal in Kenosha, WI. Two-person teams, in-person estimates, and a recap and photo after every visit.",
+  verification: {
+    google: "BZI5XDg8oJt__0ejHCI7B2huO39kqG8Wjp2NBbjQd2Y",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
