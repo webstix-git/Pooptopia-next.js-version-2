@@ -3,6 +3,8 @@ import { connection } from "next/server";
 import { blogPosts, type BlogPost } from "@/lib/blog";
 import {
   BLOG_CATEGORY_OPTIONS,
+  cleanBlogCategoryName,
+  isBuiltInBlogCategory,
   mergeBlogCategoryOptions,
   normalizeBlogCategories,
 } from "@/lib/blog-categories";
@@ -157,6 +159,61 @@ export async function getBlogCategoryOptions() {
     fromPosts,
     fromOverrides,
   );
+}
+
+function stripCategory(list: string[] | undefined, categoryKey: string) {
+  return normalizeBlogCategories(list).filter(
+    (item) => item.toLowerCase() !== categoryKey,
+  );
+}
+
+export async function deleteBlogCategory(categoryName: string) {
+  const category = cleanBlogCategoryName(categoryName);
+  if (!category) throw new Error("Category is required.");
+  if (isBuiltInBlogCategory(category)) {
+    throw new Error("Built-in categories can’t be deleted.");
+  }
+
+  const store = await readBlogStore();
+  const categoryKey = category.toLowerCase();
+  let changed = false;
+
+  const nextCustomCategories = stripCategory(store.customCategories, categoryKey);
+  if (nextCustomCategories.length !== store.customCategories.length) {
+    store.customCategories = nextCustomCategories;
+    changed = true;
+  }
+
+  for (const [key, post] of Object.entries(store.customPosts)) {
+    const nextCategories = stripCategory(post.categories, categoryKey);
+    if ((post.categories || []).length !== nextCategories.length) {
+      store.customPosts[key] = { ...post, categories: nextCategories };
+      changed = true;
+    }
+  }
+
+  for (const [key, override] of Object.entries(store.overrides)) {
+    if (!override.categories?.length) continue;
+    const nextCategories = stripCategory(override.categories, categoryKey);
+    if (override.categories.length !== nextCategories.length) {
+      store.overrides[key] = { ...override, categories: nextCategories };
+      changed = true;
+    }
+  }
+
+  if (!changed) {
+    throw new Error("Category not found.");
+  }
+
+  await writeBlogStore(store);
+  try {
+    revalidatePath("/about/blog");
+    revalidatePath("/");
+  } catch {
+    // Save still succeeds outside a request store.
+  }
+
+  return { ok: true, category, categories: await getBlogCategoryOptions() };
 }
 
 async function readBlogStore(): Promise<BlogStore> {

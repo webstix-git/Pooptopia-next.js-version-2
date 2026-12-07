@@ -1,6 +1,7 @@
 import { isAdminLoggedIn } from "@/lib/admin-auth";
 import {
   createBlogPost,
+  deleteBlogCategory,
   deleteBlogPost,
   findCustomBlogPost,
   findExistingBlogPost,
@@ -51,6 +52,7 @@ type CreateBody = {
 
 type DeleteBody = {
   key?: string;
+  category?: string;
 };
 
 export async function POST(request: Request) {
@@ -100,9 +102,21 @@ export async function DELETE(request: Request) {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
 
+  const category = String(body.category || "").trim();
+  if (category) {
+    try {
+      const result = await deleteBlogCategory(category);
+      return Response.json(result);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Could not delete category.";
+      console.error("[admin/blog] category delete failed:", error);
+      return Response.json({ error: message }, { status: 500 });
+    }
+  }
+
   const key = String(body.key || "").trim();
   if (!key) {
-    return Response.json({ error: "Blog key is required." }, { status: 400 });
+    return Response.json({ error: "Blog key or category is required." }, { status: 400 });
   }
 
   try {

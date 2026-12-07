@@ -14,6 +14,7 @@ import { setAdminLoggedIn } from "@/components/admin-session";
 import {
   BLOG_CATEGORY_OPTIONS,
   cleanBlogCategoryName,
+  isBuiltInBlogCategory,
   mergeBlogCategoryOptions,
 } from "@/lib/blog-categories";
 
@@ -34,6 +35,7 @@ export function AdminBlogBar({ showPreview = false }: { showPreview?: boolean })
     ...BLOG_CATEGORY_OPTIONS,
   ]);
   const [newCategory, setNewCategory] = useState("");
+  const [deletingCategory, setDeletingCategory] = useState("");
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const barRef = useRef<HTMLDivElement>(null);
@@ -149,6 +151,63 @@ export function AdminBlogBar({ showPreview = false }: { showPreview?: boolean })
     );
     setNewCategory("");
     setCreateError("");
+  }
+
+  function dropCategoryLocally(category: string) {
+    setAvailableCategories((current) =>
+      current.filter((item) => item.toLowerCase() !== category.toLowerCase()),
+    );
+    setCategories((current) =>
+      current.filter((item) => item.toLowerCase() !== category.toLowerCase()),
+    );
+  }
+
+  async function removeCategory(category: string) {
+    if (isBuiltInBlogCategory(category) || deletingCategory) return;
+    const confirmed = window.confirm(
+      `Delete category “${category}”? It will be removed from all posts.`,
+    );
+    if (!confirmed) return;
+
+    setCreateError("");
+    setDeletingCategory(category);
+    try {
+      const response = await fetch("/api/admin/blog", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ category }),
+      });
+      const data = (await response.json().catch(() => null)) as
+        | { error?: string; categories?: string[] }
+        | null;
+
+      // Brand-new unsaved categories only exist in the modal — drop locally.
+      if (!response.ok && data?.error === "Category not found.") {
+        dropCategoryLocally(category);
+        return;
+      }
+
+      if (!response.ok) {
+        setCreateError(data?.error || "Could not delete category.");
+        return;
+      }
+
+      if (Array.isArray(data?.categories)) {
+        setAvailableCategories(
+          mergeBlogCategoryOptions(BLOG_CATEGORY_OPTIONS, data.categories),
+        );
+      } else {
+        dropCategoryLocally(category);
+      }
+      setCategories((current) =>
+        current.filter((item) => item.toLowerCase() !== category.toLowerCase()),
+      );
+      router.refresh();
+    } catch {
+      setCreateError("Could not delete category.");
+    } finally {
+      setDeletingCategory("");
+    }
   }
 
   function closeCreate() {
@@ -326,20 +385,38 @@ export function AdminBlogBar({ showPreview = false }: { showPreview?: boolean })
                 </label>
               </div>
 
-              <fieldset className="admin-blog-modal-categories" disabled={creating}>
+              <fieldset
+                className="admin-blog-modal-categories"
+                disabled={creating || Boolean(deletingCategory)}
+              >
                 <legend>Categories</legend>
                 <div className="admin-blog-modal-category-list">
                   {availableCategories.map((category) => {
                     const checked = categories.includes(category);
+                    const canDelete = !isBuiltInBlogCategory(category);
                     return (
-                      <label key={category} className="admin-blog-modal-category">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleCategory(category)}
-                        />
-                        <span>{category}</span>
-                      </label>
+                      <div key={category} className="admin-blog-modal-category-row">
+                        <label className="admin-blog-modal-category">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleCategory(category)}
+                          />
+                          <span>{category}</span>
+                        </label>
+                        {canDelete ? (
+                          <button
+                            type="button"
+                            className="admin-blog-modal-category-delete"
+                            aria-label={`Delete ${category}`}
+                            title="Delete category"
+                            disabled={Boolean(deletingCategory)}
+                            onClick={() => removeCategory(category)}
+                          >
+                            {deletingCategory === category ? "…" : "Delete"}
+                          </button>
+                        ) : null}
+                      </div>
                     );
                   })}
                 </div>
@@ -372,7 +449,8 @@ export function AdminBlogBar({ showPreview = false }: { showPreview?: boolean })
                   </button>
                 </div>
                 <p className="admin-blog-modal-hint">
-                  Select existing categories, or type a new one and click Add.
+                  Select existing categories, or type a new one and click Add. Custom
+                  categories can be deleted.
                 </p>
               </fieldset>
 

@@ -8,10 +8,18 @@ export const BLOG_CATEGORY_OPTIONS = [
 export type BlogCategory = string;
 
 const MAX_CATEGORY_LENGTH = 48;
+const BUILT_IN_CATEGORY_KEYS = new Set(
+  BLOG_CATEGORY_OPTIONS.map((category) => category.toLowerCase()),
+);
 
 export function cleanBlogCategoryName(value: unknown): string {
   if (typeof value !== "string") return "";
   return value.trim().replace(/\s+/g, " ").slice(0, MAX_CATEGORY_LENGTH);
+}
+
+export function isBuiltInBlogCategory(value: unknown) {
+  const cleaned = cleanBlogCategoryName(value);
+  return cleaned ? BUILT_IN_CATEGORY_KEYS.has(cleaned.toLowerCase()) : false;
 }
 
 export function normalizeBlogCategories(input: unknown): string[] {
