@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Turnstile } from "@/components/Turnstile";
+import { trackConversion } from "@/lib/conversion-track";
 
 const services = [
   "Pooptopia Premium Package",
@@ -121,6 +122,10 @@ export function ContactForm() {
         return;
       }
 
+      trackConversion("Contact_Form_Submission", {
+        form: "Contact Form",
+        service: service || null,
+      });
       router.push(resolveRedirectPath(payload.redirect_url));
     } catch {
       setMessage("Something went wrong sending your message. Please try again.");
