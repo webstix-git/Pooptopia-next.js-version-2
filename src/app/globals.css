@@ -641,10 +641,16 @@ body.nav-lock {
   overflow: hidden;
 }
 
-.request-form-frame {
-  display: block;
+.request-form-mount {
   width: 100%;
-  min-height: 980px;
+  min-height: 640px;
+}
+
+.request-form-mount iframe.jobber-work-request,
+.request-form-mount iframe {
+  display: block;
+  width: 100% !important;
+  min-height: 640px;
   border: 0;
   background: #ffffff;
 }
