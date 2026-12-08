@@ -101,11 +101,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : `Read “${post.title}” on Pooptopia’s Woof to Waste blog for practical dog-care and yard tips.`),
     160,
   );
+  const liveSlug = localSlugOverrides[decodedSlug] ?? decodedSlug;
+  const image =
+    custom?.post.image ||
+    ("image" in post && post.image ? String(post.image) : "") ||
+    liveBlogImages[liveSlug] ||
+    liveBlogImages[encodeURIComponent(liveSlug)] ||
+    undefined;
 
   return pageMetadata({
     title,
     description,
     path: `/about/blog/${decodedSlug}`,
+    image,
+    imageAlt: post.title,
   });
 }
 

@@ -8,13 +8,23 @@ export const DESCRIPTION_MAX = 160;
 export const DEFAULT_TITLE = "Dog Poop Pickup in Kenosha, WI | Pooptopia";
 export const DEFAULT_DESCRIPTION =
   "Family-run dog waste removal in Kenosha, WI. Two-person crews, in-person estimates, and a photo recap after every visit.";
+export const DEFAULT_OG_IMAGE = "/images/og-default.jpg";
+export const DEFAULT_OG_IMAGE_ALT = "Pooptopia dog waste removal team and dogs";
 
 type PageMetaInput = {
   title: string;
   description: string;
   path: string;
+  image?: string;
+  imageAlt?: string;
   noIndex?: boolean;
 };
+
+function absoluteAssetUrl(path: string) {
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${SITE_URL}${normalized}`;
+}
 
 export function clipMeta(text: string, max: number) {
   const normalized = text.replace(/\s+/g, " ").trim();
@@ -29,11 +39,22 @@ export function pageMetadata({
   title,
   description,
   path,
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = DEFAULT_OG_IMAGE_ALT,
   noIndex = false,
 }: PageMetaInput): Metadata {
   const safeTitle = clipMeta(title, TITLE_MAX);
   const safeDescription = clipMeta(description, DESCRIPTION_MAX);
   const canonicalPath = path.startsWith("/") ? path : `/${path}`;
+  const ogImageUrl = absoluteAssetUrl(image);
+  const ogImages = [
+    {
+      url: ogImageUrl,
+      width: 1200,
+      height: 630,
+      alt: imageAlt,
+    },
+  ];
 
   return {
     title: {
@@ -49,11 +70,13 @@ export function pageMetadata({
       url: canonicalPath,
       siteName: SITE_NAME,
       type: "website",
+      images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
       title: safeTitle,
       description: safeDescription,
+      images: [ogImageUrl],
     },
     ...(noIndex
       ? {
@@ -73,7 +96,7 @@ export function localBusinessJsonLd() {
     "@id": `${SITE_URL}/#business`,
     name: SITE_NAME,
     url: SITE_URL,
-    image: `${SITE_URL}/images/logo-header.png`,
+    image: absoluteAssetUrl(DEFAULT_OG_IMAGE),
     telephone: "+1-262-351-2147",
     email: "admin@pooptopia.dog",
     description: DEFAULT_DESCRIPTION,
