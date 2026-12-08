@@ -18,10 +18,14 @@ export function AboutReferencePage() {
 
       <section className="reference-about-intro">
         <div className="wrap reference-about-intro-grid">
-          <SmartImage
+          {/* Plain img + version query avoids stale next/image + browser cache */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             className="reference-about-wide-image"
-            src="/images/reference/about-team.jpg"
-            alt="The Pooptopia family with their dogs"
+            src="/images/reference/about-team-beach.jpg?v=2"
+            alt="Kim, David, and Logan with Olive and Louie on the beach"
+            width={943}
+            height={1024}
           />
           <div className="reference-about-copy">
             <p className="reference-section-eyebrow">Welcome to Pooptopia</p>

@@ -5641,9 +5641,13 @@ body.nav-lock {
 }
 
 .reference-about-wide-image {
-  height: 430px;
+  width: 100%;
+  height: auto !important;
+  max-height: none;
+  aspect-ratio: auto;
   border-radius: 18px;
-  object-position: center 28%;
+  object-fit: contain !important;
+  object-position: center center;
 }
 
 .reference-about-copy h2,
@@ -6119,8 +6123,9 @@ body.nav-lock {
 
   .reference-about-wide-image {
     height: auto;
-    aspect-ratio: 1.5 / 1;
-    object-position: center 28%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center center;
   }
 
   .reference-about-why-image {
