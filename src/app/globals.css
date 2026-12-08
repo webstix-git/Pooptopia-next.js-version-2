@@ -201,11 +201,18 @@ input {
 .desktop-nav a {
   color: #1d3550;
   font-size: 15px;
+  transition: color 0.15s ease;
 }
 
 .desktop-nav a:hover,
-.desktop-nav a[aria-current="page"] {
+.desktop-nav a[aria-current="page"],
+.desktop-nav a.is-active {
   color: #45749f;
+}
+
+.desktop-nav a[aria-current="page"],
+.desktop-nav a.is-active {
+  font-weight: 700;
 }
 
 .desktop-nav .nav-group {
@@ -221,10 +228,13 @@ input {
   color: #1d3550;
   font: inherit;
   cursor: pointer;
+  transition: color 0.15s ease;
 }
 
 .desktop-nav .nav-group:hover > button,
-.desktop-nav .nav-group:focus-within > button {
+.desktop-nav .nav-group:focus-within > button,
+.desktop-nav .nav-group:has(a[aria-current="page"]) > a,
+.desktop-nav .nav-group:has(a[aria-current="page"]) > button {
   color: #45749f;
 }
 
@@ -535,14 +545,22 @@ body.nav-lock {
 
 .mobile-nav a {
   display: block;
-  color: #000000;
+  color: #1d3550;
   padding: 16px 0 14px;
   line-height: calc(1em + 9px);
   border-bottom: 1px solid rgba(29, 53, 80, 0.14);
+  transition: color 0.15s ease;
 }
 
-.mobile-nav a[aria-current="page"] {
-  color: #000000;
+.mobile-nav a:hover,
+.mobile-nav a[aria-current="page"],
+.mobile-nav a.is-active {
+  color: #45749f;
+}
+
+.mobile-nav a[aria-current="page"],
+.mobile-nav a.is-active {
+  font-weight: 700;
 }
 
 .mobile-nav .nav-group > button {
@@ -553,10 +571,17 @@ body.nav-lock {
   border: 0;
   border-bottom: 1px solid rgba(29, 53, 80, 0.14);
   background: transparent;
-  color: #000000;
+  color: #1d3550;
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.mobile-nav .nav-group:has(a[aria-current="page"]) > a,
+.mobile-nav .nav-group:has(a[aria-current="page"]) > button {
+  color: #45749f;
+  font-weight: 700;
 }
 
 .mobile-nav .nav-group,

@@ -33,9 +33,11 @@ function NavAnchor({
   onNavigate?: () => void;
   exact?: boolean;
 }) {
+  const current = itemIsCurrent(item, pathname, exact);
+
   if (!item.href) {
     return (
-      <button type="button">
+      <button type="button" className={current ? "is-active" : undefined}>
         {item.label}
       </button>
     );
@@ -47,8 +49,9 @@ function NavAnchor({
         href={item.href}
         target="_blank"
         rel="noreferrer"
+        className={current ? "is-active" : undefined}
         onClick={onNavigate}
-        aria-current={itemIsCurrent(item, pathname, exact) ? "page" : undefined}
+        aria-current={current ? "page" : undefined}
       >
         {item.label}
       </a>
@@ -60,8 +63,9 @@ function NavAnchor({
   return (
     <a
       href={item.href}
-      aria-current={itemIsCurrent(item, pathname, exact) ? "page" : undefined}
+      className={current ? "is-active" : undefined}
       onClick={onNavigate}
+      aria-current={current ? "page" : undefined}
     >
       {item.label}
     </a>
