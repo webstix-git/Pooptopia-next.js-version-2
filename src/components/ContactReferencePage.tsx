@@ -6,6 +6,8 @@ import {
   ADDRESS_MAPS_URL,
   CLIENT_LOGIN,
   GBP_MAP_EMBED_URL,
+  PHONE_DISPLAY,
+  PHONE_TEL_HREF,
   REQUEST_URL,
 } from "@/lib/site";
 
@@ -63,7 +65,7 @@ export function ContactReferencePage() {
               <IconPhone size={24} />
               <div>
                 <h2>Call or text</h2>
-                <a href="tel:2623512147">262-351-2147</a>
+                <a href={PHONE_TEL_HREF}>{PHONE_DISPLAY}</a>
               </div>
             </div>
             <div className="reference-contact-card reference-contact-detail">

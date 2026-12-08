@@ -1,7 +1,7 @@
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { ReferencePageHero } from "@/components/ReferencePageHero";
-import { faqs } from "@/lib/site";
+import { faqs, PHONE_DISPLAY, PHONE_TEL_HREF } from "@/lib/site";
 
 export function FaqPage() {
   const faqJsonLd = {
@@ -28,7 +28,7 @@ export function FaqPage() {
             Have a question about your yard or our service? Email{" "}
             <a href="mailto:admin@pooptopia.dog">admin@pooptopia.dog</a> or
             <br />
-            call <a href="tel:2623512147">262-351-2147</a>. You’ll hear from the real people behind
+            call <a href={PHONE_TEL_HREF}>{PHONE_DISPLAY}</a>. You’ll hear from the real people behind
             Pooptopia.
           </>
         }

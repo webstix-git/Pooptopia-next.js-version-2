@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { IconMenu, IconPhone, IconSearch } from "@/components/Icons";
-import { headerNav, REQUEST_URL, type NavItem } from "@/lib/site";
+import { headerNav, PHONE_DISPLAY, PHONE_TEL_HREF, REQUEST_URL, type NavItem } from "@/lib/site";
 import { SmartImage } from "@/components/SmartImage";
 
 function isCurrent(href: string, pathname: string) {
@@ -87,7 +87,14 @@ function NavLinks({
       className={item.children ? "nav-group" : undefined}
       data-nav-label={item.label}
     >
-      <NavAnchor item={item} pathname={pathname} onNavigate={onNavigate} />
+      <NavAnchor
+        item={item}
+        pathname={pathname}
+        onNavigate={onNavigate}
+        // Parent with children: only mark active on the exact parent path
+        // so the real selected page (child) gets the highlight.
+        exact={Boolean(item.children)}
+      />
       {item.children ? (
         <div className="nav-sub">
           {item.children.map((child) => (
@@ -302,9 +309,9 @@ export function Header() {
                 </div>
               </form>
               <NavLinks items={headerNav} pathname={pathname} onNavigate={close} />
-              <a className="header-phone" href="tel:2623512147" onClick={close}>
+              <a className="header-phone" href={PHONE_TEL_HREF} onClick={close}>
                 <IconPhone size={26} />
-                (262) 351-2147
+                {PHONE_DISPLAY}
               </a>
               <a className="mobile-cta" href={REQUEST_URL}>
                 Request Your Estimate

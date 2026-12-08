@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { InfoPage } from "@/components/InfoPage";
-import { ADDRESS_MAPS_URL, REQUEST_URL } from "@/lib/site";
+import { ADDRESS_MAPS_URL, PHONE_DISPLAY, PHONE_TEL_HREF, REQUEST_URL } from "@/lib/site";
 
 export function ServiceIndexPage() {
   return (
@@ -33,7 +33,7 @@ export function ServiceIndexPage() {
               David
             </li>
             <li>
-              <strong>Phone:</strong> <a href="tel:2623512147">(262) 351-2147</a>
+              <strong>Phone:</strong> <a href={PHONE_TEL_HREF}>{PHONE_DISPLAY}</a>
             </li>
             <li>
               <strong>Email:</strong>{" "}
@@ -245,7 +245,7 @@ export function ServiceIndexPage() {
               <strong>Business:</strong> Pooptopia
             </li>
             <li>
-              <strong>Phone:</strong> <a href="tel:2623512147">(262) 351-2147</a>
+              <strong>Phone:</strong> <a href={PHONE_TEL_HREF}>{PHONE_DISPLAY}</a>
             </li>
             <li>
               <strong>Email:</strong>{" "}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PHONE_E164 } from "@/lib/site";
 
 export const SITE_URL = "https://www.pooptopia.dog";
 export const SITE_NAME = "Pooptopia";
@@ -98,7 +99,7 @@ export function localBusinessJsonLd() {
     name: SITE_NAME,
     url: SITE_URL,
     image: absoluteAssetUrl(DEFAULT_OG_IMAGE),
-    telephone: "+1-262-351-2147",
+    telephone: PHONE_E164,
     email: "admin@pooptopia.dog",
     description: DEFAULT_DESCRIPTION,
     address: {

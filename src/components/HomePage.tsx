@@ -4,7 +4,7 @@ import { ServiceArea } from "@/components/ServiceArea";
 import { BlogCards } from "@/components/BlogCards";
 import { blogPosts } from "@/lib/blog";
 import { getGoogleReviews } from "@/lib/google-reviews";
-import { homeFaqs, REQUEST_URL } from "@/lib/site";
+import { homeFaqs, PHONE_DISPLAY, PHONE_TEL_HREF, REQUEST_URL } from "@/lib/site";
 import { SmartImage } from "@/components/SmartImage";
 
 function GoogleStars({ rating }: { rating: number }) {
@@ -192,8 +192,8 @@ export async function HomePage() {
                   <path d="M4 12h15M13 6l6 6-6 6" />
                 </svg>
               </a>
-              <a className="btn-outline" href="tel:2623512147">
-                Call 262-351-2147
+              <a className="btn-outline" href={PHONE_TEL_HREF}>
+                Call {PHONE_DISPLAY}
               </a>
               </div>
               {googleReviews?.rating != null && googleReviews.total != null ? (
@@ -610,8 +610,8 @@ export async function HomePage() {
                     <path d="M4 12h15M13 6l6 6-6 6" />
                   </svg>
                 </a>
-                <a className="weekend-call" href="tel:2623512147">
-                  Call 262-351-2147
+                <a className="weekend-call" href={PHONE_TEL_HREF}>
+                  Call {PHONE_DISPLAY}
                 </a>
               </div>
             </div>
@@ -627,7 +627,7 @@ export async function HomePage() {
                 Have a question about your yard or our service? Email{" "}
                 <a href="mailto:admin@pooptopia.dog">admin@pooptopia.dog</a> or{" "}
                 <br />
-                call <a href="tel:2623512147">262-351-2147</a>. You’ll hear from the real people behind Pooptopia.
+                call <a href={PHONE_TEL_HREF}>{PHONE_DISPLAY}</a>. You’ll hear from the real people behind Pooptopia.
               </p>
             </div>
             <FaqList items={homeFaqs} />

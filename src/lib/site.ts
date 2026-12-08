@@ -1,5 +1,10 @@
 export const REQUEST_URL = "/services/new-request";
 
+/** Visible phone format — keep identical sitewide for local SEO NAP consistency. */
+export const PHONE_DISPLAY = "(262) 351-2147";
+export const PHONE_TEL_HREF = "tel:+12623512147";
+export const PHONE_E164 = "+12623512147";
+
 export const ADDRESS_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("6806 55th St., Kenosha, WI 53144");

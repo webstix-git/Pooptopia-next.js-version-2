@@ -545,21 +545,15 @@ body.nav-lock {
 
 .mobile-nav a {
   display: block;
-  color: #1d3550;
+  color: #000000;
   padding: 16px 0 14px;
   line-height: calc(1em + 9px);
   border-bottom: 1px solid rgba(29, 53, 80, 0.14);
-  transition: color 0.15s ease;
 }
 
-.mobile-nav a:hover,
 .mobile-nav a[aria-current="page"],
 .mobile-nav a.is-active {
   color: #45749f;
-}
-
-.mobile-nav a[aria-current="page"],
-.mobile-nav a.is-active {
   font-weight: 700;
 }
 
@@ -571,17 +565,10 @@ body.nav-lock {
   border: 0;
   border-bottom: 1px solid rgba(29, 53, 80, 0.14);
   background: transparent;
-  color: #1d3550;
+  color: #000000;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: color 0.15s ease;
-}
-
-.mobile-nav .nav-group:has(a[aria-current="page"]) > a,
-.mobile-nav .nav-group:has(a[aria-current="page"]) > button {
-  color: #45749f;
-  font-weight: 700;
 }
 
 .mobile-nav .nav-group,

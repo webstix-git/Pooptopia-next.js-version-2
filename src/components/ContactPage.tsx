@@ -13,7 +13,7 @@ import {
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageBanner } from "@/components/PageBanner";
 import { blogPosts } from "@/lib/blog";
-import { ADDRESS_MAPS_URL, socials } from "@/lib/site";
+import { ADDRESS_MAPS_URL, PHONE_DISPLAY, PHONE_TEL_HREF, socials } from "@/lib/site";
 import { SmartImage } from "@/components/SmartImage";
 
 const services = [
@@ -185,7 +185,7 @@ export function ContactPage() {
                   </span>
                   <span>
                     <span className="contact-label">Phone</span>
-                    <a href="tel:2623512147">(262) 351-2147</a>
+                    <a href={PHONE_TEL_HREF}>{PHONE_DISPLAY}</a>
                   </span>
                 </li>
                 <li>

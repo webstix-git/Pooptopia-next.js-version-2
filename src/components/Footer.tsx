@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FooterNewsletter } from "@/components/FooterNewsletter";
 import { IconCalendarPlain, IconMail, IconPhone, IconPin, IconFacebook, IconInstagram, IconX, IconYouTube } from "@/components/Icons";
-import { ADDRESS_MAPS_URL, socials } from "@/lib/site";
+import { ADDRESS_MAPS_URL, PHONE_DISPLAY, PHONE_TEL_HREF, socials } from "@/lib/site";
 import { SmartImage } from "@/components/SmartImage";
 
 const quickLinks = [
@@ -60,9 +60,9 @@ export function Footer() {
                 })}
               </div>
               <div className="footer-reach-lines">
-                <a className="footer-contact-item" href="tel:2623512147">
+                <a className="footer-contact-item" href={PHONE_TEL_HREF}>
                   <IconPhone size={18} />
-                  <span>(262) 351-2147</span>
+                  <span>{PHONE_DISPLAY}</span>
                 </a>
                 <a className="footer-contact-item" href="mailto:admin@pooptopia.dog">
                   <IconMail size={18} />
