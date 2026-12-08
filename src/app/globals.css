@@ -638,6 +638,31 @@ body.nav-lock {
   background: #ffffff;
   border-radius: 16px;
   box-shadow: 0 18px 40px -16px rgba(29, 53, 80, 0.35);
+  overflow: hidden;
+}
+
+.request-form-frame {
+  display: block;
+  width: 100%;
+  min-height: 980px;
+  border: 0;
+  background: #ffffff;
+}
+
+.request-form-fallback {
+  margin: 0;
+  padding: 12px 16px 16px;
+  color: #4e5d73;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.request-form-fallback a {
+  color: #d56ea7;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 @media (max-width: 1320px) {

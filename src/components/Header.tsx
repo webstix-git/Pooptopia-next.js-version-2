@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { IconMenu, IconPhone, IconSearch } from "@/components/Icons";
@@ -56,14 +55,16 @@ function NavAnchor({
     );
   }
 
+  // Native anchors avoid Firefox soft-nav failures when third-party scripts
+  // interfere with history.pushState / Next.js client transitions.
   return (
-    <Link
+    <a
       href={item.href}
       aria-current={itemIsCurrent(item, pathname, exact) ? "page" : undefined}
       onClick={onNavigate}
     >
       {item.label}
-    </Link>
+    </a>
   );
 }
 
@@ -224,7 +225,7 @@ export function Header() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="header-bar">
-        <Link href="/" className="logo-link" onClick={close}>
+        <a href="/" className="logo-link" onClick={close}>
           <SmartImage
             src="/images/logo-header-wordmark.png"
             alt="Pooptopia"
@@ -239,7 +240,7 @@ export function Header() {
             height={698}
             className="header-mark"
           />
-        </Link>
+        </a>
         <nav className="desktop-nav" aria-label="Primary">
           <NavLinks items={headerNav} pathname={pathname} />
         </nav>

@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef } from "react";
 import { trackConversion } from "@/lib/conversion-track";
 import {
+  installWsxTrackApi,
+  trackWsxPageview,
   WSX_ENDPOINT,
-  WSX_SCRIPT_SRC,
   WSX_SITE_ID,
 } from "@/lib/wsx-track";
 import { REQUEST_URL } from "@/lib/site";
 
 const SCRIPT_ID = "midwest-family-portal-track";
+const SCRIPT_SRC = "https://midwestfamilyportal.com/track.js";
 
 function isEstimateHref(href: string) {
   try {
@@ -28,16 +31,27 @@ function isPhoneHref(href: string) {
 }
 
 function loadTrackerScript() {
+  if (typeof window === "undefined") return;
   if (document.getElementById(SCRIPT_ID)) return;
+
+  const host = window.location.hostname;
+  // Same skip rules as track.js — no need to inject locally.
+  if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".local")) {
+    installWsxTrackApi();
+    return;
+  }
+
+  const pushState = history.pushState.bind(history);
+  const replaceState = history.replaceState.bind(history);
 
   const script = document.createElement("script");
   script.id = SCRIPT_ID;
-  script.src = WSX_SCRIPT_SRC;
+  script.src = SCRIPT_SRC;
   script.defer = true;
   script.setAttribute("data-site", WSX_SITE_ID);
   script.setAttribute("data-endpoint", WSX_ENDPOINT);
 
-  // track.js reads document.currentScript for data-* attrs; Next/async load often nulls it.
+  // track.js reads document.currentScript for data-* attrs.
   const descriptor = Object.getOwnPropertyDescriptor(Document.prototype, "currentScript");
   Object.defineProperty(document, "currentScript", {
     configurable: true,
@@ -45,24 +59,51 @@ function loadTrackerScript() {
     get: () => script,
   });
 
-  const restore = () => {
+  const restoreCurrentScript = () => {
     try {
       if (descriptor) {
         Object.defineProperty(Document.prototype, "currentScript", descriptor);
       }
-      // Remove instance override if still present
       Reflect.deleteProperty(document, "currentScript");
     } catch {
       // ignore
     }
   };
 
-  script.addEventListener("load", restore);
-  script.addEventListener("error", restore);
+  const neutralizeHistoryPatch = () => {
+    // Their script wraps pushState/replaceState for SPA pageviews.
+    // That wrapping breaks Next.js client navigation in Firefox.
+    // Restore native history; we send SPA pageviews ourselves below.
+    try {
+      history.pushState = pushState;
+      history.replaceState = replaceState;
+    } catch {
+      // ignore
+    }
+  };
+
+  const finish = () => {
+    // Defer restore so Safari/Firefox finish applying the script first.
+    window.setTimeout(() => {
+      neutralizeHistoryPatch();
+      restoreCurrentScript();
+      if (typeof window.wsxTrack !== "function") {
+        installWsxTrackApi();
+      }
+    }, 0);
+  };
+
+  script.addEventListener("load", finish);
+  script.addEventListener("error", finish);
+
   document.body.appendChild(script);
 }
 
-export function MidwestFamilyPortalTracker() {
+function TrackerEffects() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const isFirstPageview = useRef(true);
+
   useEffect(() => {
     loadTrackerScript();
 
@@ -92,5 +133,33 @@ export function MidwestFamilyPortalTracker() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
+  useEffect(() => {
+    const query = searchParams?.toString();
+    const path = `${pathname}${query ? `?${query}` : ""}`;
+
+    // First pageview is sent by track.js on live; avoid double-counting.
+    if (isFirstPageview.current) {
+      isFirstPageview.current = false;
+      if (
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1" ||
+        window.location.hostname.endsWith(".local")
+      ) {
+        trackWsxPageview(path);
+      }
+      return;
+    }
+
+    trackWsxPageview(path);
+  }, [pathname, searchParams]);
+
   return null;
+}
+
+export function MidwestFamilyPortalTracker() {
+  return (
+    <Suspense fallback={null}>
+      <TrackerEffects />
+    </Suspense>
+  );
 }

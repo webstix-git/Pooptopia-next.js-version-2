@@ -78,9 +78,9 @@ export function Footer() {
           <div className="footer-col">
             <strong>Quick Links</strong>
             {quickLinks.map((item) => (
-              <Link key={item.href} href={item.href}>
+              <a key={item.href} href={item.href}>
                 {item.label}
-              </Link>
+              </a>
             ))}
           </div>
           <div className="footer-col">
