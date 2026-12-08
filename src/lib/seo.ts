@@ -9,7 +9,8 @@ export const DEFAULT_TITLE = "Dog Poop Pickup in Kenosha, WI | Pooptopia";
 export const DEFAULT_DESCRIPTION =
   "Family-run dog waste removal in Kenosha, WI. Two-person crews, in-person estimates, and a photo recap after every visit.";
 export const DEFAULT_OG_IMAGE = "/images/og-default.jpg";
-export const DEFAULT_OG_IMAGE_ALT = "Pooptopia dog waste removal team and dogs";
+export const DEFAULT_OG_IMAGE_ALT =
+  "Kim, David, and Logan with Olive and Louie — the Pooptopia family";
 
 type PageMetaInput = {
   title: string;
