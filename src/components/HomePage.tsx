@@ -243,6 +243,7 @@ export async function HomePage() {
                   alt="Before and after a lawn cleanup in a fenced yard"
                   width={1000}
                   height={1000}
+                  priority
                 />
                 <p className="hero-note">
                   <strong>Real yard. One visit.</strong>

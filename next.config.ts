@@ -114,6 +114,9 @@ const legacyBlogPathRedirects: Redirect[] = blogSlugRedirects.flatMap(
   },
 );
 
+/** Long-lived browser/CDN cache for versioned or infrequently changed public files. */
+const STATIC_ASSET_CACHE = "public, max-age=31536000, immutable";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -127,6 +130,19 @@ const nextConfig: NextConfig = {
       // Uploaded blog media is served through /api/blog/media?p=...
       { pathname: "/api/blog/media" },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: STATIC_ASSET_CACHE }],
+      },
+      {
+        source:
+          "/:file(favicon.ico|favicon.png|icon.png|apple-icon.png|web-app-manifest-192x192.png|web-app-manifest-512x512.png|file.svg|globe.svg|next.svg|vercel.svg|window.svg)",
+        headers: [{ key: "Cache-Control", value: STATIC_ASSET_CACHE }],
+      },
+    ];
   },
   async redirects() {
     return [
